@@ -1067,6 +1067,12 @@ ALIASES: dict[str, str] = {
     "toledot": "Toledot Yeshu", "toldot yeshu": "Toledot Yeshu", "sepher toldoth jeshu": "Toledot Yeshu",
     "jewish life of christ": "Toledot Yeshu", "toledot yeshu strasbourg": "Toledot Yeshu: Strasbourg Manuscript",
     "strasbourg toledot": "Toledot Yeshu: Strasbourg Manuscript",
+    # (chapters are the letters' Igros Kodesh numbers; not "iggeret hakodesh": that is Tanya part IV)
+    "igros kodesh": "Igros Kodesh", "igrot kodesh": "Igros Kodesh", "iggros kodesh": "Igros Kodesh",
+    "iggrot kodesh": "Igros Kodesh", "iggerot kodesh": "Igros Kodesh", "igros": "Igros Kodesh", "igrot": "Igros Kodesh",
+    "igros kodesh of the rebbe": "Igros Kodesh", "i will write it in their hearts": "Igros Kodesh",
+    "letters of the rebbe": "Igros Kodesh", "rebbe's letters": "Igros Kodesh", "rebbe letters": "Igros Kodesh",
+    "letters of the lubavitcher rebbe": "Igros Kodesh", "lubavitcher rebbe letters": "Igros Kodesh",
     "sirat rasul allah": "Sirat Rasul Allah", "sira": "Sirat Rasul Allah", "sirah": "Sirat Rasul Allah",
     "seerah": "Sirat Rasul Allah", "ibn ishaq": "Sirat Rasul Allah", "ibn hisham": "Sirat Rasul Allah",
     "sira of ibn ishaq": "Sirat Rasul Allah", "life of muhammad": "Sirat Rasul Allah",
@@ -2702,6 +2708,7 @@ class ScriptureLookup:
                 "philo.json",
                 "legends_of_the_jews.json",
                 "toledot_yeshu.json",            # (scripts/build_toledot.py)
+                "igros_kodesh.json",             # the Lubavitcher Rebbe's letters, Touger's selections (scripts/build_igros.py)
             ],
             "bahai": [
                 "kitab_i_aqdas.json",
@@ -3756,6 +3763,14 @@ class ScriptureLookup:
             max_chap = all_keys[-1] if all_keys else "0"
             min_chap = all_keys[0] if all_keys else "0"
             range_note = f"{min_chap}–{max_chap}" if min_chap != "1" else max_chap
+            # a book whose chapters skip numbers (Igros Kodesh: a selection, by the letters' own numbers): name
+            # the nearest ones, so the range doesn't promise every number in it
+            nums = [int(k) for k in all_keys if k.isdigit()]
+            if (len(nums) == len(all_keys) and nums and len(nums) < nums[-1] - nums[0] + 1
+                    and str(chapter).isdigit() and nums[0] < int(chapter) < nums[-1]):
+                below = max(n for n in nums if n < int(chapter))
+                above = min(n for n in nums if n > int(chapter))
+                range_note += f", with gaps; the nearest are {below} and {above}"
             return {
                 "found": False,
                 "error": f'**{canon_book}** has no chapter {chapter}. (Available: {range_note})',

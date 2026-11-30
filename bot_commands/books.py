@@ -349,6 +349,7 @@ BOOKS_TREE = [
             "Zohar Chadash",
             "Tanya",
         ]),
+        ("Chabad", ["Igros Kodesh"]),       # (the Lubavitcher Rebbe's letters, by their Igros Kodesh numbers)
     ]),
     ("🕍 Medieval Judaism", [
         ("Maimonides", [
