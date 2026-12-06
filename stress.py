@@ -331,7 +331,12 @@ SHAPED = {"place": ["Galaad", "Bethsura", "Γαλααδ", "גלעד", "Ægyptus"
                     # the Latin historians: a title with commas and a colon, Florus's four books, a preface chapter 0
                     "Historia Augusta: Carus, Carinus and Numerian 1:1", "Historia Augusta: Hadrian 14:7-8",
                     "Historia Augusta 99:1", "hadrian 0", "florus 4.12:60-66", "florus 5.1", "frontinus 1.0",
-                    "stratagems 4.7:99", "de aquis 131", "velleius 2.131", "life of tacitus"]}
+                    "stratagems 4.7:99", "de aquis 131", "velleius 2.131", "life of tacitus",
+                    # psalms by their Greek (Orthodox) numbers, and the Greek-numbered translations' split psalms
+                    "Psalm 50 orthodox", "Psalm 9 orthodox", "Psalm 9:20-23 orth", "Psalm 115:1 orthodox",
+                    "Psalm 0 orthodox", "Psalm 999 orthodox", "Psalm 50:999 orthodox", "John 3:16 orthodox",
+                    "orthodox", "Psalm orthodox", "Psalm 22 orthodox douay", "Psalm 50 orthodox kjv web",
+                    "Psalm 147:12 vulg", "Psalm 116 brenton", "Psalm 10:1 lxx"]}
 
 
 def sample(command, live: bool = False) -> list:
