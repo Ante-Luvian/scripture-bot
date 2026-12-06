@@ -539,42 +539,80 @@ def _clean(text: str) -> str:
 # KJV/WLC/Peshitta use Masoretic numbering.
 # LXX/VULG/CSL use Septuagint numbering.
 
-def _mt_to_lxx_psalm(mt_ps: int) -> list:
+def _mt_to_lxx_psalm(mt_ps: int, slug: str = "") -> list:
+    """The Greek psalm(s) holding an English (Hebrew-numbered) psalm: [(greek psalm, first verse, last verse)],
+    None for the whole psalm. The Greek joins English 9-10 and 114-115 and splits 116 and 147. bolls.life's
+    Brenton (LXXE) numbers psalm 9's verses as English Bibles do (English 10 starts at its 9:21), and from
+    113 to 116 divides the psalms as English Bibles do, a number lower (its 115 is all of English 116)."""
+    if slug == "LXXE" and mt_ps in (9, 10, 114, 115, 116):
+        return {9: [(9, 1, 20)], 10: [(9, 21, None)], 114: [(113, None, None)], 115: [(114, None, None)],
+                116: [(115, None, None)]}[mt_ps]
     if mt_ps <= 8:        return [(mt_ps, None, None)]
     elif mt_ps == 9:      return [(9, 1, 21)]
-    elif mt_ps == 10:     return [(9, 22, 39)]
+    elif mt_ps == 10:     return [(9, 22, None)]
     elif 11 <= mt_ps <= 113: return [(mt_ps - 1, None, None)]
     elif mt_ps == 114:    return [(113, 1, 8)]
-    elif mt_ps == 115:    return [(113, 9, 26)]
+    elif mt_ps == 115:    return [(113, 9, None)]
     elif mt_ps == 116:    return [(114, None, None), (115, None, None)]
     elif 117 <= mt_ps <= 146: return [(mt_ps - 1, None, None)]
     elif mt_ps == 147:    return [(146, None, None), (147, None, None)]
     else:                 return [(mt_ps, None, None)]
 
-_LXX_NUMBERED = {"LXX", "VULG", "CSL"}
+
+def greek_psalm_refs(greek_ps: int, v1: "int | None" = None, v2: "int | None" = None) -> list[str]:
+    """English (Hebrew-numbered) references for a psalm numbered as the Greek and Orthodox psalters number it
+    (the Septuagint's; the Vulgate's too): Greek 22 is English 23. Greek 9 and 113 are two English psalms each,
+    so two references; Greek 114-115 and 146-147 are halves of English 116 and 147. Verse numbers are the
+    English Bibles' (only the split psalms' are shifted)."""
+    # Greek psalm -> its parts: (English psalm, English verses for the whole part or "" for all of it,
+    # the Greek verse the part starts at, what to add to a Greek verse number to get the English one)
+    parts = {9: [(9, "", 1, 0), (10, "", 22, -21)],
+             113: [(114, "", 1, 0), (115, "", 9, -8)],
+             114: [(116, "1-9", 1, 0)], 115: [(116, "10-19", 1, 9)],
+             146: [(147, "1-11", 1, 0)], 147: [(147, "12-20", 1, 11)]}.get(greek_ps)
+    if not parts:
+        english = greek_ps + 1 if 10 <= greek_ps <= 145 else greek_ps
+        parts = [(english, "", 1, 0)]
+    refs = []
+    for i, (english, whole, start, shift) in enumerate(parts):
+        if v1 is None:
+            refs.append(f"Psalm {english}" + (f":{whole}" if whole else ""))
+            continue
+        end = parts[i + 1][2] - 1 if i + 1 < len(parts) else 10 ** 6
+        lo, hi = max(v1, start), min(v2 or v1, end)
+        if lo <= hi:
+            refs.append(f"Psalm {english}:{lo + shift}" + (f"-{hi + shift}" if hi != lo else ""))
+    return refs
+
+
+_LXX_NUMBERED = {"LXX", "LXXE", "VULG", "CSL"}     # (Greek-numbered psalms: asked for by the English number)
+
 
 def _fetch_chapter(slug: str, book_id: int, chapter: int, book_raw: str = "") -> Optional[list]:
-    # Remap Psalm numbers for LXX-numbered translations
-    _ps_vstart = _ps_vend = None
+    """A chapter's verses. For the Greek-numbered translations, a psalm is asked for by its English number and
+    comes back numbered as English Bibles number it: English 10 is Greek 9:22-39, renumbered 1-18; English 116
+    is Greek 114 and 115, the second's verses following on from the first's."""
     _book_check = (book_raw or _ID_TO_BOOK.get(book_id, "")).strip().lower()
     if slug in _LXX_NUMBERED and _book_check in ("psalms", "psalm", "ps", "psa"):
-        mappings = _mt_to_lxx_psalm(chapter)
-        if len(mappings) > 1:
-            # MT psalm spans two LXX psalms — fetch both and combine
-            combined = []
-            for lxx_ps, vs, ve in mappings:
-                r = _fetch_chapter(slug, book_id, lxx_ps, book_raw)
-                if r:
-                    combined.extend(r)
-            return combined if combined else None
-        lxx_ps, _ps_vstart, _ps_vend = mappings[0]
-        chapter = lxx_ps
+        combined = []
+        for i, (lxx_ps, vs, ve) in enumerate(_mt_to_lxx_psalm(chapter, slug)):
+            got = _fetch_native_chapter(slug, book_id, lxx_ps, book_raw)
+            if not got:
+                continue
+            got = [v for v in got if (vs or 1) <= v.get("verse", 0) <= (ve or 10 ** 6)]
+            # (English 116's second half starts at its verse 10 and 147's at 12, however many verses the first
+            # half has in this translation: the Slavonic Psalm 114 is a verse short)
+            shift = (1 - vs) if vs else ({116: 9, 147: 11}.get(chapter, 0) if i else 0)
+            combined.extend({**v, "verse": v["verse"] + shift} for v in got)
+        return combined or None
+    return _fetch_native_chapter(slug, book_id, chapter, book_raw)
+
+
+def _fetch_native_chapter(slug: str, book_id: int, chapter: int, book_raw: str = "") -> Optional[list]:
+    """A chapter's verses, numbered as the translation numbers them."""
     # Route LXX to local Swete file
     if slug == "LXX":
-        _r = _fetch_lxx_chapter(book_raw or _ID_TO_BOOK.get(book_id, ""), chapter)
-        if _r and _ps_vstart is not None:
-            _r = [v for v in _r if _ps_vstart <= v.get("verse", 0) <= _ps_vend]
-        return _r
+        return _fetch_lxx_chapter(book_raw or _ID_TO_BOOK.get(book_id, ""), chapter)
     # Route Vulgate appendix books to local file.
     # Synthetic IDs >= 1000 are always appendix. Also intercept named books
     # that bolls.life VULG doesn't carry (1 Esdras, Prayer of Manasseh, Psalm 151).
@@ -594,8 +632,6 @@ def _fetch_chapter(slug: str, book_id: int, chapter: int, book_raw: str = "") ->
     if slug == "CSL":
         result = _fetch_csl_chapter(book_raw or _ID_TO_BOOK.get(book_id, ""), chapter)
         if result is not None:
-            if _ps_vstart is not None:
-                result = [v for v in result if _ps_vstart <= v.get("verse", 0) <= _ps_vend]
             return result
         # fall through to bolls.life fetch below
     # Route Old English to local file
@@ -621,8 +657,6 @@ def _fetch_chapter(slug: str, book_id: int, chapter: int, book_raw: str = "") ->
                 return None
             if any(_WITHHELD.search(str(v.get("text", ""))) for v in data[:3]):
                 return None                      # a notice that the translation is withheld, not verses
-            if _ps_vstart is not None:
-                data = [v for v in data if _ps_vstart <= v.get("verse", 0) <= _ps_vend]
             _chapter_cache[key] = data
             return data
         except urllib.error.HTTPError as e:

@@ -330,7 +330,7 @@ async def _send_compare_ancient(ctx, reference: str):
             display_reference = f"Psalm {mt_num}{verse_part} [LXX/VULG: {lxx_num}{verse_part}]"
         elif len(lxx_mappings) == 1 and lxx_mappings[0][1] is not None:
             lxx_num, vs, ve = lxx_mappings[0]
-            display_reference = f"Psalm {mt_num}{verse_part} [LXX/VULG: {lxx_num}:{vs}-{ve}]"
+            display_reference = f"Psalm {mt_num}{verse_part} [LXX/VULG: {lxx_num}:{vs}-{ve or 'end'}]"
         elif len(lxx_mappings) > 1:
             lxx_str = " + ".join(str(m[0]) for m in lxx_mappings)
             display_reference = f"Psalm {mt_num}{verse_part} [LXX/VULG: {lxx_str}]"

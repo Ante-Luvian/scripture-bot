@@ -109,6 +109,7 @@ A **🖌️** button shows the pictures of the old illustrated editions wherever
 ## 🔍 Comparing translations and languages
 **`!compare John 3:16`** — one verse across many English translations, a page at a time.
 • `!compare ancient John 3:16` — the same verse in the ancient witnesses: Hebrew or Greek, the Septuagint, Latin Vulgate, Syriac Peshitta, Church Slavonic and Old English.
+• `!verse Psalm 50 orthodox` — a psalm by its number in Orthodox and Catholic psalters, which mostly count one lower than the KJV (this is the KJV's Psalm 51, "Have mercy on me, O God"). Works with any translation: `!verse Psalm 50 orthodox nkjv`.
 
 **`!interlinear John 3:16`** — an image of the verse in the original Greek (or Hebrew, for the Old Testament), word by word, with how each word is pronounced and what it means written underneath. Press **Interlinear** under any Bible verse for the same thing.
 • `!interlinear reverse John 3:16` (or the **🔁 English order** button under the picture) — the other way round: the KJV in normal English word order, each word labelled with the Hebrew or Greek word it translates.

@@ -2,13 +2,14 @@
 !verse / !search, plus !discover. (!study, the verse and then !catena, was retired on 2026-11-08.)
 """
 import asyncio
+import contextvars
 import discord
 import re
 from scripture_lookup import (BIBLE_APOCRYPHA, BIBLE_NT, BIBLE_OT, DRB_SUFFIXES, KNOX_SUFFIXES, SINGLE_CHAPTER_BOOKS,
                               TRADITIONS,
                               get_verse_drb, get_verse_knox, tradition)
 from translation_lookup import (TRANSLATION_SUFFIXES, WITHDRAWN, get_parallel, get_random_verse, get_translation,
-                                search_translation)
+                                greek_psalm_refs, search_translation)
 from bot_commands.card import (
     cmd_card,
     cmd_interlinear,
@@ -57,6 +58,8 @@ async def _send_translation_parallel(ctx_or_interaction, result: dict):
         return
 
     ref = result["reference"]
+    if _GREEK_LABEL.get():
+        ref = f"{_GREEK_LABEL.get()} · {ref}"
     embed = discord.Embed(title=f"📖 {ref}", color=discord.Color.dark_gold())
     for slug, display_name, text in result["parallel"]:
         if len(text) > 1024:
@@ -241,12 +244,54 @@ async def _send_with_study(ctx, result: dict):
                + zoroastrian.term_buttons(result)               # 🔤 the Avesta's untranslated words
                + commentary_buttons(result)                     # 📖 the Qur'an commentaries
                + passage_buttons(result))
+    label = _GREEK_LABEL.get()
+    if label and result.get("found"):              # ("Greek Psalm 22 · Psalms 23"; the buttons keep the English)
+        result = {**result, "reference": f"{label} · {result['reference']}"}
     await _send_result(ctx, result, extra_buttons=buttons)
+
+
+# ── `!verse Psalm 22 orthodox`: a psalm numbered as the Greek and Orthodox psalters number it ──
+GREEK_WORDS = {"orthodox", "orth"}
+_GREEK_LABEL: contextvars.ContextVar[str] = contextvars.ContextVar("greek_psalm_label", default="")
+_PSALM_REF = re.compile(r"(?i)^(?:ps|psa|pss|psalm|psalms)\.?\s+(\d+)(?::(\d+)(?:\s*[-–]\s*(\d+))?)?$")
+
+
+def greek_numbered(ref: str) -> "list[tuple[str, str]] | None":
+    """For a reference with `orthodox` in it: [(the reference to look up, the heading's Greek number)], the
+    psalm renumbered as English Bibles number it (two references for Greek 9 and 113, two English psalms
+    each). None when the word isn't there. Not a psalm, or the Douay-Rheims or Knox (Greek-numbered
+    already): the reference without the word, unchanged."""
+    toks = ref.split()
+    if len(toks) < 2 or not any(t.lower() in GREEK_WORDS for t in toks[1:]):
+        return None
+    toks = [toks[0]] + [t for t in toks[1:] if t.lower() not in GREEK_WORDS]
+    tail = []
+    while len(toks) > 1 and toks[-1].lower() in (*TRANSLATION_SUFFIXES, *DRB_SUFFIXES, *KNOX_SUFFIXES):
+        tail.insert(0, toks.pop())
+    m = _PSALM_REF.match(" ".join(toks))
+    if not m or any(t.lower() in (*DRB_SUFFIXES, *KNOX_SUFFIXES) for t in tail):
+        return [(" ".join(toks + tail), "")]
+    greek, v1, v2 = int(m[1]), int(m[2]) if m[2] else None, int(m[3]) if m[3] else None
+    label = f"Greek Psalm {greek}" + (f":{v1}" if v1 else "") + (f"-{v2}" if v1 and v2 else "")
+    refs = greek_psalm_refs(greek, v1, v2) or [" ".join(toks)]
+    return [(" ".join([r] + tail), label) for r in refs]
 
 
 @bot.command(name="verse", aliases=["v", "scripture"])
 async def verse_prefix(ctx, *, reference: str = ""):
-    ref = reference.strip()
+    greek = greek_numbered(reference.strip())
+    if greek is None:
+        await _verse(ctx, reference.strip())
+        return
+    for ref, label in greek:
+        token = _GREEK_LABEL.set(label)
+        try:
+            await _verse(ctx, ref)
+        finally:
+            _GREEK_LABEL.reset(token)
+
+
+async def _verse(ctx, ref: str):
 
     # No reference — fully random verse
     if not ref:
