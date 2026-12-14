@@ -338,9 +338,9 @@ BOOKS_TREE = [
             "Zohar Bamidbar","Zohar Nasso","Zohar Behaalotcha",
             "Zohar Shelach Lecha","Zohar Korach","Zohar Chukat",
             "Zohar Balak","Zohar Pinchas","Zohar Matot",
-            "Zohar Vaetchanan","Zohar Eikev","Zohar Re'eh",
+            "Zohar Vaetchanan","Zohar Eikev",
             "Zohar Shoftim","Zohar Ki Teitzei","Zohar Ki Tavo",
-            "Zohar Vayeilech","Zohar Haazinu","Zohar Vezot Haberachah",
+            "Zohar Vayeilech","Zohar Haazinu",
         ]),
         ("Other Kabbalah", [
             "Sefer Yetzirah",
@@ -2009,7 +2009,7 @@ _PLATO_STEPHANUS_RANGES: dict[str, tuple[str, str]] = {
 # ── Babylonian Talmud daf ranges (Vilna edition, starts at 2a) ───────────────
 _BAVLI_RANGES: dict[str, tuple[str, str]] = {
     "Berakhot": ("2a", "64b"), "Shabbat": ("2a", "157b"), "Eruvin": ("2a", "105b"),
-    "Pesachim": ("2a", "121b"), "Shekalim": ("2a", "22b"), "Yoma": ("2a", "88b"),
+    "Pesachim": ("2a", "121b"), "Yoma": ("2a", "88b"),
     "Sukkah": ("2a", "56b"), "Beitzah": ("2a", "40b"), "Rosh Hashanah": ("2a", "35b"),
     "Taanit": ("2a", "31b"), "Megillah": ("2a", "32b"), "Moed Katan": ("2a", "29b"),
     "Chagigah": ("2a", "27b"), "Yevamot": ("2a", "122b"), "Ketubot": ("2a", "112b"),
