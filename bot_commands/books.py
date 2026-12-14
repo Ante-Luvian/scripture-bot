@@ -440,7 +440,7 @@ BOOKS_TREE = [
                 "Mishnah Torah",
             ]),
         ]),
-        "Book of Jasher", "Words of Gad the Seer",
+        "Book of Jasher", "Words of Gad the Seer", "Josippon",
         ("Toledot Yeshu", ["Toledot Yeshu", "Toledot Yeshu: Strasbourg Manuscript"]),
     ]),
     ("☪️ Islamic", [

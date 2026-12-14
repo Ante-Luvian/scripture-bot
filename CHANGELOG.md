@@ -4,6 +4,10 @@ What's new, newest first. When the bot starts after an update, she posts any
 entries a server hasn't seen yet to that server's changelog channel
 (`!changelogsetup #channel`); anyone can read recent ones with `!changelog`.
 
+## 2026-12-14 · Josippon, the medieval Jewish history of the Second Temple
+- 📜 **New: Josippon (*Sefer Yosippon*).** Written in Hebrew in southern Italy in the tenth century and long believed to be by Josephus himself ("Joseph ben Gorion"), it tells the history of the Jews from the Maccabees to the fall of Jerusalem in AD 70. For centuries it was how most Jews knew that history, and an Ethiopic version (*Zena Ayhud*) is read in the Ethiopian Orthodox Church.
+- This is the first English translation, by Peter Morwyng (1558), in its original Tudor spelling ("Iewes" for Jews, "Hierusalem" for Jerusalem). Try `!verse Josippon 1:1` for how it begins, `!verse Josippon 22:1` for Josephus's speech to the besieged city, or `!verse Josippon 40` for the ten captivities of the Jews. Browse it with `!books Josippon`, on the 🕍 Medieval Judaism shelf.
+
 ## 2026-12-05 · Psalms by their Orthodox numbers
 - ☦️ **New: look up a psalm by the number Orthodox Christians use.** Orthodox psalters number the psalms as the ancient Greek Bible (the Septuagint) does, and that numbering mostly runs one lower than the KJV's and other Protestant Bibles'. So the psalm an Orthodox Christian calls Psalm 50 (the great prayer of repentance, "Have mercy on me, O God") is Psalm 51 in the KJV. Add `orthodox` (or `orth`) to a psalm and the bot reads the number the Orthodox way: `!verse Psalm 50 orthodox` brings up "Have mercy on me, O God", headed **Greek Psalm 50 · Psalms 51**. Catholic Bibles based on the Latin Vulgate number the psalms the same way, so this works for those numbers too.
 - It works with verses and with any translation: `!verse Psalm 22:1 orthodox`, `!verse Psalm 50 orthodox nkjv`, or several translations side by side. A few psalms are divided differently in the Greek, and the bot follows that: Greek Psalm 9 is Psalms 9 and 10 in the KJV, so you get both, and Greek Psalms 114 and 115 are the two halves of the KJV's Psalm 116.

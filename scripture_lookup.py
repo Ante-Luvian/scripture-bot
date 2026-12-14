@@ -1067,6 +1067,8 @@ ALIASES: dict[str, str] = {
     "toledot": "Toledot Yeshu", "toldot yeshu": "Toledot Yeshu", "sepher toldoth jeshu": "Toledot Yeshu",
     "jewish life of christ": "Toledot Yeshu", "toledot yeshu strasbourg": "Toledot Yeshu: Strasbourg Manuscript",
     "strasbourg toledot": "Toledot Yeshu: Strasbourg Manuscript",
+    "josippon": "Josippon", "yosippon": "Josippon", "jossipon": "Josippon", "sefer yosippon": "Josippon",
+    "josephus gorionides": "Josippon", "joseph ben gorion": "Josippon", "zena ayhud": "Josippon",
     # (chapters are the letters' Igros Kodesh numbers; not "iggeret hakodesh": that is Tanya part IV)
     "igros kodesh": "Igros Kodesh", "igrot kodesh": "Igros Kodesh", "iggros kodesh": "Igros Kodesh",
     "iggrot kodesh": "Igros Kodesh", "iggerot kodesh": "Igros Kodesh", "igros": "Igros Kodesh", "igrot": "Igros Kodesh",
@@ -2708,6 +2710,7 @@ class ScriptureLookup:
                 "philo.json",
                 "legends_of_the_jews.json",
                 "toledot_yeshu.json",            # (scripts/build_toledot.py)
+                "josippon.json",                 # (Morwyng, 1558: scripts/build_josippon.py)
                 "igros_kodesh.json",             # the Lubavitcher Rebbe's letters, Touger's selections (scripts/build_igros.py)
             ],
             "bahai": [
