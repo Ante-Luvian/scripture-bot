@@ -720,6 +720,8 @@ BOOKS_TREE = [
         ("Oracles", ["Delphic Maxims", "Oracular Statements", "Chaldaean Oracles"]),
         ("Historians", [
             ("Zosimus", ["New History"]),
+            ("Hanno", ["The Periplus of Hanno"]),
+            ("Philostratus", ["Life of Apollonius of Tyana"]),
         ]),
         ("Science & Astrology", [
             ("Ptolemy", ["Tetrabiblos", "Centiloquy"]),

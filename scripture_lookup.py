@@ -1158,6 +1158,8 @@ ALIASES: dict[str, str] = {
     "cato maior de senectute": "On Old Age", "cicero on old age": "On Old Age",
     "zosimus": "New History", "zosimus new history": "New History", "historia nova": "New History",
     "new history of zosimus": "New History",
+    "hanno": "The Periplus of Hanno", "periplus of hanno": "The Periplus of Hanno",
+    "life of apollonius": "Life of Apollonius of Tyana", "apollonius of tyana": "Life of Apollonius of Tyana", "philostratus": "Life of Apollonius of Tyana",
     "disticha catonis": "Distichs of Cato", "dicta catonis": "Distichs of Cato", "distichs": "Distichs of Cato",
     "catonis disticha": "Distichs of Cato",
     "varro": "On Farming", "de re rustica": "On Farming", "res rusticae": "On Farming",
@@ -2704,6 +2706,8 @@ class ScriptureLookup:
                 "boethius.json",
                 "latin.json",                    # Cato, Varro, Cicero's On Old Age (scripts/build_latin.py)
                 "zosimus.json",                  # Zosimus's New History, 1814 (scripts/build_zosimus.py)
+                "hanno.json",                    # Schoff's Periplus of Hanno, 1913 (Sophia's make_hanno.py)
+                "philostratus_apollonius.json",  # Conybeare's Life of Apollonius, 1912 (Sophia's make_apollonius.py)
             ],
             "jewish": [
                 "josephus.json",
