@@ -13,7 +13,7 @@ Jewish and Christian works the library lacked (the owner's list, 2026-12-23):
                                                                   -> data/patristics/statutes_of_the_apostles.json
   budge_coptic  Budge's Coptic Apocrypha (1913), the six English translations
                                                                   -> data/nt_apocrypha/coptic_apocrypha.json
-  chronicle   Eusebius' Chronicle, Book 1 (Bedrosian, 2008, from the Armenian), sections 1-111
+  chronicle   Eusebius' Chronicle, Book 1 (Bedrosian, 2008, from the Armenian), by his pages 1-111
                                                                   -> data/patristics/eusebius_chronicle.json
   gobar       Photius, Bibliotheca codex 232, on Stephen Gobar (Harnack, 1923)
                                                                   -> data/patristics/photius_codex_232.json
@@ -514,9 +514,9 @@ def _blocks(t: str) -> list:
 
 # ── Eusebius, Chronicle, Book 1 ────────────────────────────────────────────
 # Robert Bedrosian's translation (2008) from the Armenian, the only full witness to Book 1 (placed by him in the public
-# domain), as Roger Pearse's tertullian.org gives it: a chapter for each of the translation's numbered sections [1]-[111],
+# domain), as Roger Pearse's tertullian.org gives it: a chapter for each page of Bedrosian's printed edition, which the online text numbers [1]-[111],
 # a paragraph a verse, the headings (Berossus, Abydenus, Manetho's dynasties...) in italics leading what they head.
-# Left out: the "[g12]" marks, which point into the Armenian text. Book 2, the tables, survives in Jerome's Latin.
+# Left out: the "[g12]" marks, the page ends of Aucher's Armenian edition (1818). Book 2, the tables, survives in Jerome's Latin.
 
 def chronicle() -> None:
     t = _tertullian("eusebius_chronicon_02_text.htm")
