@@ -140,7 +140,7 @@ def _lacus_text(s: str) -> str:
     return re.sub(r"\n{2,}", "\n", s).strip()
 
 
-def lacus(pages: list, prefix: str = "", book_in_label: bool = False) -> dict:
+def lacus(pages: list, prefix: str = "", book_in_label: bool = False, sec_chapters: bool = False) -> dict:
     """{chapter: {section: text}} of a work's pages; `prefix` before each chapter ("2." for Varro's second book), or
     with `book_in_label` the book named in the chapter's mark (Florus's "III, 5" is "3.5").
 
@@ -199,10 +199,17 @@ def lacus(pages: list, prefix: str = "", book_in_label: bool = False) -> dict:
             else:
                 c, _, s = name.rpartition(".")
                 c = "0" if c == "Introduction" else c
-                # a section belongs to the chapter it sits in (the page names one "3131.2", in chapter 31)
-                key = chap if chap is not None else prefix + c
-                if chap is not None and prefix + c != chap:
-                    print(f"    {page}: section {name} in chapter {chap}")
+                if sec_chapters:
+                    # (Dio's epitomes: the Loeb sets excerpts out of order, "15.3" after a "5.3", and names some by
+                    # its other book number too, "79-12.2" on Book 80's page: each goes to the chapter it names, in the page's book)
+                    named = re.match(r"(\d+)[-.](\d+)$", c.replace("\u2011", "-"))
+                    key = prefix + (named.group(2) if named else c)
+                    s = re.sub(r"[-\u2011]\d+$", "", s)           # (the Loeb's 3 with superscript 1 and 2: both verse 3)
+                else:
+                    # a section belongs to the chapter it sits in (the page names one "3131.2", in chapter 31)
+                    key = chap if chap is not None else prefix + c
+                    if chap is not None and prefix + c != chap:
+                        print(f"    {page}: section {name} in chapter {chap}")
             if kind == "preface" and body == "…":          # (the Two Valerians: a row of dots, then 1:1's own "…")
                 body = ""
             if body and kind == "preface":                  # (an unnumbered preface: a paragraph a verse)

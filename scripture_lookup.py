@@ -174,6 +174,12 @@ MIDRASH_NAMES: dict[str, str] = {
     "sifre deuteronomy": "Sifre_Devarim",
     "pirkei derabbi eliezer": "Pirkei_DeRabbi_Eliezer",
     "tanchuma": "Midrash_Tanchuma",
+    "avot derabbi natan": "Avot_DeRabbi_Natan",
+    "avot de rabbi natan": "Avot_DeRabbi_Natan",
+    "avot d'rabbi natan": "Avot_DeRabbi_Natan",
+    "avot of rabbi nathan": "Avot_DeRabbi_Natan",
+    "avoth de rabbi nathan": "Avot_DeRabbi_Natan",
+    "fathers according to rabbi nathan": "Avot_DeRabbi_Natan",
 }
 
 # Kabbalah texts on Sefaria (beyond Zohar)
@@ -1160,6 +1166,39 @@ ALIASES: dict[str, str] = {
     "new history of zosimus": "New History",
     "hanno": "The Periplus of Hanno", "periplus of hanno": "The Periplus of Hanno",
     "life of apollonius": "Life of Apollonius of Tyana", "apollonius of tyana": "Life of Apollonius of Tyana", "philostratus": "Life of Apollonius of Tyana",
+    "diodorus": "Library of History", "diodorus siculus": "Library of History", "bibliotheca historica": "Library of History",
+    "historical library": "Library of History", "library of history (diodorus)": "Library of History",
+    "arrian": "Anabasis of Alexander", "anabasis alexandri": "Anabasis of Alexander", "arrian anabasis": "Anabasis of Alexander",
+    "dio": "Roman History (Dio)", "dio cassius": "Roman History (Dio)", "cassius dio": "Roman History (Dio)",
+    "dio's roman history": "Roman History (Dio)",
+    "aegyptiaca": "Manetho", "history of egypt (manetho)": "Manetho", "manetho history of egypt": "Manetho",
+    "book of sothis": "The Book of Sothis", "sothis": "The Book of Sothis", "pseudo-manetho": "Pseudo-Manetho",
+    "old chronicle": "The Old Chronicle", "eratosthenes": "Eratosthenes' List of Theban Kings",
+    "nonnus": "Dionysiaca", "dionysiaca of nonnus": "Dionysiaca",
+    "phenomena": "Phaenomena", "aratus phaenomena": "Phaenomena",
+    "anthology": "Greek Anthology", "palatine anthology": "Greek Anthology", "anthologia graeca": "Greek Anthology",
+    "anthologia palatina": "Greek Anthology",
+    "solinus": "Polyhistor", "collectanea rerum memorabilium": "Polyhistor", "de mirabilibus mundi": "Polyhistor",
+    "melito": "On Pascha", "peri pascha": "On Pascha", "on the passover": "On Pascha", "melito on pascha": "On Pascha",
+    "gregory of tours": "History of the Franks", "historia francorum": "History of the Franks",
+    "ten books of histories": "History of the Franks",
+    "jerahmeel": "Chronicles of Jerahmeel", "chronicle of jerahmeel": "Chronicles of Jerahmeel",
+    "sefer ha-zikhronot": "Chronicles of Jerahmeel", "book of memory": "Chronicles of Jerahmeel",
+    "didascalia": "Didascalia Apostolorum", "didascalia apostolorum": "Didascalia Apostolorum",
+    "syriac didascalia": "Didascalia Apostolorum", "teaching of the apostles (didascalia)": "Didascalia Apostolorum",
+    "sinodos": "Statutes of the Apostles",
+    "ethiopic statutes": "Statutes of the Apostles", "apostolic church order": "Statutes of the Apostles",
+    "apostolic church ordinances": "Statutes of the Apostles", "ecclesiastical canons of the apostles": "Statutes of the Apostles",
+    "book of the resurrection": "The Book of the Resurrection of Christ by Bartholomew",
+    "book of the resurrection of christ": "The Book of the Resurrection of Christ by Bartholomew",
+    "resurrection of christ by bartholomew": "The Book of the Resurrection of Christ by Bartholomew",
+    "repose of saint john": "The Repose of Saint John the Evangelist", "repose of john": "The Repose of Saint John the Evangelist",
+    "mysteries of saint john": "The Mysteries of Saint John and the Holy Virgin",
+    "mysteries of john": "The Mysteries of Saint John and the Holy Virgin",
+    "life of pisentius": "The Life of Pisentius", "pisentius": "The Life of Pisentius",
+    "encomium on john the baptist": "Encomium on John the Baptist",
+    "instructions of pachomius": "The Instructions of Apa Pachomius",
+    "instructions of apa pachomius": "The Instructions of Apa Pachomius",
     "disticha catonis": "Distichs of Cato", "dicta catonis": "Distichs of Cato", "distichs": "Distichs of Cato",
     "catonis disticha": "Distichs of Cato",
     "varro": "On Farming", "de re rustica": "On Farming", "res rusticae": "On Farming",
@@ -2618,7 +2657,8 @@ class ScriptureLookup:
                              "james_apocrypha.json",      # (M. R. James, 1924: scripts/build_gnosis.py james)
                              "james_apocrypha_more.json",     # (scripts/build_pseudepigrapha.py)
                              "gospel_fragments.json",         # (scripts/build_early_christian.py)
-                             "agrapha.json"],                 # (scripts/build_agrapha.py, from the library's own texts)
+                             "agrapha.json",                  # (scripts/build_agrapha.py, from the library's own texts)
+                             "coptic_apocrypha.json"],        # Budge, 1913 (scripts/build_religious_more.py)
             "apostolic_fathers": [
                 "1_clement.json",
                 "2_clement.json",
@@ -2708,6 +2748,15 @@ class ScriptureLookup:
                 "zosimus.json",                  # Zosimus's New History, 1814 (scripts/build_zosimus.py)
                 "hanno.json",                    # Schoff's Periplus of Hanno, 1913 (Sophia's make_hanno.py)
                 "philostratus_apollonius.json",  # Conybeare's Life of Apollonius, 1912 (Sophia's make_apollonius.py)
+                # (scripts/build_ancient_more.py)
+                "diodorus.json",                 # Oldfather's Loeb; Books 33-40 after Booth
+                "arrian.json",                   # Chinnock, 1884
+                "dio.json",                      # Cary's Loeb
+                "manetho.json",                  # Waddell's Loeb
+                "nonnus.json",                   # Rouse's Loeb (line-chunked)
+                "aratus.json",                   # Mair's Loeb (line-chunked)
+                "greek_anthology.json",          # Paton's Loeb
+                "solinus.json",                  # Apps, 2011
             ],
             "jewish": [
                 "josephus.json",
@@ -2716,6 +2765,7 @@ class ScriptureLookup:
                 "toledot_yeshu.json",            # (scripts/build_toledot.py)
                 "josippon.json",                 # (Morwyng, 1558: scripts/build_josippon.py)
                 "igros_kodesh.json",             # the Lubavitcher Rebbe's letters, Touger's selections (scripts/build_igros.py)
+                "jerahmeel.json",                # Gaster, 1899 (scripts/build_religious_more.py)
             ],
             "bahai": [
                 "kitab_i_aqdas.json",
@@ -2943,6 +2993,7 @@ class ScriptureLookup:
                 "lactantius.json",
                 "malchion.json",
                 "mar_jacob.json",
+                "melito.json",                   # On Pascha, Hawthorne 1975 (scripts/build_religious_more.py)
                 "mathetes.json",
                 "methodius.json",
                 "minucius_felix.json",
@@ -3002,6 +3053,8 @@ class ScriptureLookup:
                 # ── Added from Schaff (scripts/build_fathers.py) ──────────
                 "church_councils.json",
                 "apostolic_constitutions.json",
+                "didascalia.json",               # Gibson, 1903 (scripts/build_religious_more.py)
+                "statutes_of_the_apostles.json", # Horner's Ethiopic Statutes, 1904 (scripts/build_religious_more.py)
                 "early_liturgies.json",
                 "ancient_syriac_documents.json",
                 "remains_of_the_second_and_third_centuries.json",
@@ -3026,6 +3079,7 @@ class ScriptureLookup:
                 "milton.json",
                 "pilgrims_progress.json",
                 "medieval_writers.json",         # Anselm to Catherine (scripts/build_catholic_classics.py)
+                "gregory_of_tours.json",         # Brehaut, 1916 (scripts/build_religious_more.py)
             ],
             # the Reformation and its heirs (scripts/build_reformation.py)
             "reformation": [

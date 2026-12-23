@@ -73,7 +73,7 @@ BOOKS_TREE = [
                 "Letter of Pontius Pilate", "Report of Pilate: First Greek Form",
                 "Report of Pilate: Second Greek Form", "The Giving Up of Pontius Pilate",
                 "The Death of Pilate, Who Condemned Jesus", "The Narrative of Joseph",
-                "The Avenging of the Saviour",
+                "The Avenging of the Saviour", "The Book of the Resurrection of Christ by Bartholomew",
             ]),
             ("The Passing of Mary", [
                 "The Book of John Concerning the Falling Asleep of Mary",
@@ -85,7 +85,8 @@ BOOKS_TREE = [
             # ("the John cycle": an apostle's acts with the later texts that grew from them; not plain "John",
             # which is the Gospel)
             ("John Cycle", ["Acts of John", "Virtues of John",
-                            "Acts of the Holy Apostle and Evangelist John the Theologian"]),
+                            "Acts of the Holy Apostle and Evangelist John the Theologian",
+                            "The Repose of Saint John the Evangelist"]),
             ("Peter Cycle", ["Acts of Peter", "Acts of Peter: Peter's Daughter",
                              "Acts of the Holy Apostles Peter and Paul", "Acts of Peter and Andrew", "Preaching of Peter"]),
             ("Paul Cycle", ["Acts of Paul", "Acts of Paul and Thecla", "The Acts of Xanthippe and Polyxena"]),
@@ -104,7 +105,7 @@ BOOKS_TREE = [
         ("Apocryphal Apocalypses", [
             "Ethiopic Apocalypse of Peter", "The Greek Apocalypse of Peter", "Fragments of the Apocalypse of Peter",
             "Revelation of Paul", "The Vision of Paul", "Apocalypse of Thomas", "Revelation of John",
-            "The Apocalypse of the Virgin", "Questions of Bartholomew",
+            "The Apocalypse of the Virgin", "Questions of Bartholomew", "The Mysteries of Saint John and the Holy Virgin",
         ]),
     ]),
     # Judaism by era (the owner, 2026-11-10). The pseudepigrapha as Charlesworth's Old Testament Pseudepigrapha divides
@@ -313,7 +314,7 @@ BOOKS_TREE = [
                 "Mechilta","Sifra","Sifre Bamidbar","Sifre Devarim",
             ]),
             ("Aggadic Midrash", [
-                "Pirkei DeRabbi Eliezer","Midrash Tanchuma",
+                "Pirkei DeRabbi Eliezer","Midrash Tanchuma","Avot DeRabbi Natan",
             ]),
             # (Ginzberg's retelling of the legends from all of these, Creation to Esther)
             "Legends of the Jews",
@@ -440,7 +441,7 @@ BOOKS_TREE = [
                 "Mishnah Torah",
             ]),
         ]),
-        "Book of Jasher", "Words of Gad the Seer", "Josippon",
+        "Book of Jasher", "Words of Gad the Seer", "Josippon", "Chronicles of Jerahmeel",
         ("Toledot Yeshu", ["Toledot Yeshu", "Toledot Yeshu: Strasbourg Manuscript"]),
     ]),
     ("☪️ Islamic", [
@@ -627,6 +628,10 @@ BOOKS_TREE = [
             ("Hesiod", ["Theogony", "Works and Days", "Shield of Heracles"]),
             ("Homeric", ["Homeric Hymns"]),
             ("Orphic", ["Orphic Hymns", "Orphic Gold Tablets"]),
+            ("Nonnus", ["Dionysiaca"]),
+        ]),
+        ("Epigram", [
+            ("Greek Anthology", ["Greek Anthology"]),
         ]),
         ("Presocratics & Pythagoreans", [
             ("Presocratic", [
@@ -719,11 +724,17 @@ BOOKS_TREE = [
         ]),
         ("Oracles", ["Delphic Maxims", "Oracular Statements", "Chaldaean Oracles"]),
         ("Historians", [
+            ("Manetho", ["Manetho", "Pseudo-Manetho", "Eratosthenes' List of Theban Kings", "The Old Chronicle",
+                         "The Book of Sothis"]),
+            ("Diodorus Siculus", ["Library of History"]),
+            ("Arrian", ["Anabasis of Alexander"]),
+            ("Cassius Dio", ["Roman History (Dio)"]),
             ("Zosimus", ["New History"]),
             ("Hanno", ["The Periplus of Hanno"]),
             ("Philostratus", ["Life of Apollonius of Tyana"]),
         ]),
         ("Science & Astrology", [
+            ("Aratus", ["Phaenomena"]),
             ("Ptolemy", ["Tetrabiblos", "Centiloquy"]),
         ]),
         ("Fables", [
@@ -776,6 +787,7 @@ BOOKS_TREE = [
         ]),
         ("Science", [
             ("Pliny the Elder", ["Natural History"]),
+            ("Solinus", ["Polyhistor"]),
         ]),
         ("Myth & Legend", [
             ("Hyginus", ["Fabulae", "Astronomica"]),
@@ -1198,6 +1210,7 @@ BOOKS_TREE = [
             ("Theophilus", ["Theophilus to Autolycus"]),
             ("Minucius Felix", ["Octavius"]),
             ("Hermias", ["Derision of Gentile Philosophers"]),
+            ("Melito of Sardis", ["On Pascha"]),
         ]),
         ("Greek Fathers Before Nicaea", [
             ("Irenaeus of Lyons", ["Against Heresies","Fragments from the Lost Writings of Irenaeus"]),
@@ -1375,6 +1388,7 @@ BOOKS_TREE = [
                 "The History of the Monks of Egypt","The Life of St. Anthony (Budge)","The Rule of Pachomius",
             ]),
             ("Palladius", ["The Lausiac History","Dialogue on the Life of St. John Chrysostom"]),
+            ("Coptic Monks", ["The Instructions of Apa Pachomius", "The Life of Pisentius", "Encomium on John the Baptist"]),
             ("John Cassian", ["Institutes","Conferences","On the Incarnation of the Lord (Against Nestorius)"]),
             "Rule of Benedict",
             ("Philokalia", ["A Century of Spiritual Texts (Theodoros the Great Ascetic)"]),
@@ -1387,7 +1401,7 @@ BOOKS_TREE = [
                 "Apostolic Canons","Canons of Ancyra","Canons of Neocaesarea","Canons of Gangra","Canons of Antioch",
                 "Canons of Laodicea","Canons of Sardica","Canons of Carthage",
             ]),
-            "Apostolic Constitutions",
+            "Apostolic Constitutions", "Didascalia Apostolorum", "Statutes of the Apostles",
             ("Early Liturgies", ["Liturgy of St. James","Liturgy of St. Mark","Liturgy of Addai and Mari"]),
         ]),
         ("Early Church Documents", [
@@ -1439,6 +1453,7 @@ BOOKS_TREE = [
             ("Photius of Constantinople", ["Bibliotheca (Codices 1-165)"]),
         ]),
         ("Latin West", [
+            ("Gregory of Tours", ["History of the Franks"]),
             ("Bede the Venerable", ["Ecclesiastical History of the English People"]),
             ("Jacobus de Voragine", ["The Golden Legend"]),
             "Physiologus",
@@ -2085,7 +2100,7 @@ _MIDRASH_SECTIONS: dict[str, int] = {
     "Esther Rabbah": 10, "Eichah Rabbah": 5, "Shir HaShirim Rabbah": 8,
     "Kohelet Rabbah": 12, "Mechilta": 9, "Sifra": 15,
     "Sifre Bamidbar": 161, "Sifre Devarim": 357,
-    "Pirkei DeRabbi Eliezer": 54, "Midrash Tanchuma": 54,
+    "Pirkei DeRabbi Eliezer": 54, "Midrash Tanchuma": 54, "Avot DeRabbi Natan": 41,
 }
 
 # ── Targum book chapter counts (mirrors Bible) ─────────────────────────────────
@@ -2297,7 +2312,7 @@ _MIDRASH_BOOKS = {
     "Bereshit Rabbah","Shemot Rabbah","Vayikra Rabbah","Bamidbar Rabbah",
     "Devarim Rabbah","Ruth Rabbah","Esther Rabbah","Eichah Rabbah",
     "Shir HaShirim Rabbah","Kohelet Rabbah","Mechilta","Sifra",
-    "Sifre Bamidbar","Sifre Devarim","Pirkei DeRabbi Eliezer","Midrash Tanchuma",
+    "Sifre Bamidbar","Sifre Devarim","Pirkei DeRabbi Eliezer","Midrash Tanchuma","Avot DeRabbi Natan",
 }
 
 # Zohar parashot (cited as: Zohar Bereshit 5)

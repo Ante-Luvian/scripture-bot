@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "scripts" / ".cache" / "latin"
-BASE = "https://penelope.uchicago.edu/Thayer/"
+BASE = "http://penelope.uchicago.edu/Thayer/"     # (plain http: the https certificate expired in December 2026)
 UA = {"User-Agent": "ScriptureBotCorpusBuilder/1.0 (Discord bot; low-volume one-off import)"}
 
 
