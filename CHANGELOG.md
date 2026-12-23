@@ -4,6 +4,10 @@ What's new, newest first. When the bot starts after an update, she posts any
 entries a server hasn't seen yet to that server's changelog channel
 (`!changelogsetup #channel`); anyone can read recent ones with `!changelog`.
 
+## 2026-12-23 · Eusebius' Chronicle and Stephen Gobar
+- ✝️ **New: Eusebius' *Chronicle*, Book 1.** Eusebius, the first historian of the Church (about AD 260-339), set out to line up the histories of the Chaldeans, Assyrians, Hebrews, Egyptians, Greeks and Romans in one timeline, quoting the older historians as he went: Berossus on the Flood, Manetho's Egyptian dynasties, the Greek and Roman king-lists. Book 1 survives whole only in an Armenian translation; this is Robert Bedrosian's English of it (2008), in its 111 numbered sections. Try `!verse Eusebius Chronicle 1:1` for why he warns that dates can never be fully certain, or `!verse Eusebius Chronicle 3` for the kings before the Flood.
+- 📚 **New: Photius on Stephen Gobar.** Photius, a 9th-century patriarch of Constantinople, wrote summaries of the books he read (his *Bibliotheca*). Number 232 describes a lost 6th-century book by one Stephen Gobar that set the Church Fathers' sayings against each other on 70 questions: was John the Baptist conceived in October or November, will we rise in the same body, did Paul write Hebrews. Adolf von Harnack's translation (1923). Try `!verse Stephen Gobar 1:2` or `!verse Stephen Gobar 2:15`.
+
 ## 2026-12-23 · Greek and Roman historians, early church orders, Coptic apocrypha
 - 🏛️ **New: Diodorus Siculus, *Library of History*.** A Sicilian Greek's history of the whole known world, from the myths of Egypt and the gods down to Caesar's time (1st century BC), in forty books, many surviving only in fragments. Oldfather's translation. Cite it as book.chapter:section: `!verse Diodorus 1.1:1` for his reasons for writing history.
 - 🏛️ **New: Arrian, *Anabasis of Alexander*.** The best surviving account of Alexander the Great's campaigns, from the memoirs of his generals. E. J. Chinnock's translation (1884). Try `!verse Arrian 7.28` for Arrian's verdict on Alexander's character.

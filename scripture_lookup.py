@@ -1199,6 +1199,13 @@ ALIASES: dict[str, str] = {
     "encomium on john the baptist": "Encomium on John the Baptist",
     "instructions of pachomius": "The Instructions of Apa Pachomius",
     "instructions of apa pachomius": "The Instructions of Apa Pachomius",
+    "chronicle of eusebius": "Chronicle (Eusebius)", "eusebius chronicle": "Chronicle (Eusebius)",
+    "chronicon eusebius": "Chronicle (Eusebius)", "eusebius chronicon": "Chronicle (Eusebius)",
+    "chronicle eusebius": "Chronicle (Eusebius)",
+    "stephen gobar": "Bibliotheca, Codex 232 (Stephen Gobar)", "stephanus gobarus": "Bibliotheca, Codex 232 (Stephen Gobar)",
+    "gobar": "Bibliotheca, Codex 232 (Stephen Gobar)", "gobarus": "Bibliotheca, Codex 232 (Stephen Gobar)",
+    "photius codex 232": "Bibliotheca, Codex 232 (Stephen Gobar)", "bibliotheca codex 232": "Bibliotheca, Codex 232 (Stephen Gobar)",
+    "codex 232": "Bibliotheca, Codex 232 (Stephen Gobar)",
     "disticha catonis": "Distichs of Cato", "dicta catonis": "Distichs of Cato", "distichs": "Distichs of Cato",
     "catonis disticha": "Distichs of Cato",
     "varro": "On Farming", "de re rustica": "On Farming", "res rusticae": "On Farming",
@@ -3055,6 +3062,8 @@ class ScriptureLookup:
                 "apostolic_constitutions.json",
                 "didascalia.json",               # Gibson, 1903 (scripts/build_religious_more.py)
                 "statutes_of_the_apostles.json", # Horner's Ethiopic Statutes, 1904 (scripts/build_religious_more.py)
+                "eusebius_chronicle.json",       # Bedrosian, 2008 (scripts/build_religious_more.py)
+                "photius_codex_232.json",        # Harnack, 1923 (scripts/build_religious_more.py)
                 "early_liturgies.json",
                 "ancient_syriac_documents.json",
                 "remains_of_the_second_and_third_centuries.json",

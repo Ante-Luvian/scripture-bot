@@ -1374,7 +1374,7 @@ BOOKS_TREE = [
         ]),
         ("Church Historians", [
             ("Eusebius of Caesarea", [
-                "Church History","Life of Constantine","Oration in Praise of Constantine",
+                "Church History","Chronicle (Eusebius)","Life of Constantine","Oration in Praise of Constantine",
                 "Demonstratio Evangelica","Praeparatio Evangelica","Theophania",
             ]),
             ("Socrates Scholasticus", ["Ecclesiastical History"]),
@@ -1450,7 +1450,7 @@ BOOKS_TREE = [
                                       "1 John", "2 John", "3 John", "Jude", "Revelation"))]),
         ("Byzantine", [
             ("Cosmas Indicopleustes", ["The Christian Topography"]),
-            ("Photius of Constantinople", ["Bibliotheca (Codices 1-165)"]),
+            ("Photius of Constantinople", ["Bibliotheca (Codices 1-165)", "Bibliotheca, Codex 232 (Stephen Gobar)"]),
         ]),
         ("Latin West", [
             ("Gregory of Tours", ["History of the Franks"]),

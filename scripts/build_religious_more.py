@@ -13,6 +13,10 @@ Jewish and Christian works the library lacked (the owner's list, 2026-12-23):
                                                                   -> data/patristics/statutes_of_the_apostles.json
   budge_coptic  Budge's Coptic Apocrypha (1913), the six English translations
                                                                   -> data/nt_apocrypha/coptic_apocrypha.json
+  chronicle   Eusebius' Chronicle, Book 1 (Bedrosian, 2008, from the Armenian), sections 1-111
+                                                                  -> data/patristics/eusebius_chronicle.json
+  gobar       Photius, Bibliotheca codex 232, on Stephen Gobar (Harnack, 1923)
+                                                                  -> data/patristics/photius_codex_232.json
 
 The last three are from the Internet Archive's OCR (scripts/ia_text.py), used because it is good (the owner allowed
 archive.org "if and only if the OCR isn't shitty", 2026-12-23): each was checked against a list of the words in it no
@@ -477,8 +481,123 @@ def budge_coptic() -> None:
     save("nt_apocrypha/coptic_apocrypha.json", "trans. E. A. Wallis Budge (1913)", books)
 
 
+def _tertullian(name: str) -> str:
+    import urllib.request
+    path = ROOT / "scripts" / ".cache" / "tertullian" / name
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(urllib.request.urlopen(urllib.request.Request(
+            f"https://www.tertullian.org/fathers/{name}", headers={"User-Agent": "ScriptureBotCorpusBuilder/1.0"}),
+            timeout=60).read())
+    raw = path.read_bytes()
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return raw.decode("cp1252")
+
+
+def _blocks(t: str) -> list:
+    """An HTML page as paragraphs; a heading comes back as ("h", text), a paragraph as ("p", text)."""
+    import html as _html
+    t = re.sub(r"(?is)<(h[1-6])\b[^>]*>(.*?)</\1>", lambda m: "\n\n@@H " + re.sub(r"\s+", " ", m.group(2)) + "\n\n", t)
+    t = re.sub(r"(?i)<(p|br|hr|center|div|table|tr)\b[^>]*>|</(p|center|div|tr|table)>", "\n\n", t)
+    t = _html.unescape(re.sub(r"<[^>]+>", "", t)).replace("\xa0", " ")
+    out = []
+    for b in re.split(r"\n\s*\n", t):
+        b = re.sub(r"\s+", " ", b).strip()
+        if b.startswith("@@H "):
+            out.append(("h", b[4:].strip()))
+        elif b:
+            out.append(("p", b))
+    return out
+
+
+# ── Eusebius, Chronicle, Book 1 ────────────────────────────────────────────
+# Robert Bedrosian's translation (2008) from the Armenian, the only full witness to Book 1 (placed by him in the public
+# domain), as Roger Pearse's tertullian.org gives it: a chapter for each of the translation's numbered sections [1]-[111],
+# a paragraph a verse, the headings (Berossus, Abydenus, Manetho's dynasties...) in italics leading what they head.
+# Left out: the "[g12]" marks, which point into the Armenian text. Book 2, the tables, survives in Jerome's Latin.
+
+def chronicle() -> None:
+    t = _tertullian("eusebius_chronicon_02_text.htm")
+    t = t[t.find("</h1>") + 5:t.find("This text was translated and placed online")]
+    t = re.sub(r"\s*\[g\d+\]", "", t)
+
+    def table(m):                                        # (a king-list table: one verse, a line a row, "1. Alorus 10 sars")
+        rows = []
+        for row in re.findall(r"(?is)<tr\b.*?</tr>", m.group(0)):
+            cells = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", c)).strip()
+                     for c in re.findall(r"(?is)<td\b[^>]*>(.*?)</td>", row)]
+            cells = [c for c in cells if c]
+            if cells:
+                if re.fullmatch(r"\d+", cells[0]) and len(cells) > 1:
+                    cells[0] += "."
+                rows.append(" ".join(cells))
+        return "<p>" + " @@BR ".join(rows) + "</p>"
+    t = re.sub(r"(?is)<table\b.*?</table>", table, t)
+    chapters, cur, pending = {}, None, []
+    for kind, s in _blocks(t):
+        s = s.replace(" @@BR ", "\n")
+        m = re.match(r"\[(\d+)\]\s*", s)
+        if m:
+            cur, s = m.group(1), s[m.end():]
+            expect(cur not in chapters and int(cur) == len(chapters) + 1, f"Chronicle: section {cur} out of order")
+            chapters[cur] = []
+        if kind == "h":
+            if s:
+                pending.append(f"*{s.strip('* ')}*")
+            continue
+        chapters[cur].append("\n".join(pending + [s]))
+        pending = []
+    if pending:
+        chapters[cur].append("\n".join(pending))
+    expect(len(chapters) == 111, f"Chronicle: {len(chapters)} sections")
+    save("patristics/eusebius_chronicle.json", "trans. Robert Bedrosian (2008), from the Armenian",
+         {"Chronicle (Eusebius)": {c: {str(i): v for i, v in enumerate(vs, 1)} for c, vs in chapters.items()}})
+
+
+# ── Photius, Bibliotheca, codex 232 (Stephen Gobar) ────────────────────────
+# Adolf von Harnack's translation (Harvard Theological Review 16, 1923) of Photius's whole notice of Stephen Gobar's
+# collection of contradictory sayings of the Fathers; Photius's own remarks are in square brackets. Chapter 1: the
+# notice's opening and Gobar's 52 general chapters (verse 0 the opening, then one verse per chapter, by its number);
+# chapter 2: the 18 special chapters, by number, after Photius's note introducing them. Harnack's study and notes
+# around it are left out, and his footnote numbers and page marks.
+
+def gobar() -> None:
+    t = _tertullian("harnack_stephen_gobar.htm")
+    t = t[t.find("Codex CCXXXII</b>") + 17:t.find("The Person and Work of Gobarus")]
+    t = re.sub(r"(?is)<a href=\"#\d+\">\s*<sup>\d+</sup>\s*</a>", "", t)
+    t = re.sub(r"(?is)<a name=\"p\d+\">\s*<span class=pb>\|\d+</span>\s*</a>", " ", t)
+    paras = [s for _, s in _blocks(t)]
+    paras = [re.sub(r"\s*§\s*1\.?$", "", p).strip() for p in paras]
+    paras = [p for p in paras if p]
+    expect(paras[-1].startswith("[As far as this"), f"Gobar: ends {paras[-1][:40]!r}")
+    # (a paragraph is a verse under the first chapter number it gives; where Photius runs several together, "(38)...
+    # (41)" or the special chapters "(1)...(5)", they stay one verse under the first, the numbers kept in the text)
+    one, two, part = {"0": []}, {"0": []}, 1
+    for p in paras:
+        if p.startswith("[So far the author has treated"):
+            part = 2
+        target = one if part == 1 else two
+        m = re.match(r"(?:\[[^\]]*\]\s*)?\((\d+)\)\s*", p)
+        if not m:
+            last = list(target)[-1]
+            if last == "0":
+                target["0"].append(p)
+            else:
+                target[last] += "\n" + p
+        elif p.startswith("("):
+            target[m.group(1)] = p[m.end():]
+        else:                                            # (Photius's note, then the chapter it introduces)
+            target[m.group(1)] = p
+    one["0"], two["0"] = "\n".join(one["0"]), "\n".join(two["0"])
+    expect(len(one) == 50 and len(two) == 9, f"Gobar: {len(one) - 1} and {len(two) - 1} verses")
+    save("patristics/photius_codex_232.json", "trans. Adolf von Harnack (1923)",
+         {"Bibliotheca, Codex 232 (Stephen Gobar)": {"1": one, "2": two}})
+
+
 STEPS = {"jerahmeel": jerahmeel, "melito": melito, "gregory": gregory, "didascalia": didascalia, "statutes": statutes,
-         "budge_coptic": budge_coptic}
+         "budge_coptic": budge_coptic, "chronicle": chronicle, "gobar": gobar}
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or list(STEPS):
