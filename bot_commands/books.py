@@ -628,6 +628,7 @@ BOOKS_TREE = [
             ("Hesiod", ["Theogony", "Works and Days", "Shield of Heracles"]),
             ("Homeric", ["Homeric Hymns"]),
             ("Orphic", ["Orphic Hymns", "Orphic Gold Tablets"]),
+            ("Callimachus", ["Hymns (Callimachus)"]),
             ("Nonnus", ["Dionysiaca"]),
         ]),
         ("Epigram", [
@@ -736,6 +737,7 @@ BOOKS_TREE = [
         ]),
         ("Oracles", ["Delphic Maxims", "Oracular Statements", "Chaldaean Oracles"]),
         ("Historians", [
+            ("Cory's Ancient Fragments", ["Ancient Fragments (Cory)"]),   # (Berossus, Sanchoniatho and others, 1832)
             ("Manetho", ["Manetho", "Pseudo-Manetho", "Eratosthenes' List of Theban Kings", "The Old Chronicle",
                          "The Book of Sothis"]),
             ("Diodorus Siculus", ["Library of History"]),
@@ -1344,6 +1346,7 @@ BOOKS_TREE = [
                 "The Life of Malchus, the Captive Monk","The Life of S. Hilarion",
             ]),
             ("Rufinus", ["Apology (Rufinus)","Commentary on the Apostles' Creed","Prefaces and Other Works"]),
+            ("Egeria", ["Pilgrimage of Egeria"]),
             ("Augustine of Hippo", [
                 "Confessions","City of God","On the Trinity","Enchiridion",
                 "On Christian Doctrine","On Nature and Grace",

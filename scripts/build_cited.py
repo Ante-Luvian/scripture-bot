@@ -6,6 +6,12 @@ Projects\\Pseudepigrapha\\missing_texts.md) that the library lacked, where a pub
               1-10 and 12 (Book 11 is lost; Book 1 chapters 2-8 the translators left out), "book.chapter" with each
               book's list of chapters as its chapter 0; Book 10's fragments under the first chapter they cover
                                                                   -> data/patristics/zachariah_chronicle.json
+  onomasticon  Eusebius' Onomasticon (Wolf, 1971), tertullian.org             -> data/patristics/onomasticon.json
+  praeparatio  Eusebius' Praeparatio Evangelica (Gifford, 1903), tertullian.org -> data/patristics/praeparatio_evangelica.json
+  egeria      The Pilgrimage of Etheria (McClure and Feltoe, 1919), CCEL      -> data/patristics/egeria.json
+  cory        Cory's Ancient Fragments (1832), sacred-texts' archive          -> data/classical/cory_ancient_fragments.json
+  callimachus Callimachus' Hymns (Mair, 1921), theoi.com, line-chunked        -> data/classical/callimachus.json
+  cicero, theocritus, aristophanes, romances, ptahhotep: Gutenberg (see each step)
 
 Afterwards: python scripts/clean_corpora.py.
 
@@ -288,6 +294,178 @@ def ptahhotep() -> None:
     save("ancient_near_east/ptahhotep.json", "trans. Battiscombe G. Gunn (1906)", out)
 
 
+# ── Cory, Ancient Fragments ────────────────────────────────────────────────
+
+def _get(url: str, folder: str) -> str:
+    import urllib.request
+    path = ROOT / "scripts" / ".cache" / folder / url.rstrip("/").split("/")[-1]
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(urllib.request.urlopen(urllib.request.Request(
+            url, headers={"User-Agent": "ScriptureBotCorpusBuilder/1.0"}), timeout=60).read())
+    raw = path.read_bytes()
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return raw.decode("cp1252")
+
+
+_CORY = ["The Theology of the Phoenicians, from Sanchoniatho", "Berossus, from Alexander Polyhistor",
+         "Berossus, from Apollodorus", "Berossus, from Abydenus", "Berossus, from Josephus etc.",
+         "Megasthenes, from Abydenus", "Supplemental Fragments and Extracts", "The Chaldaean Oracles of Zoroaster",
+         "Hermetic Fragments", "Orphic Fragments", "Pythagorean Fragments", "The Theogonies"]
+
+
+def cory() -> None:
+    """I. P. Cory's Ancient Fragments (1832; sacred-texts' archive, transcribed by Christopher M. Weimer): its twelve
+    sections as chapters (1 Sanchoniatho, 2-5 Berossus, 6 Megasthenes, 7 the supplemental fragments, 8 the Chaldaean
+    Oracles, 9 Hermetic, 10 Orphic, 11 Pythagorean, 12 the Theogonies), a fragment a verse under Cory's italic
+    heading. Cory's introductory dissertation and notes, and the Greek beside his verse translations, are left out."""
+    import html as _html
+    chapters = {}
+    for n in range(1, 13):
+        t = _get(f"https://archive.sacred-texts.com/cla/af/af{n:02d}.htm", "cory")
+        t = t[t.find("<HR", t.upper().find("<BODY")):]
+        cut = t.find("footnotes=")
+        t = t[:cut if cut > 0 else len(t)]
+        t = t[:t.rfind("<HR")]
+        t = re.sub(r"(?is)<a name=\"fr_\d+\"></a>\s*<a href=\"#note_\d+\">.*?</a>", "", t)
+        t = re.sub(r"(?is)<small>(.*?)</small>", lambda m: m.group(1).lower(), t)
+        t = re.sub(r"(?is)<td[^>]*>(.*?)</td>",                       # (the Greek column beside a verse translation)
+                   lambda m: "" if len(re.findall(r"&#9[0-9]{2};|&#8[0-9]{3};", m.group(1))) > 20 else m.group(0), t)
+        t = re.sub(r"(?is)<p>(?:&nbsp;|\s)*(<h3)", r"\1", t)
+        verses, cur, numbered = [], None, False
+        for piece in re.split(r"(?i)(?=<(?:h2|h3|p|tr)\b)", t):
+            m = re.match(r"(?i)<(h2|h3|p|tr)\b", piece)
+            if not m:
+                continue
+            kind = m.group(1).lower()
+            cells = re.findall(r"(?is)<td[^>]*>(.*?)(?=<td|</tr|$)", piece) if kind == "tr" else [piece]
+            text = []
+            for c in cells:
+                c = re.sub(r"(?i)<br\s*/?>", "\x00" if kind == "h3" else "\n", c)
+                c = re.sub(r"\x00\s*", ": ", re.sub(r"(?<=[:.,;])\s*\x00", " ", c)) if kind == "h3" else c
+                c = _html.unescape(re.sub(r"<[^>]+>", "", c)).replace("\xa0", " ")
+                c = "\n".join(re.sub(r"[ \t]+", " ", line).strip() for line in c.splitlines() if line.strip())
+                if c:
+                    text.append(c)
+            if kind == "h2" or not text:
+                continue                                        # (h2: the page title, the chapter's name)
+            if kind == "h3":
+                head = re.sub(r"\b(Of|The|And|From|In|To|A|By|On)\b", lambda w: w.group(1).lower(),
+                              " ".join(text[0].split()).title()).replace("'S", "'s")
+                cur, numbered = [f"*{head[0].upper() + head[1:]}*"], False
+                verses.append(cur)
+                continue
+            if kind == "tr" and re.fullmatch(r"\d+\.", text[0]):     # (a numbered oracle or fragment: its own verse,
+                if numbered or cur is None:                         #  the first under a heading keeping the heading)
+                    cur = []
+                    verses.append(cur)
+                numbered = True
+                cur.append(text[0] + " " + "\n".join(text[1:]))
+                continue
+            if cur is None or kind == "p" and not numbered and not (len(cur) == 1 and cur[0].startswith("*")):
+                cur = []                                        # (prose: a paragraph a verse, the heading on the first)
+                verses.append(cur)
+            cur.append(" ".join(text) if kind == "tr" else text[0])
+        verses = ["\n".join(v) for v in verses if v and not (len(v) == 1 and v[0].startswith("*"))]
+        expect(verses, f"Cory {n}: empty")
+        chapters[str(n)] = {str(i): v for i, v in enumerate(verses, 1)}
+    save("classical/cory_ancient_fragments.json", "ed. and trans. I. P. Cory (1832)",
+         {"Ancient Fragments (Cory)": chapters})
+
+
+# ── Callimachus ────────────────────────────────────────────────────────────
+
+def callimachus() -> None:
+    """Callimachus's six Hymns in A. W. Mair's Loeb (1921), from theoi.com: line-chunked like the library's Aratus (Mair's
+    same volume), a paragraph keyed hymn.first-Greek-line ("Hymns (Callimachus) 1.4"). Mair's notes left out."""
+    import html as _html
+    import json as _json
+    chapters = {}
+    for page in ("CallimachusHymns1.html", "CallimachusHymns2.html"):
+        t = _get(f"https://www.theoi.com/Text/{page}", "theoi")
+        t = t[t.find("TRANSLATED BY A. W. MAIR"):]
+        t = re.sub(r"(?is)<sup>.*?</sup>", "", t)
+        hymn = None
+        for m in re.finditer(r"(?is)<(h3|p)\b[^>]*>(.*?)</\1>", t):
+            tag, body = m.group(1).lower(), m.group(2)
+            body = re.sub(r"(?is)<(i|em)>(.*?)</\1>", r"*\2*", body)
+            s = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", "", body))).strip()
+            if tag == "h3":
+                h = re.match(r"HYMN ([IVX]+)\.", s)
+                if not h:
+                    break                                   # (the notes)
+                hymn = roman(h.group(1))
+                continue
+            line = re.match(r"\[(\d+)\]\s*", s)
+            if hymn and line:
+                chapters[f"{hymn}.{line.group(1)}"] = {"1": s[line.end():]}
+    expect(len({c.split(".")[0] for c in chapters}) == 6, "Callimachus: not six hymns")
+    path = ROOT / "data" / "classical" / "callimachus.json"
+    path.write_text(_json.dumps({"source": "trans. A. W. Mair (1921)", "line_chunked": ["Hymns (Callimachus)"],
+                                 "books": {"Hymns (Callimachus)": chapters}}, ensure_ascii=False, indent=1),
+                    encoding="utf-8")
+    print(f"  classical/callimachus.json: Hymns (Callimachus): {len(chapters)} passages")
+
+
+# ── Egeria ─────────────────────────────────────────────────────────────────
+
+def egeria() -> None:
+    """The Pilgrimage of Etheria (Egeria), trans. M. L. McClure and C. L. Feltoe (1919; CCEL, transcribed by A. K. M.
+    Adam): the translators' thirty section headings as chapters, a paragraph a verse. Their edition has no chapter
+    numbers of the Latin text, so citations by Geyer's chapters can't be matched here. The footnotes (Scripture
+    references, mostly) are left out."""
+    import html as _html
+    t = _get("https://www.ccel.org/m/mcclure/etheria/etheria.htm", "egeria")
+    t = t.replace("\r\n", "\n")
+    t = t[t.find('<P CLASS="MH">THE PILGRIMAGE OF ETHERIA'):t.rfind('<P CLASS="TH">')]
+    pages = re.split(r"(?i)<hr>\s*<\d+>", t)
+    body = []
+    for pg in pages:
+        m = re.search(r"(?im)^[\s\x1b]*(?:<sup>\d+</sup>|\{footnote continu)", pg)   # (the page's notes)
+        body.append(re.sub(r"(?i)(?:\s|<p>|<br>)+$", "", pg[:m.start()] if m else pg))
+    t = body[0]
+    for pg in body[1:]:                                     # (a sentence running over the page joined up again)
+        pg = re.sub(r"(?i)^(?:\s|<p>)+", "", pg)
+        end = re.sub(r"<[^>]+>", "", t).rstrip()
+        t += "\n\n" + pg if re.search(r"[.!?:\"'\u201d\u2019)\]]$", end) or pg[:1].isupper() and end.endswith(".") else " " + pg
+    t = re.sub(r"(?i)<sup>\d+</sup>", "", t).replace("\x1b", "")
+    t = re.sub(r"(?<=[A-Za-z,;])[1-9](?=[\s,.;:])", "", t)      # (note numbers the transcription left unmarked: "Faran,4")
+    t = re.sub(r'(?is)<p class="MH">.*?</p>', "", t)
+    t = re.sub(r"(?is)<font[^>]*>\s*<i>\(Much is wanting\.\)</i>\s*</font>", "\n\n(*Much is wanting.*)\n\n", t)
+    t = re.sub(r"(?i)<br>\s*\n\s*\n", "\n\n", t)           # (a paragraph's end)
+    t = re.sub(r"(?i)<p>\s*\n\s*\n", "\n\n", t)
+    t = re.sub(r"(?i)</?i>", "*", t)
+    t = _html.unescape(re.sub(r"<[^>]+>", " ", t)).replace("\xa0", " ")
+    chapters, cur, part = {}, None, ""
+    for p in re.split(r"\n\s*\n", t):
+        p = re.sub(r"\s+", " ", p).strip()
+        p = re.sub(r"\*\s+([^*]+?)\s+\*", r"*\1*", p).replace("**", "")
+        if not p or re.fullmatch(r"[IVX]+", p):           # (Part II's section numerals: its sections are chapters)
+            continue
+        if p == "JERUSALEM":
+            part = "*Part II: Jerusalem*\n"                 # (the second part's title, over its first section)
+            continue
+        if re.fullmatch(r"[A-Z][A-Z ,.'()-]{4,90}", p) and not p.startswith(". ."):
+            head = re.sub(r"\b(Of|The|To|And|At|Into|In)\b", lambda w: w.group(1).lower(),
+                          re.sub(r"^[IVX]+\s+", "", p).title()).replace("'S ", "'s ")
+            head = re.sub(r"(^|\. )([a-z])", lambda w: w.group(1) + w.group(2).upper(), head)
+            cur = str(len(chapters) + 1)
+            chapters[cur] = [f"{part}*{head}*"]
+            part = ""
+            continue
+        if cur is None:
+            continue                                        # ("Much is wanting": the translators' note before the text)
+        if len(chapters[cur]) == 1 and chapters[cur][0].endswith("*"):
+            chapters[cur][0] += "\n" + p
+        else:
+            chapters[cur].append(p)
+    expect(len(chapters) == 32, f"Egeria: {len(chapters)} sections")
+    save("patristics/egeria.json", "trans. M. L. McClure and C. L. Feltoe (1919)",
+         {"Pilgrimage of Egeria": {c: {str(i): v for i, v in enumerate(vs, 1)} for c, vs in chapters.items()}})
+
+
 # ── Eusebius, Praeparatio Evangelica ───────────────────────────────────────
 
 def praeparatio() -> None:
@@ -344,7 +522,7 @@ def praeparatio() -> None:
          {"Praeparatio Evangelica": {c: {str(i): v for i, v in enumerate(vs, 1)} for c, vs in chapters.items() if vs}})
 
 
-STEPS = {"praeparatio": praeparatio, "zachariah": zachariah, "onomasticon": onomasticon, "cicero": cicero, "theocritus": theocritus,
+STEPS = {"callimachus": callimachus, "egeria": egeria, "cory": cory, "praeparatio": praeparatio, "zachariah": zachariah, "onomasticon": onomasticon, "cicero": cicero, "theocritus": theocritus,
          "aristophanes": aristophanes, "romances": romances, "ptahhotep": ptahhotep}
 
 if __name__ == "__main__":

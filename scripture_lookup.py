@@ -2298,6 +2298,15 @@ ALIASES: dict[str, str] = {
     "proof of the gospel": "Demonstratio Evangelica",
     "praeparatio evangelica": "Praeparatio Evangelica",
     "preparation of the gospel": "Praeparatio Evangelica", "preparation for the gospel": "Praeparatio Evangelica",
+    "callimachus": "Hymns (Callimachus)", "hymns of callimachus": "Hymns (Callimachus)",
+    "callimachus hymns": "Hymns (Callimachus)",
+    "cory": "Ancient Fragments (Cory)", "ancient fragments": "Ancient Fragments (Cory)",
+    "cory ancient fragments": "Ancient Fragments (Cory)", "cory's ancient fragments": "Ancient Fragments (Cory)",
+    "berossus": "Ancient Fragments (Cory)", "berosus": "Ancient Fragments (Cory)", "sanchoniatho": "Ancient Fragments (Cory)",
+    "sanchuniathon": "Ancient Fragments (Cory)", "sanchoniathon": "Ancient Fragments (Cory)",
+    "egeria": "Pilgrimage of Egeria", "etheria": "Pilgrimage of Egeria", "pilgrimage of etheria": "Pilgrimage of Egeria",
+    "itinerarium egeriae": "Pilgrimage of Egeria", "peregrinatio egeriae": "Pilgrimage of Egeria",
+    "peregrinatio aetheriae": "Pilgrimage of Egeria", "travels of egeria": "Pilgrimage of Egeria",
     "praep ev": "Praeparatio Evangelica", "praep. ev.": "Praeparatio Evangelica", "praeparatio": "Praeparatio Evangelica",
     "theophania eusebius": "Theophania",
     "against hierocles": "Against Hierocles",
@@ -2784,6 +2793,8 @@ class ScriptureLookup:
                 "theocritus.json",               # Lang (scripts/build_cited.py)
                 "aristophanes_more.json",        # Athenian Society, 1912 (scripts/build_cited.py)
                 "greek_romances.json",           # Bohn, 1855 (scripts/build_cited.py)
+                "cory_ancient_fragments.json",   # Cory, 1832 (scripts/build_cited.py)
+                "callimachus.json",              # Mair's Loeb, 1921 (scripts/build_cited.py; line-chunked)
             ],
             "jewish": [
                 "josephus.json",
@@ -3056,6 +3067,7 @@ class ScriptureLookup:
                 "eunomius.json",
                 "eusebius_of_caesarea.json",
                 "praeparatio_evangelica.json",   # Gifford, 1903 (scripts/build_cited.py)
+                "egeria.json",                   # McClure and Feltoe, 1919 (scripts/build_cited.py)
                 "evagrius_scholasticus.json",
                 "gildas.json",
                 "hermias.json",

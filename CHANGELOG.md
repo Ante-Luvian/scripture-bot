@@ -4,6 +4,11 @@ What's new, newest first. When the bot starts after an update, she posts any
 entries a server hasn't seen yet to that server's changelog channel
 (`!changelogsetup #channel`); anyone can read recent ones with `!changelog`.
 
+## 2026-12-23 · Egeria's pilgrimage, Berossus and Callimachus
+- ✝️ **New: the *Pilgrimage of Egeria*.** A woman pilgrim's letters home from the Holy Land around AD 381-384: her climb of Sinai, the sites of the Exodus, Edessa, and then the most detailed early account of how the church in Jerusalem worshipped through the day and through Holy Week. McClure and Feltoe's translation (1919), a chapter for each of their section headings: `!verse Egeria 2` for the ascent of Sinai, `!verse Egeria 29` for Holy Week.
+- 🏛️ **New: Cory's *Ancient Fragments* (1832).** The scraps of lost ancient historians that survive only as quotations: Berossus the Babylonian priest on the creation and the Flood, Sanchoniatho on the Phoenician gods, Megasthenes, the Chaldaean Oracles, Orphic and Pythagorean fragments. Try `!verse Berossus 2:1` for Berossus' Flood story.
+- 🏛️ **New: Callimachus' *Hymns*,** six hymns to Zeus, Apollo, Artemis, Delos, Athena and Demeter by the Alexandrian poet (3rd century BC), in Mair's translation (1921), cited by the Greek line: `!verse Callimachus 1:4`.
+
 ## 2026-12-23 · Eusebius' Preparation for the Gospel, complete
 - ✝️ **Fixed and completed: Eusebius' *Preparation for the Gospel* (*Praeparatio Evangelica*).** Eusebius' case that Christianity was right to leave Greek religion for the Hebrew scriptures, built from long quotations of Greek writers, many of them lost except here: Jewish authors like Artapanus, Eupolemus, Aristobulus and Ezekiel the Tragedian, and philosophers from Plato to Numenius. Before, the bot had only two garbled chapters of it; now all fifteen books are in, in Gifford's translation (1903), cited book.chapter as scholars cite it: `!verse Praep. Ev. 9.27` for Artapanus on Moses, or `!verse Praeparatio Evangelica 13.12` for Aristobulus.
 
