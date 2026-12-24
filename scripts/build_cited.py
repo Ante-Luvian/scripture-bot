@@ -288,7 +288,63 @@ def ptahhotep() -> None:
     save("ancient_near_east/ptahhotep.json", "trans. Battiscombe G. Gunn (1906)", out)
 
 
-STEPS = {"zachariah": zachariah, "onomasticon": onomasticon, "cicero": cicero, "theocritus": theocritus,
+# ── Eusebius, Praeparatio Evangelica ───────────────────────────────────────
+
+def praeparatio() -> None:
+    """Gifford's translation (1903; tertullian.org, transcribed by Roger Pearse) of all fifteen books, keyed book.chapter
+    by Gifford's chapters, a paragraph a verse; chapter b.0 is the opening of a book before its first chapter (Book 13's
+    preface). Gifford's contents lists, page references and notes are left out; his bracketed marginal names of the
+    authors quoted ("[PORPHYRY]") are kept, in italics. Book 13 has no chapter 20 heading in the transcription (the
+    Phaedrus passage is cut there), so that text stays in 13.19. Replaces the two-chapter scrape that was in
+    eusebius_of_caesarea.json."""
+    chapters = {}
+    for n in range(1, 16):
+        t = _tertullian(f"eusebius_pe_{n:02d}_book{n}.htm")
+        m = re.search(r'(?i)<a name="?#?1"?>', t)
+        expect(m is not None, f"Praeparatio {n}: no notes")
+        t = _tert_clean(t[:t.rfind("<", 0, m.start())])
+        listed, cur, lead = 0, 0, []
+        started = False
+        for kind, p in _blocks(t):
+            p = p.replace("\xa0", " ").strip()
+            c = re.match(r"CHAPTER[,\s]+([IVXLC]+)\b[.\s]*(?:-+\s*[^a-z]*$)?", p)    # (Book 15: "CHAPTER XXIV ---- OF ...")
+            if not started:
+                if re.match(r"BOOK [IVX]+$", p):
+                    started = True
+                continue
+            if c and cur == 0 and roman(c.group(1)) == 2 and lead:     # (Book 8: its chapter I is headed "PREFACE")
+                chapters[f"{n}.1"], lead, cur = lead, [], 1
+            if c and (roman(c.group(1)) == cur + 1 or (n, cur) == (13, 19) and roman(c.group(1)) == 21):
+                cur = roman(c.group(1))             # (13.20 has no heading in the transcription: its text runs on in 13.19)
+                chapters[f"{n}.{cur}"] = []
+                rest = p[c.end():].strip()
+                if rest:
+                    chapters[f"{n}.{cur}"].append(rest)
+                continue
+            if cur == 0:
+                r = re.match(r"([IVXLC]+)\.?\s", p)
+                if r:
+                    listed = max(listed, roman(r.group(1)))
+                elif re.search(r"\bp\.?\s*\d+\s*[a-d]?$", p):          # (a contents line without its numeral)
+                    pass
+                elif p == "CONTENTS":
+                    pass
+                elif _caps(p):
+                    lead.append(f"*{p[0] + p[1:].lower()}*")
+                elif p not in ("CONTENTS", "PREFACE") and not re.fullmatch(r"p\.?\s*\d+\s*[a-d]?(?:\s*\d+)?", p):
+                    lead.append(p)
+                continue
+            p = re.sub(r"^\[([A-Z][A-Z .'-]+)\]\s*", lambda x: f"*[{x.group(1).title()}]* ", p)
+            chapters[f"{n}.{cur}"].append(p)
+        expect(cur == listed and cur > 0, f"Praeparatio {n}: {cur} chapters, {listed} in its contents")
+        if lead:
+            chapters[f"{n}.0"] = lead
+    chapters = dict(sorted(chapters.items(), key=lambda kv: tuple(map(int, kv[0].split(".")))))
+    save("patristics/praeparatio_evangelica.json", "trans. E. H. Gifford (1903)",
+         {"Praeparatio Evangelica": {c: {str(i): v for i, v in enumerate(vs, 1)} for c, vs in chapters.items() if vs}})
+
+
+STEPS = {"praeparatio": praeparatio, "zachariah": zachariah, "onomasticon": onomasticon, "cicero": cicero, "theocritus": theocritus,
          "aristophanes": aristophanes, "romances": romances, "ptahhotep": ptahhotep}
 
 if __name__ == "__main__":

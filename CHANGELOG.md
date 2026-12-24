@@ -4,6 +4,9 @@ What's new, newest first. When the bot starts after an update, she posts any
 entries a server hasn't seen yet to that server's changelog channel
 (`!changelogsetup #channel`); anyone can read recent ones with `!changelog`.
 
+## 2026-12-23 · Eusebius' Preparation for the Gospel, complete
+- ✝️ **Fixed and completed: Eusebius' *Preparation for the Gospel* (*Praeparatio Evangelica*).** Eusebius' case that Christianity was right to leave Greek religion for the Hebrew scriptures, built from long quotations of Greek writers, many of them lost except here: Jewish authors like Artapanus, Eupolemus, Aristobulus and Ezekiel the Tragedian, and philosophers from Plato to Numenius. Before, the bot had only two garbled chapters of it; now all fifteen books are in, in Gifford's translation (1903), cited book.chapter as scholars cite it: `!verse Praep. Ev. 9.27` for Artapanus on Moses, or `!verse Praeparatio Evangelica 13.12` for Aristobulus.
+
 ## 2026-12-23 · Zachariah's Chronicle, the Onomasticon, Aristophanes, Greek novels and more
 - ✝️ **New: the *Syriac Chronicle* of Zachariah of Mitylene.** A 6th-century history of the Church in the East, from the Council of Chalcedon (451) to the 560s, written in Syriac by a monk who drew on a lost Greek history by Zachariah, bishop of Mitylene. Hamilton and Brooks' translation (1899). Cite it as book.chapter:verse: `!verse Zachariah of Mitylene 3.1:2`.
 - 🗺️ **New: Eusebius' *Onomasticon*.** An alphabetical gazetteer of the places named in the Bible, saying where each was and what stood there in Eusebius' day (early 4th century). Wolf's translation, one chapter for each Greek letter: `!verse Onomasticon 1:1` is Ararat.

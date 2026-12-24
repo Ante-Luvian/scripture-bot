@@ -2297,7 +2297,8 @@ ALIASES: dict[str, str] = {
     "demonstratio evangelica": "Demonstratio Evangelica",
     "proof of the gospel": "Demonstratio Evangelica",
     "praeparatio evangelica": "Praeparatio Evangelica",
-    "preparation of the gospel": "Praeparatio Evangelica",
+    "preparation of the gospel": "Praeparatio Evangelica", "preparation for the gospel": "Praeparatio Evangelica",
+    "praep ev": "Praeparatio Evangelica", "praep. ev.": "Praeparatio Evangelica", "praeparatio": "Praeparatio Evangelica",
     "theophania eusebius": "Theophania",
     "against hierocles": "Against Hierocles",
     "martyrs in palestine": "History of the Martyrs in Palestine",
@@ -3054,6 +3055,7 @@ class ScriptureLookup:
                 "epiphanius.json",
                 "eunomius.json",
                 "eusebius_of_caesarea.json",
+                "praeparatio_evangelica.json",   # Gifford, 1903 (scripts/build_cited.py)
                 "evagrius_scholasticus.json",
                 "gildas.json",
                 "hermias.json",
