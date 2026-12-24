@@ -1206,6 +1206,21 @@ ALIASES: dict[str, str] = {
     "gobar": "Bibliotheca, Codex 232 (Stephen Gobar)", "gobarus": "Bibliotheca, Codex 232 (Stephen Gobar)",
     "photius codex 232": "Bibliotheca, Codex 232 (Stephen Gobar)", "bibliotheca codex 232": "Bibliotheca, Codex 232 (Stephen Gobar)",
     "codex 232": "Bibliotheca, Codex 232 (Stephen Gobar)",
+    "zachariah of mitylene": "Syriac Chronicle (Zachariah of Mitylene)", "zacharias rhetor": "Syriac Chronicle (Zachariah of Mitylene)",
+    "zachariah rhetor": "Syriac Chronicle (Zachariah of Mitylene)", "pseudo-zachariah": "Syriac Chronicle (Zachariah of Mitylene)",
+    "ps-zacharias rhetor": "Syriac Chronicle (Zachariah of Mitylene)", "syriac chronicle": "Syriac Chronicle (Zachariah of Mitylene)",
+    "onomasticon eusebius": "Onomasticon", "eusebius onomasticon": "Onomasticon",
+    "tusculans": "Tusculan Disputations", "tusculan disputations": "Tusculan Disputations", "tusc": "Tusculan Disputations",
+    "nature of the gods": "On the Nature of the Gods", "de natura deorum": "On the Nature of the Gods",
+    "theocritus": "Idylls (Theocritus)", "idylls of theocritus": "Idylls (Theocritus)",
+    "peace": "Peace (Aristophanes)", "peace aristophanes": "Peace (Aristophanes)", "aristophanes peace": "Peace (Aristophanes)",
+    "assemblywomen": "Ecclesiazusae", "women in council": "Ecclesiazusae", "wealth": "Plutus",
+    "heliodorus": "Ethiopics", "aethiopica": "Ethiopics", "ethiopian story": "Ethiopics", "theagenes and chariclea": "Ethiopics",
+    "longus": "Daphnis and Chloe", "achilles tatius": "Clitophon and Leucippe", "leucippe and clitophon": "Clitophon and Leucippe",
+    "ptahhotep": "The Instruction of Ptah-hotep", "ptah-hotep": "The Instruction of Ptah-hotep",
+    "instruction of ptahhotep": "The Instruction of Ptah-hotep", "kagemni": "The Instruction of Ke'gemni",
+    "kegemni": "The Instruction of Ke'gemni", "amenemhet": "The Instruction of Amenemhe'et",
+    "instruction of amenemhat": "The Instruction of Amenemhe'et",
     "disticha catonis": "Distichs of Cato", "dicta catonis": "Distichs of Cato", "distichs": "Distichs of Cato",
     "catonis disticha": "Distichs of Cato",
     "varro": "On Farming", "de re rustica": "On Farming", "res rusticae": "On Farming",
@@ -2764,6 +2779,10 @@ class ScriptureLookup:
                 "aratus.json",                   # Mair's Loeb (line-chunked)
                 "greek_anthology.json",          # Paton's Loeb
                 "solinus.json",                  # Apps, 2011
+                "cicero_philosophy.json",        # Yonge (scripts/build_cited.py)
+                "theocritus.json",               # Lang (scripts/build_cited.py)
+                "aristophanes_more.json",        # Athenian Society, 1912 (scripts/build_cited.py)
+                "greek_romances.json",           # Bohn, 1855 (scripts/build_cited.py)
             ],
             "jewish": [
                 "josephus.json",
@@ -2940,6 +2959,7 @@ class ScriptureLookup:
                 "book_of_the_dead.json",
                 "leiden_hymns.json",
                 "instruction_of_amenemope.json",
+                "ptahhotep.json",                # Gunn, 1906 (scripts/build_cited.py)
                 "book_of_two_ways.json",
                 "story_of_ahikar.json",
             ],
@@ -3064,6 +3084,8 @@ class ScriptureLookup:
                 "statutes_of_the_apostles.json", # Horner's Ethiopic Statutes, 1904 (scripts/build_religious_more.py)
                 "eusebius_chronicle.json",       # Bedrosian, 2008 (scripts/build_religious_more.py)
                 "photius_codex_232.json",        # Harnack, 1923 (scripts/build_religious_more.py)
+                "zachariah_chronicle.json",      # Hamilton and Brooks, 1899 (scripts/build_cited.py)
+                "onomasticon.json",              # Wolf, 1971 (scripts/build_cited.py)
                 "early_liturgies.json",
                 "ancient_syriac_documents.json",
                 "remains_of_the_second_and_third_centuries.json",

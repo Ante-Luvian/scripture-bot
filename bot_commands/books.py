@@ -633,6 +633,18 @@ BOOKS_TREE = [
         ("Epigram", [
             ("Greek Anthology", ["Greek Anthology"]),
         ]),
+        ("Lyric Poetry", [
+            ("Theocritus", ["Idylls (Theocritus)"]),
+        ]),
+        ("Drama", [                                    # (Clouds and Birds come from Perseus and join these)
+            ("Aristophanes", ["Acharnians", "Knights", "Clouds", "Wasps", "Peace (Aristophanes)", "Birds", "Lysistrata",
+                              "Thesmophoriazusae", "Frogs", "Ecclesiazusae", "Plutus"]),
+        ]),
+        ("Novels", [
+            ("Heliodorus", ["Ethiopics"]),
+            ("Longus", ["Daphnis and Chloe"]),
+            ("Achilles Tatius", ["Clitophon and Leucippe"]),
+        ]),
         ("Presocratics & Pythagoreans", [
             ("Presocratic", [
                 "Fragments of Xenophanes", "Fragments of Heraclitus", "Fragments of Parmenides",
@@ -766,7 +778,7 @@ BOOKS_TREE = [
                 "Firmus, Saturninus, Proculus and Bonosus", "Carus, Carinus and Numerian")]),
         ]),
         ("Philosophy", [
-            ("Cicero", ["On Old Age", "Scipio's Dream"]),
+            ("Cicero", ["On Old Age", "Scipio's Dream", "Tusculan Disputations", "On the Nature of the Gods"]),
             ("Seneca", [
                 "Moral Letters to Lucilius", "On Providence", "On the Firmness of the Wise Man", "On Anger",
                 "To Marcia, On Consolation", "On the Happy Life", "On Leisure", "On Peace of Mind",
@@ -1125,6 +1137,7 @@ BOOKS_TREE = [
             "Book of the Dead",
             "The Leiden Hymns",
             "The Instruction of Amenemope",
+            "The Instruction of Ptah-hotep", "The Instruction of Ke'gemni", "The Instruction of Amenemhe'et",
             "The Book of Two Ways",
         ]),
         ("Aramaic / Syriac", [
@@ -1374,11 +1387,12 @@ BOOKS_TREE = [
         ]),
         ("Church Historians", [
             ("Eusebius of Caesarea", [
-                "Church History","Chronicle (Eusebius)","Life of Constantine","Oration in Praise of Constantine",
+                "Church History","Chronicle (Eusebius)","Onomasticon","Life of Constantine","Oration in Praise of Constantine",
                 "Demonstratio Evangelica","Praeparatio Evangelica","Theophania",
             ]),
             ("Socrates Scholasticus", ["Ecclesiastical History"]),
             ("Sozomen", ["Ecclesiastical History"]),
+            ("Zachariah of Mitylene", ["Syriac Chronicle (Zachariah of Mitylene)"]),
             ("Philostorgius", ["Ecclesiastical History (Epitome)"]),
             ("Evagrius Scholasticus", ["Ecclesiastical History"]),
         ]),
