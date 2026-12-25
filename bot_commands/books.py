@@ -701,6 +701,7 @@ BOOKS_TREE = [
         ]),
         ("Literary Criticism", [
             ("Longinus", ["On the Sublime"]),
+            ("Demetrius", ["On Style"]),
         ]),
         ("Stoics", [
             ("Epictetus", ["Enchiridion of Epictetus"]),
@@ -752,11 +753,13 @@ BOOKS_TREE = [
             ("Cassius Dio", ["Roman History (Dio)"]),
             ("Zosimus", ["New History"]),
             ("Hanno", ["The Periplus of Hanno"]),
+            ("Horapollo", ["Hieroglyphics"]),
             ("Philostratus", ["Life of Apollonius of Tyana"]),
         ]),
         ("Science & Astrology", [
             ("Aratus", ["Phaenomena"]),
             ("Nicomachus", ["Introduction to Arithmetic"]),
+            ("Theophrastus", ["On the Senses"]),
             ("Ptolemy", ["Tetrabiblos", "Centiloquy"]),
         ]),
         ("Fables", [
@@ -767,7 +770,7 @@ BOOKS_TREE = [
         ("Epic", [
             ("Virgil", ["Aeneid"]),
             ("Ovid", ["Fasti"]),                              # (beside the rest of him, from Perseus)
-            ("Statius", ["Thebaid", "Achilleid"]),
+            ("Statius", ["Thebaid", "Achilleid", "Silvae"]),
             ("Valerius Flaccus", ["Argonautica"]),
         ]),
         ("Drama", [
@@ -779,6 +782,7 @@ BOOKS_TREE = [
         ("Historians", [                                       # (Caesar, Livy, Tacitus... join from Perseus)
             ("Velleius Paterculus", ["Roman History"]),
             ("Florus", ["Epitome of Roman History"]),
+            ("Justin", ["Epitome of Pompeius Trogus"]),
             ("Historia Augusta", [f"Historia Augusta: {life}" for life in (
                 "Hadrian", "Aelius", "Antoninus Pius", "Marcus Aurelius", "Lucius Verus", "Avidius Cassius",
                 "Commodus", "Pertinax", "Didius Julianus", "Septimius Severus", "Pescennius Niger", "Clodius Albinus",
@@ -803,7 +807,7 @@ BOOKS_TREE = [
             ("Pliny the Younger", ["Letters of Pliny", "Correspondence with Trajan"]),
         ]),
         ("Novels & Satire", [
-            ("Apuleius", ["The Golden Ass", "Apologia of Apuleius", "Florida"]),
+            ("Apuleius", ["The Golden Ass", "Apologia of Apuleius", "Florida", "On the God of Socrates"]),
             ("Petronius", ["Satyricon"]),
             ("Persius", ["Persius"]),                         # (his Satires and Prologue: "Persius 0:1" is the Prologue)
             ("Juvenal", ["Juvenal"]),                         # (his Satires: "Juvenal 10:356", by the Latin lines)

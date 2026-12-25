@@ -1,0 +1,1010 @@
+{
+ "source": "trans. W. Rhys Roberts (1902)",
+ "books": {
+  "On Style": {
+   "1": {
+    "1": "As verse is articulated by measures (such as the hemistich, the hexameter, and the like), so also is prose articulated and differentiated by what are called 'members' [*kôla*]. These members give rest, one might say, to the speaker and his discourse; they set bounds to its various parts, since it would otherwise extend itself without limit and would simply run the speaker out of breath."
+   },
+   "2": {
+    "1": "But the proper function of such members is to mark the conclusion of a thought or sentence. Sometimes a member forms a complete sentence in itself, as for example Hecataeus opens his 'History' with the words 'Hecataeus of Miletus thus relates' (Hecat. *Fragm.* 332, C. F. Müller *F. H. G.* I. p. 25), where a complete member coincides with a complete sentence and both end together. Sometimes, however, the member constitutes not a complete sentence, but a part of it, yet a complete part. For just as the arm, which is a whole of a certain kind, has parts such as fingers and forearm which themselves again are wholes, inasmuch as each of them has its proper limits, and itself is made up of parts; so also a complete sentence, when it is extensive, may very well comprise within itself parts which themselves are integral."
+   },
+   "3": {
+    "1": "At the beginning of the 'Anabasis' of Xenophon an example will be found, in the words 'Darius and Parysatis' down to 'the younger Cyrus' (Anabasis. 1.1.1.). This is a fully completed sentence, of which the two members contained in it are parts; but each of these, within its own limits, conveys a meaning which is in a measure complete. Take the first words: 'Darius and Parysatis had sons.' The thought that sons were born to Darius and Parysatis has its own completeness. The second member, in the same way, conveys the complete thought that 'the elder was Artaxerxes, the younger Cyrus.' Accordingly, as I maintain, a 'member' must be understood to comprise a thought which either is a complete sentence or forms an integral part of one."
+   },
+   "4": {
+    "1": "Members should not be made very long; otherwise the composition becomes unwieldy or hard to follow. With rare exceptions, poetry is not written in measures of greater length than six feet, since it would be absurd that measure should be without measure, and that by the time the line comes to an end we should have forgotten when it began. But if long members are out of place in discourse owing to their unwieldy character, so also are brief members for the reason that they produce the so-called 'arid' composition, exemplified in the words 'life is short, art long, opportunity fleeting' (Hippocrates, Aphorisms. 1. 1.). The composition here seems to be minced fine, and may fail to impress because everything about it is so minute."
+   },
+   "5": {
+    "1": "Occasionally a lengthened member is appropriate. For example, in elevated passages, as when Plato says: 'At times God himself guides this universe and helps to roll it in its course' (Politicus 269c). The elevation of the language corresponds, it may be said, to the length of the member. It is because its length fits it for heroic subjects that the hexameter is called heroic verse. The 'Iliad' of Homer could not fittingly be written in the brief lines of Archilochus, e.g.",
+    "2": "Staff sorrow-stricken; (*Fragm.* 89, Bergk)",
+    "3": "or",
+    "4": "Who made thy wits swerve from the track? (*Fragm.* 94, Bergk).",
+    "5": "nor in the lines of Anacreon, e.g.:",
+    "6": "Bring water, bring wine too, page-boy. (Anacr. *Fragm.* 62, Bergk)",
+    "7": "That is just the rhythm for an old man drunk, but not for a hero in battle."
+   },
+   "6": {
+    "1": "Sometimes, then, a long member may be appropriate for the reasons given; at other times a short one may be fitting, as when our subject is something small. Xenophon, for example, says of the river Teleboas, in the passage where he describes the arrival of the Greeks on its banks: 'it was not large; beautiful it was, though'(Anabasis 4. 4. 3). The slight and broken rhythm brings into relief both the smallness and the beauty of the river. If Xenophon had expanded the idea and said: 'this river was in size less than other rivers, but in beauty it surpassed them all,' he would have failed in propriety, and we should have had the so-called frigid writer. Concerning frigidity, however, we must speak later."
+   },
+   "7": {
+    "1": "Short members may also be employed in vigorous passages. There is greater vigour and intensity when much meaning is conveyed in a few words. Accordingly it is just because of their vehemence that the Lacedaemonians are chary of speech. Orders are given concisely and briefly, every master being curt towards his slave. Supplication, on the other hand, and lamentation are lengthy. Homer represents the Prayers as wrinkled and lame (Iliad 9.502) in allusion to their tardiness, which is tantamount to saying their prolixity. Old men, too, are prolix owing to their feebleness."
+   },
+   "8": {
+    "1": "As an instance of concise wording the following may be given, 'The Lacedaemonians to Philip: *Dionysius at Corinth.*' This brief expression is felt to be far more forcible than if the Lacedaemonians had said at full length that Dionysius, although once a mighty monarch like yourself, now resides at Corinth in a private station. Once the statement is given in full, it resembles not a rebuke but a narrative; it suggests the instructor rather than the intimidator. The passion and vehemence of the expression are enfeebled when thus extended. As a wild beast gathers itself together for the attack, so should discourse gather itself together as in a coil in order to increase its vigour."
+   },
+   "9": {
+    "1": "From the point of view of composition such brevity is termed a 'phrase.' A 'phrase' is commonly defined as 'that which is less than a member,' for example the already quoted words 'Dionysius at Corinth,' and the two sayings of the sages 'Know thyself' and 'Follow God.' For brevity suits apophthegms and maxims; and it is a mark of superior skill to compress much thought in a little space, just as seeds contain potentially entire trees. Draw out the maxim at full length, and it becomes a homily or a piece of rhetoric rather than a maxim."
+   },
+   "10": {
+    "1": "From the union of a number of these members and phrases are formed what are called 'periods.' Now the period is a collection of members or phrases, arranged dexterously to fit the thought to be expressed. For example: 'Chiefly because I thought it was to the interest of the State that the law should be abrogated, but also for the sake of Chabrias' boy, I have agreed to plead, to the best of my ability, my clients' case' (Demosthenes, Against Leptines 1). This period, consisting of three members, has a certain bend and concentration at the end."
+   },
+   "11": {
+    "1": "Aristotle defines the period thus: 'a period is a form of expression which has a beginning and an end' (Rhetoric 1409 a). The definition is good and fitting. The very use of the word 'period' implies that there has been a beginning at one point and will be an ending at another, and that we are hastening towards a definite goal as runners do when they leave the starting-place. For at the very beginning of their race the end of the course is manifest. Whence the name 'period,' the image being that of paths traversed in a circle. It may be said in general that a period is nothing more or less than a particular arrangement of words. If its circular form is destroyed and the arrangement changed, the subject-matter remains the same, but the period will have disappeared. This may be illustrated by some such alteration as the following in the period of Demosthenes already quoted: 'I will support the complainants, men of Athens. For Chabrias' son is dear to me, and much more so is the State, whose cause it is right for me to plead' (Cp. § 10 supra.). No longer is there any period to be seen."
+   },
+   "12": {
+    "1": "The origin of the period is as follows. There are two kinds of style. The first is termed the 'compacted' style, as for example that which consists of periods. It is found in the discourses of Isocrates, Gorgias and Alcidamas, in which the periods succeed one another with no less regularity than the hexameters in the poetry of Homer. The second style bears the name of 'disconnected,' inasmuch as the members into which it is divided are not closely united. Hecataeus is an example; and so for the most part is Herodotus, and the older writers in general. Here is an instance: 'Hecataeus of Miletus thus relates. I write these things as they seem to me to be true. For the tales told by the Greeks are, as it appears to me, many and absurd' (*Fragm*. 332; cp. § 2 supra). Here the members seem thrown upon one another in a heap without the union or propping, and without the mutual support, which we find in periods."
+   },
+   "13": {
+    "1": "The members in a periodic style may, in fact, be compared to the stones which support and hold together a vaulted roof. The members of the disconnected style resemble stones which are simply flung carelessly together and not built into a structure."
+   },
+   "14": {
+    "1": "Consequently there is something polished and clean-cut in the older method of writing. It resembles ancient statues, the art of which was held to consist in their severe simplicity. The style of later writers is like the sculpture of Pheidias, since it already exhibits in some degree the union of elevation and finish."
+   },
+   "15": {
+    "1": "My own view is that composition should neither, like that of Gorgias, consist wholly of a string of periods, nor be wholly disconnected like the ancient writings, but should rather combine the two methods. It will then be elaborate and simple at the same time, and possess the charm of both manners, being neither too untutored nor too artificial. Public speakers who employ accumulated periods are as giddy-pated as tipsy men, and their hearers are sickened by the idle trick; sometimes, indeed, they audibly anticipate the conclusions of the orator's periods and declaim them in advance."
+   },
+   "16": {
+    "1": "The shorter periods consist of two members, the longest of four. Anything beyond four would trespass beyond the symmetry of the period."
+   },
+   "17": {
+    "1": "There are also periods composed of three members; and others consisting of a single member, which are called 'simple' periods. Every member which possesses the requisite length and is rounded at the end forms a single-membered period. For example: 'Herodotus of Halicarnassus sets forth in this History the result of his inquiries' (Herod. 1.1. init.) Again: 'Clear expression floods with light the hearer's mind' (Scr. Inc). For the simple period these are the two essentials, the length of the member and its final rounding. If either of these conditions be wanting, there is no period."
+   },
+   "18": {
+    "1": "In composite periods the last member should be longer than the rest, and should as it were contain and embrace them all. When the concluding member is long and stately, the period itself will be stately and impressive; otherwise it will be broken and as it were halting. The following is an instance of the period here recommended:",
+    "2": "'True grandeur consists not in saying grand things, but in doing things said, after saying them.' (Scr. Inc.)"
+   },
+   "19": {
+    "1": "There are three kinds of period: the historical, the conversational, the rhetorical. The historical period should be neither too rounded, nor yet too relaxed, but between the two; so framed that it does not seem rhetorical and unconvincing through its rounded form, but draws its dignity and power of exposition from its simplicity. An instance of such a period is furnished by the words 'Darius and Parysatis' down to 'the younger Cyrus' (Xenophon, Anabasis. 1.1.1., cp. § 3 supra). The cadence of the period here resembles a sure and well-based termination."
+   },
+   "20": {
+    "1": "The form of the rhetorical period is close-knit and circular; it needs an ample utterance and a gesture which corresponds to the movements of the rhythm. For example: 'Chiefly because I thought it was to the interest of the State that the law should be abrogated, but also for the sake of Chabrias' boy, I have agreed to plead, to the best of my ability, my clients' case' (Demosthenes, Against Leptines, init, cp. § 10 supra.) From the very outset such a period contains something compact-something which clearly intimates that it will not come to a simple ending."
+   },
+   "21": {
+    "1": "The period of dialogue is one which remains lax, and is also simpler than the historical. It scarcely betrays the fact that it is a period. For instance: 'I went down yesterday to the Peiraeus' as far as the words 'since they were now celebrating it for the first time' (Plato, Republic 327a). The members are flung one upon another as in the disjointed style, and when we reach the end we can hardly realise that the words formed a period. For the period used in dialogue should be a form of writing midway between the resolved and the compacted style, and compounded of both in equal measure.-Such are the different kinds of period."
+   },
+   "22": {
+    "1": "Periods can also be formed of contrasted members. The antithesis may lie in the thought, e.g. 'sailing across the mainland and marching across the sea.' (Isocrates, Panegyricus 89). Or it may be twofold, of thought and of expression, as in this same period."
+   },
+   "23": {
+    "1": "Members which are only verbally contrasted may be illustrated by the comparison drawn between Helen and Hercules: 'to the man he gave a laborious and perilous life, while he caused the woman's beauty to be admired and coveted' (Isocrates, Enc. Helen 17.). Here article is opposed to article, connective to connective, like to like, from the beginning to the end: 'caused' to 'gave,' 'admired' to 'laborious,' 'coveted' to 'perilous.' The correspondence of one thing with another, of like with like, runs throughout."
+   },
+   "24": {
+    "1": "There are some members which, although not really opposed to one another, are apparently antithetical owing to the antithetic form in which they are written. Such is the pleasantry of the poet Epicharmus: 'One time in their midst was I, another time beside them I' (Epich. *Fragm.* 147, G. Kaibel *C. G. F.*) A single thought is here expressed, and there is no real opposition. But the turn of the phrase, which apes an antithesis, suggests a desire to mislead. Probably the poet employed the antithesis by way of jest, and also in mockery of the rhetoricians."
+   },
+   "25": {
+    "1": "There are also symmetrical members. Among these the symmetry may be found at the beginning, e.g.:",
+    "2": "Yet might they by presents be won, and by pleadings be pacified: (Homer, Iliad 9. 526)",
+    "3": "or at the end, as in the opening passage of the 'Panegyric': 'I have often wondered at the conduct of the men who convened the assemblies and instituted the gymnastic contests' (Isocrates, Panegyricus 1). Under the heading of symmetry of members comes equality of members, which occurs when the members contain an equal number of syllables, as in the following sentence of Thucydides: 'This implies that neither those who are asked disown, nor those who care to know censure the occupation' (Thucyd. 1.5.2). This is an instance of equality of members."
+   },
+   "26": {
+    "1": "'Homoeoteleuta' are members which have a similar termination. They may end with the same word, as in the sentence: 'You are the man who, when he was alive, spoke to his discredit, and now that he is dead write to his discredit' (Scr. Inc.: cp. Aristotle, Rhetoric 1410a), or they may end with the same syllable, as in the passage already quoted from the *Panegyric* of Isocrates."
+   },
+   "27": {
+    "1": "The use of this kind of members is not free from risk. They are ill-suited for vigorous declamation, since the artifice and study which they involve impairs the energy of discourse. Theopompus proves our point when, in arraigning the friends of Philip, he exclaims: 'Men-slayers in nature, they were men-harlots in life; they were called comrades, but were concubines' (Theopomp. *Fragm.* 249, Müller, *F.H.G.* I. p. 320). The similarity in the members, and the antithesis between them, impairs the vigour of the expression through the trick of art. For indignation needs no art; in such invectives the words should be simple and, in a manner, impromptu."
+   },
+   "28": {
+    "1": "Such devices, as I have shown, do not contribute to vigour of style. They are not appropriate to outbursts of passion, or to delineations of character. Simplicity and naturalness is the mark alike of passion and of character-drawing. In the treatise of Aristotle *On justice*, for instance, a speaker laments the fate of Athens. If he asks 'what city had they taken from their enemies as great as their own city which they had destroyed' (Aristot. *Fragm.* 71, ed. Berol. v. p. 1487), he will have spoken with feeling and from the heart. But if he makes the members of the sentence symmetrical: 'what so great city from their enemies had they taken as their own city which they had forsaken,' you may depend upon it that he will not excite pity or compassion, but rather the so-called 'mirth amid tears.' For ill-judged ingenuity of this kind in emotional passages is no better than the proverbial 'jest at a funeral.'"
+   },
+   "29": {
+    "1": "There are, however, cases in which symmetry of members is useful, as in the following passage of Aristotle: 'I went from Athens to Stageira because of the great king, and from Stageira to Athens because of the great storm' (Aristot. *Fragm.* 619, ed. Berol. v. p. 1582). If you take away the word 'great' in either case, you will at the same time destroy the charm. The reason is that such members, like the many antithetical ones of Gorgias and Isocrates, tend to heighten expression.- Thus much, then, with regard to symmetrical members."
+   },
+   "30": {
+    "1": "The 'enthymeme' differs from the period in the fact that the latter is a rounded structure, from which indeed it derives its name; while the former finds its meaning and existence in the thought. The period comprehends the enthymeme in the same way as other subject-matter. The enthymeme is a thought expressed either controversially or consequentially."
+   },
+   "31": {
+    "1": "A word in proof. If you break up the structure of the enthymeme, you destroy the period, but the enthymeme remains intact. Suppose, for instance, the following enthymeme in Demosthenes to be broken up: 'Just as you would not have made this proposal if any of the former parties had been convicted, so if you are convicted now no one will do so in future' (Against Aristocrates 99). Let the enthymeme run thus: 'Show no indulgence to those who make illegal proposals; for if they were habitually checked, the defendant would not be making these proposals now, nor will anyone in future make them if he is convicted now.' Here the round of the period has been destroyed, but the enthymeme remains where it was."
+   },
+   "32": {
+    "1": "In general, the enthymeme is a kind of rhetorical syllogism, while the period is not reasoning at all, but simply a combination of words. Nor is this the only point of distinction. We use periods in every part of the discourse, for example in exordiums; but we do not so use enthymemes. The one-the enthymeme-is as it were an additional utterance, while the period is an independent utterance. The former may be called an incomplete syllogism, while the latter corresponds to no syllogism, whether perfect or incomplete."
+   },
+   "33": {
+    "1": "It may, indeed, happen that an enthymeme is at the same time a period because its construction is periodic. Still it is not identical with the period. A building may be white if it so chance, but a building, as such, is not necessarily white.-So much for the distinction between enthymeme and period."
+   },
+   "34": {
+    "1": "The 'member' is thus defined by Aristotle: 'A member is one of the two parts of a period.' He then adds: 'A period is also occasionally simple' (Rhetoric 1409b.). The reference in his definition to 'one of the two parts' makes it clear that he preferred the period to have two members. Archedemus, combining the definition of Aristotle and its supplement, produced a clearer and fuller definition of his own: 'A member is either a simple period, or part of a compound period' (Archedem. *Fragm.*)."
+   },
+   "35": {
+    "1": "The simple period has been already described. In saying that a member may be part of a compound period, Archedemus seems not to confine the period to two members, but to include three or a greater number.- We have given our views concerning the limits of the period; let us now describe the types of style."
+   },
+   "36": {
+    "1": "The simple types of style are four in number: the 'plain,' the 'elevated,' the 'elegant,' the 'forcible.' In addition there are the various combinations of these types. Not every style, however, can be combined with every other. The elegant is found united with the plain and the elevated, and the forcible with both alike. The elevated and the plain alone cannot be compounded. They are so irreconcilably opposed and contrasted that some maintain that there are no other types of style besides these two, the rest being intermediate. The elegant style is, thus, regarded as akin to the plain, and the forcible as akin to the elevated, as though the first contained something slight and dainty, and the second something massive and grand."
+   },
+   "37": {
+    "1": "Such a view is absurd. We can see for ourselves that, with the exception of the two opposites just mentioned, any style may be combined with any other. In the poetry of Homer, for example, as well as in the prose of Plato, Xenophon, Herodotus and many other writers, great elevation is joined to great vigour and charm. The number of types of style is, therefore, that already indicated. The mode of expression appropriate to each will be found to be of the following kind."
+   },
+   "38": {
+    "1": "I shall begin with the elevated style, to which to-day the title 'eloquent' is given. Elevation consists in three things: 'thought,' 'diction,' 'appropriate composition.' According to Aristotle, the paeonic rhythm is elevated (Rhetoric 3.8). There are two kinds of paeon, the 'procatarctic' (initial), beginning with a long syllable and ending with three short ones, e.g. *hêrchato de*: and the 'catalectic' (final), the converse of the former, that is to say, beginning with three short syllables and ending with a single long one, e.g. *Arabia.*"
+   },
+   "39": {
+    "1": "In the elevated style the members should begin with a procatarctic paeon and end with a catalectic paeon, as in this passage of Thucydides: 'Now it was from Aethiopia that the malady originally came' (Thucyd. 2. 48). What, now, is the reason why Aristotle advised this arrangement of syllables? Because the member should open and end impressively; and this will be so if we begin with a long syllable and end with a long one. The long syllable has in itself something grand, and its use at the beginning is striking, while as a conclusion it leaves the hearer with a sense of elevation. Anyhow, all of us remember in a special degree, and are stirred by, the words that come first and the words that come last, whereas those that come between them have less effect upon us, as though they were obscured or hidden among the others."
+   },
+   "40": {
+    "1": "This is clearly seen in Thucydides, whose dignity of style is almost in every instance due to the long syllables used in his rhythms. It may even be said that the pervading stateliness of that writer is attained altogether, or for the most part, by this arrangement of words."
+   },
+   "41": {
+    "1": "We must, however, bear in mind that, even if we cannot exactly furnish the members with the two paeons at either end, we can at all events give a paeonic character to the arrangement by beginning and ending with long syllables. This is seemingly what Aristotle recommends, although for the sake of precision the two sorts of paeon are prescribed in his treatise. On the same principle Theophrastus has given as an instance of elevation the following member: 'Those who philosophize in matters that are worth nought' (Theophr. *Peri lexeôs*). This particular sentence is not precisely composed of paeons, yet it is paeonic in character. The paeon should be employed in discourse, since it is a mixed measure and so safer, and derives its elevation from the long syllable and its prose character from the short ones."
+   },
+   "42": {
+    "1": "Among the other measures the heroic is solemn and ill-adapted for prose. It is sonorous; not full of rhythm, but without it. Take, for instance, the following words: 'This land, our land, reached now by me' (Scr. Inc). Here the reiteration of long syllables exceeds the bounds of prose."
+   },
+   "43": {
+    "1": "The iambic measure lacks distinction and resembles ordinary conversation. Indeed, many people talk in iambics without knowing it. The paeon hits the happy mean between the two, and may be said to be composite. The paeonic structure may, accordingly, be employed in elevated passages after the manner thus described."
+   },
+   "44": {
+    "1": "Long members also contribute to grandeur of style, e.g. 'Thucydides the Athenian wrote the history of the war between the Peloponnesians and the Athenians ' (Thucyd. 1. 1 init.), and 'Herodotus of Halicarnassus sets forth in this History the result of his inquiries' (Herod. 1. 1. init.). A sudden drop into silence on a short member diminishes dignity of expression, elevated though the underlying thought and the words may be."
+   },
+   "45": {
+    "1": "Elevation is also caused by a rounded form of composition, as in the following passage of Thucydides: 'For the river Achelous flowing from Mount Pindus through Dolopia and the land of the Agrianians and Amphilochians, having passed the inland city Stratus and discharging itself into the sea near Oeniadae, and surrounding that town with a marsh, makes a winter expedition impossible owing to the floods' (Thucyd. 2. 102). All this impressiveness arises from the rounded period and from the fact that the historian hardly allows a pause to himself or to the reader."
+   },
+   "46": {
+    "1": "If the sentence were broken up and made to run as follows: 'For the river Achelous flows from Mount Pindus and empties itself into the sea near Oeniadae; but before reaching the outlet it converts the plain of Oeniadae into a marsh, so that the water forms a defence and protection against the attacks of the enemy in winter,'- if the phrasing of the sentence were to be varied in this way, there would be many resting-places in the narrative but its stateliness would be destroyed."
+   },
+   "47": {
+    "1": "Long journeys are shortened by a succession of inns, while desolate paths, even when the distances are short, give the impression of length. Precisely the same principle will apply also in the case of members."
+   },
+   "48": {
+    "1": "In many passages an impressive effect is produced by a harsh collocation of words, as for example in the line:",
+    "2": "And Aias the mighty at Hector the brazen-helmed evermore Was aiming his lance. (Homer, Iliad 16.358)",
+    "3": "No doubt the clashing of letters is, as a rule, unpleasant to the ear, but here the very excess brings out the greatness of the hero, since in the elevated style smoothness and pleasant cadences have no place, except here and there. Thucydides almost invariably avoids smoothness and evenness of composition. He has rather the constant air of a man who is stumbling, like travellers on rough roads, as when he says that 'from other maladies this year, by common consent, was free' (Thucyd. 2. 49). It would have been easier and pleasanter to say that ' by common consent, this year was free from other maladies. But this would have destroyed the effectiveness of the sentence."
+   },
+   "49": {
+    "1": "Composition makes style impressive in the same way as a rugged word does. Instances of rugged words are 'shrieking' in place of 'crying,' and 'bursting' in place of 'charging.' Thucydides uses all expressions of this kind, assimilating the words to the composition and the composition to the words."
+   },
+   "50": {
+    "1": "Words should be arranged in the following way. First should be placed those that are not specially vivid; in the second or last place should come those that are more so. In this way what comes first will strike the ear as vivid, and what follows as more vivid still. Failing this, we shall seem to have lost vigour, and (so to speak) to have lapsed from strength to weakness."
+   },
+   "51": {
+    "1": "An illustration will be found in a passage of Plato: 'when a man suffers music to play upon him and to flood his soul through his ears' (Republic 411a). Here the second expression is far more vivid than the first. And further on he says: 'but when he ceases not to flood it, nay throws a spell over it, he causes it to melt and waste away' (Republic 411b). The word 'waste' is stronger than the word 'melt,' and approaches more nearly to poetry. If Plato had reversed the order, the verb 'melt,' coming in the second place, would have appeared weaker."
+   },
+   "52": {
+    "1": "Homer, also, in describing the Cyclops, augments continuously his hyperbole and seems to mount higher and higher on its steps:",
+    "2": "Not like to the sons of men, but seeming a forest-clad crest; (Odyssey 9. 190)",
+    "3": "and what is more, the crest of a lofty mountain and one that towers above its fellows. For great though they may be, the things which come first seem lesser, when greater things follow them."
+   },
+   "53": {
+    "1": "Connectives, again, such as *men* and *de*, should not correspond too nicely. There is something trivial in excessive nicety. A certain negligence in the use of particles is desirable, just as Antiphon somewhere says: 'for the island we inhabit can be seen from a distance to be lofty and rugged. Those parts of it which are tilled and useful are insignificant, while the uncultivated portions are many, small though the island is' (Antiphon, *Fragm.* 30; Blass). There is here only one *de* to answer to the repeated *men*."
+   },
+   "54": {
+    "1": "On the other hand, it often happens that connectives which follow one another in close succession make even small things great, as in Homer the names of the Boeotian towns, though ordinary and insignificant, possess a certain high-sounding pomp owing to the accumulated connectives, for example in the line:",
+    "2": "And in Schoenus and Scolus, and midst Eteonus' hill-clefts deep. (Iliad 2. 497)"
+   },
+   "55": {
+    "1": "Expletive particles must not be employed as pointless appendages and excrescences so to say or expansions, as *dê* and *nu* and *proteron* are sometimes aimlessly used. They must be introduced only if they contribute to elevation of expression,"
+   },
+   "56": {
+    "1": "as in Plato 'lo mighty Zeus in his heaven' (Phaedrus 246e); and in Homer",
+    "2": "But lo when they came to the ford of the fair-flowing river. (Iliad 14.433 and 21. 1)",
+    "3": "The particle placed thus at the beginning of the sentence and separating what follows from what precedes, creates the impression of elevation. Amplified beginnings have an imposing effect. If the poet had said 'but when they arrived at the ford of the river,' he would have seemed to be using trivial language and to be describing a single occurrence."
+   },
+   "57": {
+    "1": "The particle *dê* is also often used with a touch of feeling, as in the words which Calypso addresses to Odysseus:",
+    "2": "O Zeus ' seed, son of Laertes, Odysseus of many an art, Is it so, that home to thine own dear land thou art fain to depart? (Homer, Odyssey 5. 203)",
+    "3": "Remove the particle, and you will at the same time remove the feeling conveyed by the line. In general, as Praxiphanes says, such particles used to be employed in place of moanings and laments. Instances are 'ah me!' and 'alas!' and 'oh, what is it?' As he himself says, the words *kai nu ke* were fittingly applied to men who are 'lamenting,' since they suggest in some degree a word of mourning' (Homer Iliad 23.154, also Odyssey 16.220 and 21.226)."
+   },
+   "58": {
+    "1": "But those who use expletive particles aimlessly resemble, he says, actors who employ this exclamation and that casually, as though one were to say",
+    "2": "Calydonian soil is this, whose fertile plains (Alas!) Look o'er the narrow seas to Pelops ' land (Ah me!). (Euripides, *Meleag.*; Eurip. *Fragm.* 515 Nauck2)",
+    "3": "For as in this passage the 'ah me!' and the 'alas!' are merely dragged in, so is the connective when it is inserted causelessly and indiscriminately."
+   },
+   "59": {
+    "1": "Now while the connectives, as has been said, elevate the composition, the figures of speech are themselves a form of composition, since it is practically a matter of arrangement and distribution when you say the same thing twice, whether through repeating it, or through echoing it, or through changing its terms. The appropriate figures must be assigned to each several style. To the elevated style, our present subject, must be assigned first of all:"
+   },
+   "60": {
+    "1": "'Anthypallage,' as in Homer 's line,",
+    "2": "And the twin rocks--one of the twain with its peak towers up to the skies. (Odyssey 12.73)",
+    "3": "With the grammatical case thus assimilated, the line is far more stately than if the poet had written:",
+    "4": "And of the twin rocks one with its peak towers up to the skies.",
+    "5": "That would have been the ordinary way of putting it. But everything ordinary is trivial, and so fails to win admiration."
+   },
+   "61": {
+    "1": "Again, take Nireus -he is personally mean, and his share is meaner still, three ships and a handful of men. But Homer has made him great, and multiplied his following, through using in combination the two figures of 'repetition' and 'disjunction.' 'Nireus,' he says, 'brought three ships, Nireus Aglaea's son, Nireus the goodliest man' (Iliad 2. 671). The recurrence to one and the same name 'Nireus,' and the disjunction, give an impression of multiplied power, though it is composed of but two or three items."
+   },
+   "62": {
+    "1": "Thus, though Nireus is hardly once mentioned in the course of the action, we remember him no less than Achilles and Odysseus, who are spoken of in almost every line. The influence of the figure is the cause. If Homer had simply said 'Nireus the son of Aglaea brought three ships from Syme,' this would have been tantamount to passing over Nireus in silence. It is with writing as with banquets, where a few dishes may be so arranged as to seem many."
+   },
+   "63": {
+    "1": "In many passages, however, the opposite figure to separation, viz. combination, tends to elevation of style: e.g. 'To the war flocked both Greeks and Carians and Lycians and Pamphylians and Phrygians ' (Scr. Inc.). The repeated use of the same conjunction gives the impression of an innumerable host."
+   },
+   "64": {
+    "1": "But in such a phrase as 'high-arched, foam-crested' the omission of the conjunction 'and' lends an air of greater distinction to the discourse than its insertion would have done: 'high-arched and foam-crested' (Homer, Iliad 13. 798)."
+   },
+   "65": {
+    "1": "In constructing a sentence it is well, in order to attain elevation, not to keep to the same case, but to follow the example of Thucydides, when he writes: 'And being the first to step on to the gangway he swooned, and when he had fallen upon the forepart of the ship his shield dropped into the sea' (Thucyd. 4. 12). This is far more striking than if he had retained the same construction, and had said that 'he fell upon the forepart of the ship and lost his shield.'"
+   },
+   "66": {
+    "1": "The repetition of a word also conduces to elevation, as in the following passage of Herodotus: 'There were huge serpents in the Caucasus, huge and many' (Vid. Herod. 1. 203). The reiteration of the word 'huge' imparts a certain impressiveness to the style."
+   },
+   "67": {
+    "1": "Overloading with figures should, however, be avoided, as betokening lack of taste and producing a certain inequality of style. The ancient writers, it is true, employ a number of figures in their works, but they employ them so artistically that their writing is more natural than that of those who eschew them entirely."
+   },
+   "68": {
+    "1": "With regard to hiatus different opinions have been held by different persons. Isocrates and his followers avoided hiatus, while others have admitted it whenever it chanced to occur. The true course lies between the two extremes. The composition should not be noisy, as it will be if the vowels are allowed inartistically to collide just as they fall together, producing the impression of a jerky and disjointed style. On the other hand, the direct contact of such letters should not be shunned altogether. The composition will perhaps be smoother in this way, but it will be less tasteful and fall altogether flat, when robbed of all the music which results from the concurrence of vowels."
+   },
+   "69": {
+    "1": "It is worthy of remark, in the first place, that common parlance itself, though it aims at euphony above all things, brings these letters into contact in such words as *Aiakos* and *chiôn*. It also forms many words of vowels and of vowels only, e.g. *Aiaiê* and *Euios*, and these, so far from being less pleasant to the ear than others, possibly seem even more harmonious."
+   },
+   "70": {
+    "1": "Poetical forms such as *hêelios*, where the resolution and the concurrence are designed, have a better sound than *hêlios*, and the same is true of *oreôn* as compared with *orôn*. The resolution and the concurrence have the effect of actually making the words sing themselves. Many other words would be disagreeable if run together, but are pleasanter when they are separated and chime, e.g. *panta men ta nea kai kala estin*. If you were to fuse the vowels into *kala 'stin* (Scr. Inc. Cp. § 207 infra.), the expression would be less euphonious and more commonplace."
+   },
+   "71": {
+    "1": "In Egypt the priests, when singing hymns in praise of the gods, employ the seven vowels, which they utter in due succession; and the sound of these letters is so euphonious that men listen to it in preference to flute and lyre. To do away with this concurrence, therefore, is simply to do away entirely with the music and harmony of speech.- But perhaps this is not the right time to enlarge on these matters."
+   },
+   "72": {
+    "1": "It is the concurrence of long vowels which is most appropriately employed in the elevated style, as in the words: 'that rock he heaved uphillward' (*anô hôtheske,* Hom. Odyss. 11.595). The line, it may be said, is longer through the hiatus, and has actually reproduced the mighty heaving of the stone. The words of Thucydides 'that it may not be attached to the mainland' (*mê hêpeiros*) furnish a similar example (Thucyd. 6.1.2). Diphthongs also may clash with diphthongs, e.g. 'the place was colonised from Corcyra; of Corinth, however, was its founder' (*Kerkuraioi oikistês*, Thucyd. 1.24.2)."
+   },
+   "73": {
+    "1": "Well then, the concurrence of the same long vowels, and of the same diphthongs, contributes to elevation of style. On the other hand, the concurrence of different vowels produces, through the number of sounds employed, variety as well as elevation, an instance being the word *hêôs*. In the word *oiên* not only are the letters different but also the breathings, one being rough and the other smooth, so that there are here many points of unlikeness."
+   },
+   "74": {
+    "1": "In songs, too, trills can be made on one and the same long letter, songs being piled (so to say) on songs, so that the concurrence of like vowels may be regarded as a small part of a song and as a trill.-- These remarks must suffice on the question of hiatus and of the kind of composition appropriate to the elevated style."
+   },
+   "75": {
+    "1": "Elevation resides also in the nature of the subject-matter, when (for instance) the subject is a great and famous battle on land or sea, or when earth or heaven is the theme. The man who listens to a great subject is promptly beguiled into thinking that the discourse itself is great. 'Beguiled,' I say: for we must consider not so much the things narrated as the method of their narration, since great topics may be handled in a manner that is mean and below the dignity of the subject-matter. Whence the saying that there are forcible writers, like Theopompus, who give feeble utterance to forcible conceptions."
+   },
+   "76": {
+    "1": "The painter Nicias used to maintain that no small part of the artistic faculty was shown in the painter's choosing at the outset a subject of some amplitude, instead of dwarfing his art to small subjects; little birds (for example) or flowers. The right subjects, he said, were such as naval battles and cavalry engagements, which give an opportunity of introducing many figures of horses running or rearing or sinking to the ground, and of horsemen falling earthward or discharging javelins. His view was that the subject itself was a part of the painter's art, just as the ancient legends were a part of the art of poetry. So it need awaken no surprise that, in the province of style also, elevation results from the choice of a great subject."
+   },
+   "77": {
+    "1": "The diction used in this style should be grandiose, elaborate, and distinctly out of the ordinary. It will thus possess the needed gravity, whereas usual and current words, though clear, are unimpressive and liable to be held cheap."
+   },
+   "78": {
+    "1": "In the first place, then, metaphors must be used; for they impart a special charm and grandeur to style. They should not be numerous, however; or we find ourselves writing dithyrambic poetry in place of prose. Nor yet should they be far-fetched, but natural and based on a true analogy. There is a resemblance, for instance, between a general, a pilot, and a charioteer; they are all in command. Accordingly it can correctly be said that a general pilots the State, and conversely that a pilot commands the ship."
+   },
+   "79": {
+    "1": "Not all metaphors can, however, be used convertibly like the above. Homer could call the lower slope of Ida its 'foot,' but he could never have called a man's foot his 'slope' (Iliad 20.218)."
+   },
+   "80": {
+    "1": "When the metaphor seems daring, let it for greater security be converted into a simile. A simile is an expanded metaphor, as when, instead of saying 'the orator Python was then rushing upon you in full flood,' we add a word of comparison and say 'was like a flood rushing upon you' (Demosthenes, de Cor. 136). In this way we obtain a simile and a less risky expression, in the other way metaphor and greater danger. Plato 's employment of metaphors rather than similes is, therefore, to be regarded as a risky feature of his style. Xenophon, on the other hand, prefers the simile."
+   },
+   "81": {
+    "1": "In Aristotle 's (Rhetoric 3.11) judgment the so-called 'active' metaphor is the best, wherein inanimate things are introduced in a state of activity as though they were animate, as in the passage describing the shaft:",
+    "2": "Leapt on the foemen the arrow keen-whetted with eager wing, (Homer, Iliad 4. 126)",
+    "3": "and in the words:",
+    "4": "High-arched foam-crested. (Homer, Iliad 13.798)",
+    "5": "All such expressions as 'foam-crested' and 'eager wing' suggest the activities of living creatures."
+   },
+   "82": {
+    "1": "Some things are, however, expressed with greater clearness and precision by means of metaphors than by means of the precise terms themselves: e.g. 'the battle shuddered' (Homer, lliad 13.339). No change of phrase could, by the employment of precise terms, give the meaning with greater truth and clearness. The poet has given the designation of 'shuddering battle' to the clash of spears and the low and continuous sound which these make. In so doing he has seized upon the aforesaid 'active' metaphor and has represented the battle as 'shuddering' like a living thing."
+   },
+   "83": {
+    "1": "We must, however, not lose sight of the fact that some metaphors conduce to triviality rather than to grandeur, even though the metaphor be employed in order to enhance the effect. An instance is the line:",
+    "2": "And with thunder-trumpet pealing the boundless heaven rang rounds. (Homer, Iliad 21. 388)",
+    "3": "The entire firmament when resounding ought not to have been likened to a resounding trumpet, unless on Homer's behalf the defence be advanced that high heaven resounded in the way in which the entire heaven would resound were it trumpeting."
+   },
+   "84": {
+    "1": "Let us, therefore, consider a different kind of metaphor, one which leads to pettiness rather than to grandeur. Metaphors should be applied from the greater to the less, not the other way about. Xenophon, for example, says: 'on the march a part of the line surged out' (Anabasis 1. 8. 18). He thus likens a swerving from the ranks to a surging of the sea, and applies this term to it. If, however, it were conversely to be said that the sea swerved from 'line,' the metaphor would possibly not be even appropriate; in any case it would be utterly trivial."
+   },
+   "85": {
+    "1": "Some writers endeavour by the addition of epithets to safeguard metaphors which they consider risky. In this way Theognis applies to the bow the expression 'lyre without chords' when describing an archer in the act of shooting (Theog. trag., Nauck2, p. 769). It is a bold thing to apply the term 'lyre' to a bow, but the metaphor is guarded by the qualification 'without chords.'"
+   },
+   "86": {
+    "1": "Usage, which is our teacher everywhere, is so particularly in regard to metaphors. Usage, in fact, clothes almost all conceptions in metaphor, and that with such a sure touch that we are hardly conscious of it. It calls a voice 'silvery,' a man 'keen,' a character 'rugged,' a speaker 'long,' and so on with metaphors in general, which are applied so tastefully that they pass for literal description."
+   },
+   "87": {
+    "1": "My own rule for the use of metaphor in composition is the art-or nature- found in usage. Metaphors have in some cases been so well established by usage that we no longer require the literal expressions, but the metaphor has definitely usurped the place of the literal term. For instance, 'the eye of the vine,' and so forth."
+   },
+   "88": {
+    "1": "The parts of the body, however, which are called 'vertebra' (*sphondulos*), 'collar-bone' (*kleis*), and 'ribs' (*ktenes*), derive their names not from metaphor but from their resemblance to a spindle-whorl, a key, and a comb respectively."
+   },
+   "89": {
+    "1": "When we turn a metaphor into a simile in the way above described, we must aim at conciseness. We must do no more than prefix some such word as 'like,' or we shall have a poetical image in place of a simile. Take, for example, the following passage of Xenophon: 'like as a gallant hound charges a boar recklessly,' and 'like as a horse when untethered bounds proudly prancing over the plain' (Cyropaedia 1.4.21). Such descriptions have the appearance not of simile but of poetical imagery."
+   },
+   "90": {
+    "1": "These images should not be used in prose lightly nor without the greatest caution.- This concludes our sketch of the subject of metaphor."
+   },
+   "91": {
+    "1": "Compound words should also be used. They should not, however, be formed after the manner of the dithyrambic poets, e.g. 'heaven-prodigied wanderings' or 'the fiery-speared battalions of the stars' (Lyric. Fragm. Adesp. 128, Bergk4). They should resemble the compounds made in ordinary speech. In all word-formation I regard usage as the universal arbiter, usage which speaks of 'law-givers' and 'master-builders,' and with sure touch frames many other compounds of the kind."
+   },
+   "92": {
+    "1": "A compound word will usually, from the very fact that it is composite, derive a certain decorative quality and grandeur, and a certain pith as well. One word will stand for an entire phrase. For instance, you might speak of the transport of corn as 'corn-convoy,' thus using a much more striking expression. Still, it may sometimes happen that the same strengthened effect will be obtained by the converse process of resolving a word into a phrase- 'corn-convoy,' for instance, into 'convoy of corn.'"
+   },
+   "93": {
+    "1": "An example of a word used instead of a phrase is Xenophon 's sentence: 'it was not possible to capture a wild-ass unless the horsemen posted themselves at intervals and gave chase in relays' (Anabasis 1. 5. 2). The single word (*diadechomenoi*) is equivalent to saying that those in the rear were pursuing, while the others rode forward to meet them, so that the wild ass was intercepted. The compounding of words already compounded should, however, be avoided. Such double composition oversteps the limits of prose-writing."
+   },
+   "94": {
+    "1": "Our authorities define 'onomatopoeic' words as those which are uttered in imitation of an emotion or an action, as 'hissed' and 'lapping' (Homer, Odyssey 9. 394; Iliad 16. 161)."
+   },
+   "95": {
+    "1": "Homer impresses his hearers greatly by the employment of words descriptive of inarticulate sounds, and by their novelty above all. He is not making use of existing words, but of words which were then coming into existence. Moreover, the creation of a fresh word analogous to words already in use is regarded as a kind of poetic gift. As a word-maker, Homer seems, in fact, to resemble those who first gave things their names."
+   },
+   "96": {
+    "1": "The foremost aim in the formation of words should be clearness and naturalness; the next, due analogy with established words. A writer should not have the appearance of introducing Phrygian or Scythian words among those of Greece."
+   },
+   "97": {
+    "1": "Words should be formed either to denote things which have as yet not been named, as was done by the person who described the kettledrums and other instruments of effeminate devotees as 'lecheries,' or by Aristotle when he spoke of an ' elephanteer' (elephant-driver, Aristot. *Hist. Anim.* Book 2). Or again, a writer may independently fashion words from existing ones, as when someone gave the name of 'boatman' to one who rows a boat, or as when Aristotle called a man who lives by himself a 'solitary' (Cp. § 144 infra.)."
+   },
+   "98": {
+    "1": "Xenophon says that 'the army huzzaed,' denoting by this derivative the cry of 'huzza' which the troops kept raising continually (Anabasis 5. 2. 14). The practice is, however, as I said, full of risk even for the poets themselves. It may be added that a compound is a kind of manufactured word, everything which is put together springing manifestly from certain existing material."
+   },
+   "99": {
+    "1": "There is a kind of impressiveness also in allegorical language. This is particularly true of such menaces as that of Dionysius: 'their cicalas shall chirp from the ground' (see note on Proverbs)."
+   },
+   "100": {
+    "1": "If Dionysius had expressed his meaning directly, saying that he would ravage the Locrian land, he would have shown at once more irritation and less dignity. In the phrase actually used the speaker has shrouded his words, as it were, in allegory. Any darkly-hinting expression is more terror-striking, and its import is variously conjectured by different hearers. On the other hand, things that are clear and plain are apt to be despised, just like men when stripped of their garments."
+   },
+   "101": {
+    "1": "Hence the Mysteries are revealed in an allegorical form in order to inspire such shuddering and awe as are associated with darkness and night. Allegory also is not unlike darkness and night."
+   },
+   "102": {
+    "1": "Here again excess must be avoided, lest language become a riddle in our hands, as in the description of the surgeon's cupping-glass:",
+    "2": "A man I beheld who with fire had welded brass to a man's flesh (Cleobulina, fragm. 1. Bergk).",
+    "3": "The Lacedaemonians conveyed many of their threats by means of allegory, as in the message ' Dionysius at Corinth ' addressed to Philip, and in many similar expressions (see note on Proverbs)."
+   },
+   "103": {
+    "1": "In certain cases conciseness, and especially aposiopesis, produce elevation, since some things seem to be more significant when not expressed but only hinted at. In other cases, however, triviality is the result. Impressiveness may result from repetitions such as those of Xenophon, who says: 'the chariots rushed, some of them right through the ranks of friends, others right through the ranks of foes' (Anabasis 1. 8. 20). Such a sentence is far more striking than if Xenophon had put it in this way: 'right through the ranks both of friends and foes.'"
+   },
+   "104": {
+    "1": "Often the indirect expression is more impressive than the direct: e.g. the intention was that they should charge the ranks of the Greeks and cut their way through them' rather than 'they intended to charge and cut their way through' (Xenophon, Anabasis 1. 8, 10)."
+   },
+   "105": {
+    "1": "Similarity of words and obvious harshness of sound may contribute to the same result. Harshness of sound is often effective, as in the words",
+    "2": "And Aias the mighty at Hector the brazen-helmed evermore Was aiming his lance. (Homer, Iliad 16. 358)",
+    "3": "The concurrence of the two words (*Aias*, *aien*) gives a far more vivid impression of the greatness of Ajax than even his famous sevenfold buckler."
+   },
+   "106": {
+    "1": "The so-called 'epiphoneme' may be defined as 'diction that adorns.' It produces elevation of style in the highest degree. Some parts of diction simply subserve the thought, while others embellish it. Of the former the following is an example:",
+    "2": "Like the hyacinth-flower, that shepherd folk 'mid the mountains tread Underfoot.",
+    "3": "The embellishment comes with the added clause:",
+    "4": "and low on the earth her bloom dark-splendid is shed. (Sappho, Fragm. 94, Bergk)",
+    "5": "The addition thus made to the preceding lines clearly adorns and beautifies."
+   },
+   "107": {
+    "1": "The poetry of Homer abounds in instances, e.g.",
+    "2": "'I have taken them out of the smoke,' say thou, 'for they seem no more Like those that Odysseus left when he sailed for the Trojan shore, But marred, wherever the wreaths of the fire-reek were wont to roll. And another fear and a greater Cronion hath put in my soul, Lest perchance ye be heated with wine, and ye break into strife and jar, And ye wound one another, and shame the feast, and your wooing mar.'",
+    "3": "After this he adds as a finishing-touch:",
+    "4": "For the steel of itself hath a spell and it draweth men on unto war. (Odyssey 19. 7: cp. 16. 288)"
+   },
+   "108": {
+    "1": "In general it may be said that the epiphoneme bears a likeness to the things on which the wealthy pride themselves,- cornices, triglyphs, and bands of purple. Indeed, it is in itself a mark of verbal opulence."
+   },
+   "109": {
+    "1": "The enthymeme may be thought to be a kind of epiphoneme. But it is not so, since it is employed for purposes not of adornment but of proof. Though, to be sure, it may come last after the manner of an epiphoneme."
+   },
+   "110": {
+    "1": "Similarly a maxim resembles in some points an epiphoneme added to a previous statement. Nevertheless a maxim is not an epiphoneme. Though at times it may come last like an epiphoneme, it often comes first."
+   },
+   "111": {
+    "1": "Again, the line",
+    "2": "Fool! - for it was not his weird from the blackness of doom to flee (Homer, Iliad 12. 113)",
+    "3": "will be no epiphoneme. For it is not additional nor is it ornamental. It has no likeness at all to an epiphoneme, but rather to an allocution or a taunt."
+   },
+   "112": {
+    "1": "A touch of poetic diction adds to the elevation of prose. Even a blind man can see that, as the proverb has it. Still some writers imitate the poets quite crudely. Or rather, they do not imitate them, but transfer them to their pages as Herodotus has done."
+   },
+   "113": {
+    "1": "Thucydides acts otherwise. Even if he does borrow something from a poet, he uses it in his own way and so makes it his own property. Homer, for instance, says of Crete:",
+    "2": "A land there is, even Crete, in the midst of the dark sea-swell, Fair, fertile, wave-encompassed. (Odyssey 19. 172)",
+    "3": "Now Homer has used the word 'wave-encompassed' to indicate the great size of the island. Thucydides, on his part, holds the view that the Greek settlers in Sicily should be at one, as they belong to the same land and that a wave-encompassed one'. Although he employs throughout the same terms as Homer-'land' and 'wave-encompassed' (Thucyd. 4. 64. 3) in place of 'island' - he seems nevertheless to be saying something different. The reason is that be uses the words with reference not to size but to concord.- Thus much with regard to elevation of style."
+   },
+   "114": {
+    "1": "As in the sphere of morals certain bad qualities exist side by side with certain attractive qualities (audacity, for example, corresponding to bravery, and shame to reverence), so also the leading types of style are matched by distorted varieties. We will first speak of the style which is next neighbour to the elevated. Its name is 'frigid,' and it is defined by Theophrastus (*Peri lex.*) as that which transcends the expression appropriate to the thought, e.g.",
+    "2": "Chalice unbased is not intabulated. (Soph. *Triptol.* fragm., Nauck2 p. 265)",
+    "3": "Here the meaning is: 'a cup without a bottom is not placed upon a table.' The subject, being trivial, does not admit of such magniloquence."
+   },
+   "115": {
+    "1": "Frigidity, like elevation, arises at three points. One of these is the thought itself, as when a writer once said, in describing how the Cyclops cast a boulder after the ship of Odysseus: 'when the boulder was in mid career goats were browsing on it' (Scr. Inc.). The words are frigid because the conceit is extravagant and impossible."
+   },
+   "116": {
+    "1": "In diction Aristotle says that frigidity is of fourfold origin, arising from [(1) 'strange terms'; (2) 'epithets']...as when Alcidamas speaks of 'moist sweat' (Alcid.); (3) 'composites,' when words are compounded in a dithyrambic manner, as with the expression 'desert-wandering' which someone uses, and with other pompous expressions of the kind; (4.) ' metaphors,' e.g. 'a crisis pale and trembling' (Scr. Inc.). Frigidity of diction may, therefore, arise in four ways."
+   },
+   "117": {
+    "1": "Composition is frigid when it lacks good rhythm, or lacks all rhythm, having long syllables from beginning to end, e.g. 'This land, our land, which I now reach, which I find all upstirred' (Scr. Inc.) On account of the succession of long syllables, this sentence is highly questionable and entirely lacking in prose rhythm."
+   },
+   "118": {
+    "1": "It is also a mark of frigidity to introduce, as some do, one metrical phrase after another in prose, the close succession of which thrusts them on the attention. A bit of verse out of place is just as inartistic as the disregard of metrical rules in poetry."
+   },
+   "119": {
+    "1": "There is a sort of general analogy between imposture and frigidity. The impostor boasts, facts notwithstanding, that qualities belong to him which do not. In like manner, also, the writer who invests trifles with pomp resembles one who gives himself airs about trifles. A heightened style used in connexion with a trivial subject recalls the 'ornamented pestle' of the proverb."
+   },
+   "120": {
+    "1": "There are, however, people who hold that we ought to use grand language of little things. They regard this as a proof of surpassing power. For my own part, I can forgive the rhetorician Polycrates who eulogised......... like (another)",
+    "2": "Agamemnon with antitheses, metaphors, and every trick of eulogy. He was jesting and not in earnest; the very inflation of his writing is but pleasantry. I have no objection to jesting, as I say. But fitness must be observed, whatever the subject; or in other words the style must be appropriate,- subdued for humble topics, lofty for high themes."
+   },
+   "121": {
+    "1": "Xenophon obeys this rule when he says of the small and beautiful river Teleboas: 'this was not a large river; beautiful it was, though' (Anabasis 4. 4. 3: cf. § 6 supra.) Through the conciseness of the construction, and through placing the 'though' at the end of the sentence, he has almost brought before our very eyes a small river. Another writer, on the contrary, when describing a river like the Teleboas, said that 'it rushed from the hills of Laurium and disembogued into the sea,' as though he were describing the cataracts of the Nile or the mouth of the Danube (Scr. Inc.). All expressions of this kind are called 'frigid.'"
+   },
+   "122": {
+    "1": "Small things, however, may be magnified in another way, and that not an unbecoming but sometimes a necessary way, for instance when we wish to exalt a general who has succeeded in some small enterprises as though he had actually won great triumphs. Or we may have to justify the ephor at Lacedaemon for scourging a man who played ball with a studied disregard of the custom of the country. The offence at first strikes the ear as a trivial one. Consequently we solemnly descant upon its gravity, pointing out that men who permit small malpractices open the way to more serious ones, and that we ought to punish for small transgressions rather than for great. We shall, further, adduce the proverb 'the thin end of the wedge' (Cp. Hesiod, Works and Days 40), showing how it bears upon this trifling offence; or we shall go so far as to maintain that no offence is trifling."
+   },
+   "123": {
+    "1": "In this way, then, we may magnify a small success, though not at the cost of propriety. As what is great can often be depreciated with advantage, so can what is lowly be exalted."
+   },
+   "124": {
+    "1": "The most frigid of all figures is hyperbole, which is of three kinds, being expressed either in the form of likeness, as 'a match for the winds in speed'; or of superiority, as 'whiter than snow' (Homer Iliad 10. 436), or of impossibility, as 'with her head she has smitten the sky' (Homer, Iliad 4. 443)."
+   },
+   "125": {
+    "1": "Indeed, every hyperbole transcends the possible. There could be nothing 'whiter than snow,' nor anything 'a match for the winds in speed.' However, the particular hyperbole already mentioned is specially called 'impossible.' And so the very reason why every hyperbole seems, above all things, frigid, is that it suggests something impossible."
+   },
+   "126": {
+    "1": "This is the chief reason also why the comic poets employ this figure. From the impossible they evolve the laughable, as when someone said hyperbolically of the voracity of the Persians that 'they voided entire plains,' and that 'they carried bullocks in their jaws' (Scr. Inc.)."
+   },
+   "127": {
+    "1": "Of the same character are the expressions 'balder than the cloudless blue' and 'lustier than a pumpkin' (Sophron, *Fragmm.* 108, 34, Kaibel *C. G. F.*). Sappho 's words 'more golden than all gold' (Sappho, Fragm. 123, Bergk) are themselves hyperbolical and impossible, though from their very impossibility they derive charm, not frigidity. Indeed, one cannot sufficiently admire this in the divine Sappho, that by sheer genius she so handles a risky and seemingly unmanageable business as to invest it with charm. These observations on the subject of frigidity and hyperbole must suffice. We shall next consider the elegant style."
+   },
+   "128": {
+    "1": "Elegance of expression includes grace and geniality. Some pleasantries - those of the poets - are loftier and more dignified, while others are more commonplace and jocular, resembling banter, as is the case with those of Aristotle and Sophron and Lysias. Such witticisms as 'whose teeth could sooner be counted than her fingers' (of an old woman) and 'as many blows as he deserved to win, so many drachmas has he won' (Lysias, *Fragmm.* 5, 275, Baiter-Sauppe), differ in no way from gibes, nor are they far removed from buffoonery."
+   },
+   "129": {
+    "1": "Again, take the lines:",
+    "2": "While the daughters of him whose shield is the Aegis sport at her side, The beautiful nymphs of the field, and Leto beholds her with pride, And by face and by radiant head above the rest is she tall, And, where lovely is every one, they are all by her outshone: So did the maid unwed outshine her handmaids all. (Homer, Odyssey 6. 105)",
+    "3": "The so-called dignified and noble graces are of this kind."
+   },
+   "130": {
+    "1": "Homer sometimes uses such means in order to make a scene more intense and telling. Even when he is jesting he is somewhat awe-inspiring, and he seems to have been the first to devise grim pleasantries, as in the passage describing that most repulsive personage the Cyclops: 'Noman will I eat last, but the rest before him,' - that guest-gift of the Cyclops (Homer, Odyssey 9. 369). No other circumstance reveals so clearly the grimness of the monster - not his supper made from two of the comrades of Odysseus, nor his crag-door, nor his club - as this single jest."
+   },
+   "131": {
+    "1": "Xenophon also is familiar with this department of style, and can (like Homer) turn a pleasantry into a sarcasm, as in the passage describing the armed dancing-girl. \"A Greek was asked by the Paphlagonian, whether their women accompanied them to the wars. 'Yes,' he replied, 'for *they* routed the Great King'\" (Anabasis 6. 1.13) This pleasantry clearly has a double point, implying in the first place that it was not mere women who accompanied them, but Amazons; and the other hit is at the Great King, who is taunted with being such a poor creature as to be worsted by women."
+   },
+   "132": {
+    "1": "Grace of style has, therefore, a certain number of forms and characteristics. The grace may reside in the subject-matter, if it is the gardens of the Nymphs, marriage-lays, love-stories, or the poetry of Sappho generally. Such themes, even in the mouth of a Hipponax, possess grace, the subject-matter having a winsomeness of its own. No one would think of singing a bridal song in an angry mood; no contortions of style can change Love into a Fury or a Giant, or transmute laughter into tears."
+   },
+   "133": {
+    "1": "While grace is sometimes inherent in the theme itself, at other times diction can lend an added charm, as in the lines:",
+    "2": "As Pandareus ' daughter, the wan-brown nightingale, Trilleth her lovely song in the flush of the new-born Spring. (Homer, Odyssey 19. 518)",
+    "3": "This passage refers to the nightingale which is a delightful songstress, and to the Spring which is a delightful season of the year. But the wording has greatly embellished the idea, and the picture is the more delightful because the epithets 'wan-brown' and 'daughter of Pandareus' are applied to the bird. Now these touches are the poet's own."
+   },
+   "134": {
+    "1": "It often happens that, unattractive and sombre as the subject-matter in itself may be, it sparkles in the writer's hands. This secret seems to have been first discovered by Xenophon. Having for his subject so grave and gloomy a personage as the Persian Aglaitadas, Xenophon makes at his expense the pleasant jest, 'One could sooner strike fire from your skull than laughter' (Cyropaedia 2. 2. 15)."
+   },
+   "135": {
+    "1": "This is the most effective kind of charm, and that which most depends upon the writer. The subject-matter may in itself be sombre and hostile to charm, as with Aglaitadas. But the writer shows that, even with such material, one can jest; there is the possibility, so to speak, of being cooled even by what is hot, or warmed with things cold."
+   },
+   "136": {
+    "1": "Now that the varieties of graceful style, and its elements, have been indicated, we will next indicate its sources. As we have already said, it consists partly in expression and partly in subject. So we will present the sources severally, beginning with those of expression."
+   },
+   "137": {
+    "1": "The very first grace of style is that which results from compression, when a thought which would have been spoiled by dwelling on it is made graceful by a light and rapid touch. Xenophon will furnish an example: \"'This man has really no part or lot in Greece, for he has (as I have myself seen) both his ears pierced like a Lydian '; and so it was\" (Anabasis 3. 1. 31). The clinching stroke 'and so it was' has all the charm of brevity. If the thought had been developed at greater length, under some such form as 'what he said was true since the man had evidently had his ears pierced,' we should have had a bald narrative in place of a flash of grace."
+   },
+   "138": {
+    "1": "The conveyance of two ideas in one sentence often gives a graceful effect. A writer once said of a sleeping Amazon: 'Her bow lay strung, her quiver full, her buckler by her head; their girdles they never loose' (Scr. Inc.). At one and the same time the custom concerning the girdle is indicated and its observance in the present case, - the two facts by means of one expression. And from this conciseness a certain elegance results."
+   },
+   "139": {
+    "1": "Grace of style comes, in the second place, from arrangement. The very thought which, if placed at the beginning or middle of a sentence, would have no charm, is often full of grace when it comes at the end. This is the case with a passage of Xenophon relating to Cyrus: 'as presents he gives him a horse, a robe, a linked collar, and the assurance that his country should be no longer plundered ' (Anabasis 1. 2. 27) It is the last clause in this sentence (viz. 'the assurance that his country should be no longer plundered') which constitutes its charm, the gift being so strange and unique. And the charm is due to the position of the clause. Had it been placed first, the anticlimax would have spoiled it: as (for example) 'he gives him as presents the assurance that his country should be no longer plundered, and also a horse, robe, and linked collar.' As it is, he has put first the accustomed presents, and added in conclusion the novel and unusual gift. It is the total effect that constitutes the charm."
+   },
+   "140": {
+    "1": "The graces that spring from the employment of figures are manifest, and abound most of all in Sappho. An instance in point is the figure 'reduplication,' as when the bride addressing her Maidenhood says",
+    "2": "Maidenhood, Maidenhood, whither away, Forsaking me?",
+    "3": "And her Maidenhood makes reply to her in the same figure:",
+    "4": "Not again unto thee shall I come for aye, Not again unto thee! (Sappho, Fragm. 109, Bergk)",
+    "5": "The thought, thus presented, has more grace than if it had been expressed once only and without the figure. 'Reduplication' it is true, seems to have been devised more particularly with a view to giving energy to style. But in Sappho's hands even the most passionate energy is transfigured with grace."
+   },
+   "141": {
+    "1": "Sometimes also Sappho makes graceful use of the figure 'anaphora,' as in the lines on the Evening Star:",
+    "2": "O Evening Star, thou bringest all that's best: The sheep, the goat, thou bringest home, to rest: The child thou bringest to the mother's breast. (Sappho, Fragm. 95, Bergk)",
+    "3": "Here the charm lies in the repetition of the verb 'thou bringest,' which has the same reference throughout."
+   },
+   "142": {
+    "1": "Many other examples of graceful language might easily be cited. It is attained, for instance, by choice of words or by metaphor, as in the passage about the cicala:",
+    "2": "From 'neath his wings he pours A strain of piercing notes: Far up that fiery vapour-veil it soars Which o'er the landscape floats. (Alcaeus, *Fragm*, 39, Bergk.)"
+   },
+   "143": {
+    "1": "Another source is dithyrambic compounds such as:",
+    "2": "O Pluto, lord of sable-pinioned things, This do thou- 'twere more dread than all their wings! (Lyric. Fragm. Adesp. 126, Bergk4)",
+    "3": "Such freaks of language are best suited for comic and satyric poetry."
+   },
+   "144": {
+    "1": "Yet another source is unique expressions, as when Aristotle says 'the more self-centered I am, the more myth enamoured I become' (Aristot. *Fragm.* 618; ed. Berol. Cp. § 97, supra.) Coined words, again, are another source, as in the same author and passage: 'the more solitary and self-centered I am, the more myth-enamoured I become.' The word 'self-centered' is of a more unique character than the word 'solitary' which is formed from 'sole.'"
+   },
+   "145": {
+    "1": "Many words owe their charm to their application to a special object. For example: 'why, this bird is a flatterer and a rogue!' (Scr. Inc.). Here the charm is due to the fact that the bird is upbraided as though it were a person, and that the writer has called the bird by unusual names. Such graces as these are due to the language pure and simple."
+   },
+   "146": {
+    "1": "Grace may also spring from the use of imagery. Thus Sappho says of the man that stands out among his fellows:",
+    "2": "Pre-eminent, as mid alien men is Lesbos ' bard. (Sappho, Fragm. 92, Bergk)",
+    "3": "In this line charm rather than grandeur is the outcome of the comparison. It would have been possible, had the aim been different, to speak of a superiority such as the moon or the sun possesses in brightness over the other orbs, or to use some still more poetical image."
+   },
+   "147": {
+    "1": "The same point is illustrated by Sophron, who writes:",
+    "2": "See, dear, what rain of leaf and spray The boys upon the men are showering, Thick as flew Trojan darts, they say, At Aias huge in battle towering. (Sophron, *Fragm.* 32, Kaibel *C. G. F.*)",
+    "3": "Here again there is charm in the comparison, which makes game of the Trojans as though they were boys."
+   },
+   "148": {
+    "1": "There is a peculiarly Sapphic grace due to recantation. Sometimes Sappho will say a thing and then recant, as though she had a fit of repentance. For example:",
+    "2": "High uprear the raftered hall, Builders, of the bridal dwelling! The bridegroom comes, as Ares tall - A tall man's stature far excelling. (Sappho, Fragm. 91, Bergk)",
+    "3": "She checks herself, as it were, feeling that she has used an impossible hyperbole, since no one is as tall as Ares."
+   },
+   "149": {
+    "1": "The same feature appears in the story of Telemachus: 'Two hounds were fastened in front of the court. I can tell you the very names of the hounds. But what use would it be for me to tell you their names?' (Scr. Inc.). The narrator, with this sudden turn, puts you off by means of a jest, and fails to disclose the names."
+   },
+   "150": {
+    "1": "Charm may also spring from a reference to the verses of another writer. Aristophanes somewhere, when mocking at Zeus because he does not smite sinners with his thunderbolt, says:",
+    "2": "Nay, his own fane he smites, and his thunderbolt lights upon ' Sunium, Attica 's headland.' (Aristoph. Clouds 401; Homer, Odyssey 3. 278)",
+    "3": "In the end it seems as though it were not Zeus that is burlesqued, but Homer and the Homeric line; and this fact increases the charm."
+   },
+   "151": {
+    "1": "Certain veiled meanings, too, have a kind of piquancy about them, as in the words: ' Delphians, that bitch of yours bears a child' (Lyric. Fragm. Adesp., Bergk4 iii. pp. 742, 743). Another example will be found in the words of Sophron with regard to the old men: 'Here I too in your midst, whose hair like mine is white as snow, Wait, ready to put out to sea, until the fair wind blow, Yea for the old the word is still, 'The anchor's weighed,' I trow' (Sophron, *Fragm.* 52, Kaibel *C. G. F.*). Similar allegories refer to women, as the following in which fish are in question: 'razor-fish, and oysters sweet, The widow-woman's dainty meat' (Sophron, *Fragm.* 24, Kaibel). Such jests are gross and suited only to the lower varieties of drama."
+   },
+   "152": {
+    "1": "There is also some charm in the unexpected, as in the Cyclops ' words: 'Noman will I eat last' (Homer, Odyssey 9. 369). A guest-gift of this kind was as little expected by Odysseus as it is by the reader. So Aristophanes says of Socrates that he first melted some wax, and",
+    "2": "A pair of compasses the sage then grabbed, And from the wrestling-ground - a coat he nabbed. (Aristoph. *Nub.* 149, 179)"
+   },
+   "153": {
+    "1": "The charm in these instances is derived from two sources. Such pleasantries are not only added unexpectedly, but they have no sort of connexion with what precedes them. Such want of sequence is called 'griphus'; and an example of it is furnished by Boulias in Sophron 's mime, who delivers an utterly incoherent speech. Another instance is the prologue of Menander 's 'Woman of Messenia.'"
+   },
+   "154": {
+    "1": "Again, a similarity in the members of a sentence often produces a graceful effect, as when Aristotle says: 'I went from Athens to Stageira because of the great king, and from Stageira to Athens because of the great storm' (Aristot. *Fragm.* 669: cp. § 29 supra). It is through ending both members with the same word (*megan*) that he produces this pleasant effect. If from either member you strike out the word 'great,' the charm thereupon vanishes."
+   },
+   "155": {
+    "1": "Persiflage can sometimes be made to resemble urbanity. In Xenophon, for example, Heracleides who is with Seuthes approaches each of the guests at table and urges him to give whatever he can to Seuthes (Anabasis 7. 3. 15 ff.). There is a certain urbanity in this, and persiflage at the same time."
+   },
+   "156": {
+    "1": "Such are the graces which appertain to style, and such the sources from which they are derived. Among the graces which relate to subject-matter we must reckon those which spring from the use of proverbs. By its very nature there is a certain piquancy in a proverb. Sophron, for instance, speaks of 'Epioles who throttled his sire' (*Fragm.* 68, Kaibel.). And elsewhere: 'He has painted the lion from the claw; he has polished a ladle; he has skinned a flint'(Sophron, *Fragm.* 110, Kaibel). Sophron employs two or three proverbs in succession, so as to load his style with elegances. Almost all the proverbs in existence might be collected out of his plays."
+   },
+   "157": {
+    "1": "A fable also, when neatly introduced, is very piquant. The fable may be a long-established one, as when Aristotle says of the eagle: 'It perishes of hunger, when its beak grows more and more bent. This fate it suffers because once when it was human it broke the laws of hospitality' (Aristot. *Hist. Anim.* Book ix. (vol. 1. p. 619 ed. Berol.). He thus makes use of a familiar fable which is common property."
+   },
+   "158": {
+    "1": "We can often invent fables of our own apposite to the matter in hand. A writer once referred to the belief that cats thrive or pine according as the moon waxes or wanes, and then added of his own invention 'whence the fable that the moon gave birth to the cat' (Scr. Inc.). The charm does not simply depend on the actual trick of invention, but the fable itself sparkles with a certain charm, making the cat the child of the moon."
+   },
+   "159": {
+    "1": "Charm is often the result of a revulsion from fear, as when a man groundlessly fears a strap mistaking it for a snake, or a pan mistaking it for an opening in the ground. Such mistakes are rather comic in themselves."
+   },
+   "160": {
+    "1": "Comparisons, also, are full of charm - if (for instance) you compare a cock to a Persian because of its stiff-upstanding crest, or to the Persian king because of its brilliant plumage or because when the cock crows we start with fear as though we heard the loud call of the monarch."
+   },
+   "161": {
+    "1": "The charms of comedy arise specially from hyperboles, and every hyperbole is of an impossible character, as when Aristophanes says of the voracity of the Persians that",
+    "2": "For loaves, they roasted oxen whole in pipkins; (Acharnians 86)",
+    "3": "and of the Thracians another writer says 'Medoces their king was bearing a bullock whole between his teeth' (Scr. Inc.)."
+   },
+   "162": {
+    "1": "Of the same kind are such expressions as 'lustier than a pumpkin' and 'balder than the cloudless blue'; and the lines of Sappho",
+    "2": "Far sweeter-singing than a lute, More golden than all gold. (Sappho, Fragmm. 122, 123, Bergk)",
+    "3": "All these ornaments, different as they are from one another, have their source in hyperbole."
+   },
+   "163": {
+    "1": "The humorous and the charming must not be confused. They differ, first of all, in their material. The materials of charm are the Gardens of the Nymphs, Loves, things not meant for laughter; while laughter is provoked by Irus or Thersites. They will differ, therefore, as much as Thersites differs from the God of Love."
+   },
+   "164": {
+    "1": "They differ, further, in actual expression. The idea of charm is evolved as an accompaniment to ornament and by means of beautiful words, which conduce most of all to charm. For instance: 'Earth myriad-garlanded is rainbow-hued,' and 'the Paley-olive nightingale' (Cp. § 133 supra.). Humour, on the other hand, employs common and ordinary words, as in the sentence: 'the more solitary and self-centered I am, the more myth-enamoured I become' (Cp. § 144 supra.)."
+   },
+   "165": {
+    "1": "Moreover, a pleasantry loses its character and becomes incongruous when adorned by style. Graces of style must be employed with discretion. To utter a mere jest ornately is like beautifying an ape."
+   },
+   "166": {
+    "1": "When Sappho celebrates the charms of beauty, she does so in lines that are themselves beautiful and sweet. So too when she sings of love, and springtime, and the halcyon. Every lovely word is inwoven with the texture of her poetry. And some are of her own invention."
+   },
+   "167": {
+    "1": "It is in a different key that she mocks the clumsy bridegroom, and the porter at the wedding. Her language is then most ordinary, and couched in terms of prose rather than of poetry. These poems of hers are, in consequence, better suited for use in conversation than for singing. They are by no means adapted for a chorus or a lyre, - unless indeed there is such a thing as a conversational chorus."
+   },
+   "168": {
+    "1": "The two kinds of style under consideration differ most of all in their purpose, the aims of the wit and the buffoon being different. The one desires to give pleasure, the other to be laughed at. The results, likewise, are different, mirth in the one case, commendation in the other."
+   },
+   "169": {
+    "1": "Again, the provinces of the two kinds do not coincide. There is, indeed, one place in which the arts of mirth and of charm are found together, in the satyric drama and in comedy. It is different, however, with tragedy, which everywhere welcomes elegances, but finds in mirth a sworn foe. A man could hardly conceive the idea of composing a sportive tragedy; if he did so, he would be writing a satyric play rather than a tragedy."
+   },
+   "170": {
+    "1": "Even sensible persons will indulge in jests on such occasions as feasts and carousals, or when they are addressing a word of warning to men inclined to good living. A reference to 'the far-gleaming meal-bag' may then be found salutary. The same may be said of the poetry of Crates; and it would be well if you were to read the 'Praise of the Lentil' in a party of free-livers. The Cynic humour is, for the most part, of this character. Such jests, in fact, play the part of maxims and admonitions."
+   },
+   "171": {
+    "1": "There is some indication of a man's character in his jokes- in their playfulness, for instance, or their extravagance. Somebody once dammed the flow of wine which had been spilt on the ground and muttered words about ' Oeneus (*oinos*) turned into Peleus (*pêlos*).' The play on the proper names, and the laboured thought, betray a want of taste and breeding."
+   },
+   "172": {
+    "1": "In nicknames a sort of comparison is implied, there being wit in a play on words. Writers may use such comparisons as 'Egyptian clematis' of a tall and swarthy man, or 'sea-wether' of a fool on the water. They may, I say, indulge in harmless jokes such as these, but if we cannot stop there, we had better avoid nicknames as we would scurrility."
+   },
+   "173": {
+    "1": "The so-called 'beautiful words' also conduce to grace of diction. According to the definition given by Theophrastus, beauty in a word is that which appeals to the ear or the eye, or has noble associations of its own (Theophrastus *Peri Lexeôs*.)."
+   },
+   "174": {
+    "1": "Among expressions which call up pleasing images may be mentioned 'roseate-glowing' and 'of blossom-laden hue.' Everything that is seen with pleasure is also beautiful when uttered. Pleasing in sound are such names as 'Callistratus' and 'Annoon,' in which the double 'l,' and the double 'n,' have a sort of resonance."
+   },
+   "175": {
+    "1": "In general, it is out of regard for euphony that the Attic writers append an 'n,' and speak of *Dêmosthenên* and *Sôkratên* (instead of *Dêmosthenê* and *Sôkratê*). Among words with noble associations is *archaioi* ('men of the olden time'), which is superior to *palaioi* ('ancients'), since it implies greater respect."
+   },
+   "176": {
+    "1": "Musicians are accustomed to speak of words as 'smooth,' 'rough,' 'well-proportioned,' 'weighty.' A smooth word is one which consists exclusively, or mainly, of vowels: e.g. *Aias*. *Bebrôke* is an instance of a rough word; and the very roughness of its formation is designed to imitate the action it describes. A well-proportioned word is one which partakes of both characters and shows a happy blending of various letters."
+   },
+   "177": {
+    "1": "Weight consists in three things: breadth, length, formation. *Bronta* (the Doric equivalent of *brontê*) may serve as an example. This word derives roughness from the first syllable; and from the second it derives length owing to the long vowel, and breadth owing to the Doric form, the Dorians being accustomed to broaden all their words. This is the reason why comedies were not written in Doric, but in the pungent Attic. The Attic dialect has about it something terse and popular, and so lends itself naturally to the pleasantries of the stage."
+   },
+   "178": {
+    "1": "But this is a mere digression in our treatise. Of all the words indicated, the smooth alone must be employed as possessing any elegance."
+   },
+   "179": {
+    "1": "Elegance may also be produced by composition, though it is to be sure not easy to describe the process. Yet, although no previous writer has treated of elegant composition, I must endeavour to do so to the best of my ability."
+   },
+   "180": {
+    "1": "Well, a certain charm and grace will perhaps be attained if we frame the composition by measures-in whole measures or half-measures. The actual measures must not, however, force themselves on the attention, if the words be read connectedly, but if the sentence is divided and analyzed part by part, then and only then ought the presence of measures to be detected by us."
+   },
+   "181": {
+    "1": "Even a general metrical character will produce the same effect. The charm of this pleasing device steals on us before we are aware. The trait is a favourite one with the Peripatetics as well as with Plato, Xenophon and Herodotus; and it is found in many passages of Demosthenes. Thucydides, on the other hand, shuns it."
+   },
+   "182": {
+    "1": "An illustration of such writing may be quoted from Dicaearchus, who says: 'At Elia in Italy sojourning, an old man now, and stricken in years' (Dicaearchus, *Fragm*. 33, Müller *F. H. G.* 11. p. 245.). The close of each member has something of a metrical cadence, but the fact is disguised through the linking of the words in one series; and great charm results."
+   },
+   "183": {
+    "1": "Now Plato in many passages owes his elegance directly to the rhythm, which is, so to speak, long drawn out, and without basement or amplitude, of which the former suits the plain and forcible, the latter the elevated style. His members seem to glide along and to be neither altogether metrical nor unmetrical, as in the passage about music, beginning 'as we were saying a moment ago' (Rep. 411a)."
+   },
+   "184": {
+    "1": "And again: 'in warbling and revelling in song he passes his life wholly' (Ibid.). And once more: 'should he see any symptom of passion, like steel would he temper it' (Rep. 411b). Thus framed, the sentences are manifestly elegant and harmonious. But if you invert the order and say 'he would temper it like steel' or 'he passes all his life,' you will rob the language of its charm, which resides simply in the rhythm. Certainly it is not to be found in the thought, nor in the choice of words."
+   },
+   "185": {
+    "1": "Plato employs a delightful cadence, again, when saying with regard to musical instruments: 'the lyre for you is left, then, in the town' (Republic 399d). Invert the order and say 'in the town is left for you,' and you will be doing what is tantamount to changing the melody. He adds: 'yea, and in the fields for the shepherds some manner of pipe shall be' (Ibid.). By this long unbroken clause he has, in a manner, quite charmingly imitated the sound of the pipe. This will be clear to anyone who changes the arrangement of this sentence also."
+   },
+   "186": {
+    "1": "With regard to elegance as depending on the arrangement of words these observations must suffice, the subject being difficult. We have also treated of the essential features of the elegant style, and have shown where and how it originates. We have seen that the frigid style is nearly allied to the elevated. In the same way there is a defective style perilously near to the elegant; and to this I give the current name of 'affected.' This, like all the rest, falls under three heads."
+   },
+   "187": {
+    "1": "The affectation may reside in the thought, as when a writer speaks of 'a Centaur riding himself' (Scr. Inc.), or as when somebody exclaimed on hearing that Alexander meant to enter for the races at Olympia, 'Alexander, race along your own mother's name!' (Scr. Inc.)."
+   },
+   "188": {
+    "1": "It may also be found in the words, as 'smiled the dulcet-coloured rose' (Scr. Inc.). The metaphor 'smiled' is sadly out of place, and not even in poetry could the compound 'dulcet-coloured' be employed by any man of correct judgment. This is true also of the words: 'the pine was piping low to the gentle gales.' (Scr. Inc.) Thus much with respect to expression."
+   },
+   "189": {
+    "1": "The structure of clauses is affected, when it is anapaestic and resembles most nearly such broken and undignified measures, as are particularly the Sotadean, with their effeminate gait, e.g. 'having dried in the sun, cover up' (Sotad. *Fragm.*); and",
+    "2": "Upswinging the ash-beam Pelian his rightward shoulder above",
+    "3": "in place of",
+    "4": "Swinging the Pelian ash-beam over his rightward shoulder."
+   },
+   "190": {
+    "1": "In the case of the plain style, we can no doubt point to subject-matter which is homely and appropriate to the style itself, e.g. the passage in Lysias, 'I have a cottage with two storeys, the one above corresponding exactly to that below' (Murder of Eratosthenes 9). The diction throughout should be current and familiar. An expression is homelier the more familiar it is, while the unusual and metaphorical is elevated."
+   },
+   "191": {
+    "1": "Compound words should not be admitted (since they are appropriate to the opposite variety of style), nor yet newly-coined words, nor any other words which contribute to elevation. Above all, the style should be lucid. Now lucidity involves a number of things."
+   },
+   "192": {
+    "1": "First of all it involves the employment of current words, and next of words bound together. Writing which is wholly disjointed and unconnected is entirely lacking in clearness. It is impossible to discern the beginning of each member owing to the looseness of the structure. This is illustrated by the writings of Heracleitus, the obscurity of which is due mainly to their loose structure."
+   },
+   "193": {
+    "1": "No doubt the disjointed style lends itself better to debate. It likewise bears the name of 'histrionic,' since a broken structure stimulates acting. On the other hand, the best 'literary' style is that which is pleasant to read; and this is the style which is compacted and (as it were) consolidated by the conjunctions. This is the reason why, while Menander (whose style is for the most part broken) is popular with the actor, Philemon is the reader's favourite."
+   },
+   "194": {
+    "1": "To show that the broken style suits the stage, take the following line as an instance:",
+    "2": "Thee I received, I bare, I nurse, O dear one. (Menander, *Fragm.* 230: Meineke iv. pp. 284, 285.)",
+    "3": "Thus disjointed, the words will of themselves force a man to be dramatic even in his own despite. But if you employ conjunctions and say 'I received and bare and nurse,' you will at the same time make the line quite lifeless. And what is unemotional is essentially undramatic."
+   },
+   "195": {
+    "1": "Other aspects of the actor's art deserve attention. Take, for instance, the case of Ion in Euripides, who seizes his bow and threatens the swan which is letting fall its droppings upon the statues (Ion, 161 seqq.). Many opportunities of movement are offered to the actor by Ion's rush for his bow and arrows, by his face upturned to the sky as he addresses the swan, and by the rest of the detail contrived to aid the actor. Still, the subject of stage-craft is not at present before us."
+   },
+   "196": {
+    "1": "Clear writing should also shun ambiguities and make use of the figure termed 'epanalepsis.' 'Epanalepsis' is the repetition of the same particle in the course of a long-sustained outburst: e.g. 'all Philip's achievements indeed - how he subjugated Thrace, and seized the Chersonese, and besieged Byzantium, and neglected to restore Amphipolis, - these things, indeed, I shall pass over' (Scr. Inc.). It may be said that the repetition of the particle 'indeed' reminds us of the prelude and sets us again at the beginning of the sentence."
+   },
+   "197": {
+    "1": "For the sake of clearness the same thing must often be said twice over. There is somehow more charm than clearness in conciseness. For as men who race past us are sometimes indistinctly seen, so also the meaning of a sentence may, owing to its hurried movement, be only imperfectly caught."
+   },
+   "198": {
+    "1": "The use of dependent cases must also be avoided, since this leads to obscurity, as Philistus' style shows. A short example of clearness sacrificed to dependent constructions is to be found in Xenophon: 'He was informed that triremes belonging to the Lacedaemonians and to Cyrus himself were coasting round with Tamos on board from Ionia to Cilicia' (Anab. 1. 2. 21). This sentence might be written in a straightforward construction somewhat as follows: 'In Cilicia there were expected many Lacedaemonian, and many Persian ships, the latter built for Cyrus with this very purpose. They were sailing from Ionia, and the admiral in command of them was the Egyptian Tamos.' The sentence might thus have been longer: it would certainly have been clearer."
+   },
+   "199": {
+    "1": "In general, the natural order of the words should be followed, as in the sentence 'Epidamnus is a town on your right hand as you sail into the Ionian gulf' (Thucyd. 1. 24. 1). First of all is mentioned the subject, which is then defined to be a town, and next come the other words in due succession."
+   },
+   "200": {
+    "1": "No doubt the order might be reversed, as in the words 'There is a town Ephyra' (Homer, Iliad 6. 152). We do not absolutely approve the one order nor condemn the other, when simply setting forth the natural method of arranging the words."
+   },
+   "201": {
+    "1": "In narrative passages we should begin with the nominative case, as in 'Epidamnus (*Epidamnos*) is a town'; or with the accusative, as in 'it is said of the town of Epidamnus (*Epidomnon*).' The other cases will cause some obscurity and will put both speaker and hearer on tenter-hooks."
+   },
+   "202": {
+    "1": "An attempt must be made to keep the amplifications within due bounds. Take this sentence: 'For the Achelous flowing from Mount Pindus, near the inland city Stratus discharges itself into the sea' (Thucyd. 2. 102. 2. Cp. § 45 supra). We ought to break off and give the hearer a rest thus: 'For the Achelous flows from Mount Pindus, and discharges itself into the sea.' This is far clearer than the other. It is with sentences as with roads. Some roads have many resting-places and many sign-posts; and the sign-posts may be compared to guides. But a dreary road with never a sign-post seems hard to track, however short it may be."
+   },
+   "203": {
+    "1": "These are a few remarks, out of a possible many, on the subject of clearness. Clearness must be studied most of all in the plain style."
+   },
+   "204": {
+    "1": "Long members must be particularly avoided in composition of this type. Length always tends to elevation. Thus, among metres, the hexameter is called 'heroic' owing to its amplitude which fits it for heroes. The New Comedy, on the other hand, is compressed into the trimeter."
+   },
+   "205": {
+    "1": "Accordingly we shall for the most part employ trimeter members and sometimes phrases, as when Plato says: 'I went down yesterday to the Peiraeus together with Glaucon' (Republic 327a). Here the rests and cadences are many. So with a sentence of Aeschines: 'We sat upon the benches in the Lyceum, where the stewards of the games order the contests' (Aeschines Socr. *fragm.*)"
+   },
+   "206": {
+    "1": "In the plain style the members should end with precision, and rest on a sure foundation, as in the examples just quoted. Prolonged endings belong rather to the elevated style, as in the words of Thucydides: 'the river Achelous flowing from Mount Pindus, etc.' (cp. §§ 45, 202)."
+   },
+   "207": {
+    "1": "In this style we must also shun the concurrence of long vowel-sounds and of diphthongs, since lengthening invariably suggests elaboration. If concurrence be admitted, let it be of short letters with short (as in *panta men ta nea kala estin'*, cp. § 70.); or of short with long (as in 'the orb of day: *hêelios*'); or of short vowels in some shape or form. In general, this variety of style has little dignity or distinction, being in fact fashioned with that very end in view."
+   },
+   "208": {
+    "1": "Peculiar figures should also be avoided, since all eccentricity is unfamiliar and extraordinary. As, however, the plain style will welcome vivid representation and persuasiveness in an especial degree, we must next speak of these two qualities."
+   },
+   "209": {
+    "1": "We shall treat first of vividness, which arises from an exact narration overlooking no detail and cutting out nothing. An instance is the Homeric simile which begins 'As when a man draws off water by a runnel' (Iliad 21. 257). The comparison owes its vividness to the fact that all the accompanying circumstances are mentioned and nothing is omitted."
+   },
+   "210": {
+    "1": "Another example is the horse-race in honour of Patroclus, as described by Homer:",
+    "2": "For ever they seemed as though they would mount the chariot-floor Of Eumêlus, and hot on his back did the breath of their nostrils pour, And his shoulders broad, for their heads overhung him as onward they flew. (Iliad 23. 379)",
+    "3": "The entire description is vivid owing to the fact that no detail which usually occurs and then occurred is omitted."
+   },
+   "211": {
+    "1": "From this it follows that repetition often gives the effect of vividness more than a single statement: e.g. 'You are the man who, when he was alive, spoke to his discredit, and now that he is dead write to his discredit' (cp. § 26.) The repeated use of the words ' to his discredit' adds to the vividness of the invective."
+   },
+   "212": {
+    "1": "The charge of garrulity often brought against Ctesias on the ground of his repetitions can perhaps in many passages be established, but in many instances it is his critics who fail to appreciate the writer's vividness. The same word is repeated because this often makes a greater impression."
+   },
+   "213": {
+    "1": "Here is an example: \"Stryangaeus, a Mede, having unhorsed a Sacian woman (for the women of the Sacae join in battle like Amazons), was struck with the youth and beauty of the Sacian and allowed her to escape. Afterwards, when peace was declared, he became enamoured of her and failed in his suit. He resolved to starve himself to death. But first he wrote a letter upbraiding the woman thus: 'I saved you, ay you were saved through me; and now I have perished through you' (Ctesias, *Fragmm.* 20, 21; Ctesiae Persica, ed. J. Gilmore)."
+   },
+   "214": {
+    "1": "Here a critic who prided himself on his brevity might say that there is a useless repetition in 'I saved you' and 'you were saved through me,' the two statements conveying the same idea. But if you take away one of the two, you will also take away the vividness and the emotional effect of vividness. Furthermore, the expression which follows ('I have perished' in place of 'I perish') is more vivid just because the past tense is used. There is something more impressive in the suggestion that all is over, than in the intimation that it is about to happen or is still happening."
+   },
+   "215": {
+    "1": "Altogether this poet (for a poet Ctesias may well be called) is an artist in vividness throughout his writings."
+   },
+   "216": {
+    "1": "An example may be added here. When a misfortune has happened, we should not state the fact at once, but unfold it gradually, thus keeping the reader in suspense and forcing him to share our distress. This is what Ctesias does in his narrative of the death of Cyrus. The messenger, out of consideration for Parysatis, does not immediately on his arrival announce that Cyrus is dead, for such a proceeding would be (to use the common expression) a brutal one. First of all he reports the victory of Cyrus. Parysatis is all joy and excitement. Then she asks, 'And how fares the king?' The reply is, 'He is fled.' She rejoins: 'Yes, he owes this to Tissaphernes.' And she asks further, 'But where is Cyrus now?' The messenger replies, 'In the bivouac of the brave.' Thus warily does Ctesias advance little by little, step by step, till at last he 'breaks the news,' as the phrase goes, and indicates very naturally and vividly the messenger's reluctance to announce the calamity, while he himself causes the reader to join in the mother's grief (Ctesias *Fragm.* 36; ed. Gilmore)."
+   },
+   "217": {
+    "1": "Vividness may also be produced by mentioning the accompanying circumstances of any action. It was, for instance, once said of a countryman's walk that 'the noise of his feet had been heard from afar as he approached'(Scr. Inc.), the suggestion being that he was not walking at all, but stamping the ground, so to say."
+   },
+   "218": {
+    "1": "Plato also provides an example when referring to Hippocrates: 'He was blushing, for the first glimmer of dawn now came to betray him' (Protagoras 312a). The extreme vividness of this description is clear to everybody. It is the result of the care shown in the narrative, which brings to mind the fact that it was night when Hippocrates visited Socrates."
+   },
+   "219": {
+    "1": "Cacophony is often vivid, as in the lines:",
+    "2": "And together laid hold on twain, and dashed them against the ground Like whelps: down gushed the brain, and bespattered the rock-flour round'. (Homer, Odyssey 9. 289)",
+    "3": "Or,",
+    "4": "And upward and downward and thwartward and slantward they tramped evermore. (Homer, Iliad 23. 116)",
+    "5": "Homer intends the cacophony to suggest the broken ground, all imitation having an element of vividness."
+   },
+   "220": {
+    "1": "Onomatopoeic words produce a vivid effect, because their formation is imitative. The participle 'lapping' is an instance in points (Homer, Iliad 16. 161). If Homer had said 'drinking,' he would not have imitated the sound of dogs drinking, nor would there have been any vividness. The word 'tongues' (*glôssêsi*) added to the word 'lapping' makes the narrative still more vivid. - But on the subject of vividness this outline sketch must suffice."
+   },
+   "221": {
+    "1": "The power of convincing depends on two things, lucidity and naturalness. In other words, what is not lucid nor natural is not convincing. Accordingly exuberant and inflated language must not be sought after in a style meant to carry conviction. The composition, likewise, in such a style, must be steady-going and void of formal rhythm."
+   },
+   "222": {
+    "1": "These, then, are the main essentials of persuasiveness; to which may be added that indicated by Theophrastus when he says that all possible points should not be punctiliously and tediously elaborated, but some should be left to the comprehension and inference of the hearer (Theophrastus *Peri Lexeôs*), who when he perceives what you have omitted becomes not only your hearer but your witness, and a very friendly witness too. For he thinks himself intelligent because you have afforded him the means of showing his intelligence. It seems like a slur on your hearer to tell him everything as though he were a simpleton."
+   },
+   "223": {
+    "1": "We will next treat of the epistolary style, since it too should be plain. Artemon, the editor of Aristotle's *Letters,* says that a letter ought to be written in the same manner as a dialogue, a letter being regarded by him as one of the two sides of a dialogue (cp. n. 3 infra.)."
+   },
+   "224": {
+    "1": "There is perhaps some truth in what he says, but not the whole truth. The letter should be a little more studied than the dialogue, since the latter reproduces an extemporary utterance, while the former is committed to writing and is (in a way) sent as a gift."
+   },
+   "225": {
+    "1": "Who (one may ask) would, in conversation with a friend, so express himself as does Aristotle when writing to Antipater on the subject of the aged exile? ' If he is doomed to wander to the uttermost parts of the earth, an exile hopeless of return, it is clear that we cannot blame such men should they wish to descend to Hades' hall' (Aristot. *Fragm.* 615; ed. Berol. v. pp. 1581, 1582). A man who conversed in that fashion would seem not to be talking but to be making a display."
+   },
+   "226": {
+    "1": "Frequent breaks in a sentence such as............... are not appropriate in letters. Such breaks cause obscurity in writing, and the gift of imitating conversation is a better aid to debate than to writing. Consider the opening of the *Euthydemus*: 'Who was it, Socrates, with whom you were conversing yesterday in the Lyceum? Quite a large crowd was surrounding your party' (Plato, Euthydemus 271a). And a little further on Plato adds: 'Nay, he seems to me to be some stranger, the man with whom you were conversing. Who was he, pray?' (Ibid.). All such imitative style better suits an actor; it does not suit written letters."
+   },
+   "227": {
+    "1": "The letter, like the dialogue, should abound in glimpses of character. It may be said that everybody reveals his own soul in his letters. In every other form of composition it is possible to discern the writer's character, but in none so clearly as in the epistolary."
+   },
+   "228": {
+    "1": "The length of a letter, no less than its style, must be carefully regulated. Those that are too long, and further are rather stilted in expression, are not in sober truth letters but treatises with the heading 'My dear So-and-So.' This is true of many of Plato's, and of that of Thucydides."
+   },
+   "229": {
+    "1": "There should be a certain degree of freedom in the structure of a letter. It is absurd to build up periods, as if you were writing not a letter but a speech for the law-courts. And such laboured letter-writing is not merely absurd; it does not even obey the laws of friendship, which demand that we should 'call a spade a spade,' as the proverb has it."
+   },
+   "230": {
+    "1": "We must also remember that there are epistolary topics, as well as an epistolary style. Aristotle, who is thought to have been exceptionally successful in attaining the epistolary manner, says: 'I have not written to you on this subject, since it was not fitted for a letter' (Aristot. *Fragm.* 620; ed. Berol.)."
+   },
+   "231": {
+    "1": "If anybody should write of logical subtleties or questions of natural history in a letter, he writes indeed, but not a letter. A letter is designed to be the heart's good wishes in brief; it is the exposition of a simple subject in simple terms."
+   },
+   "232": {
+    "1": "Its beauty consists in the expressions of friendship and the many proverbs which it contains. This last is the only philosophy admissible in it, the proverb being common property and popular in character. But the man who utters sententious maxims and exhortations seems to be no longer talking familiarly in a letter but to be speaking 'ex cathedra'."
+   },
+   "233": {
+    "1": "Aristotle, however, sometimes uses certain forms of demonstration fitly in a letter. For instance, wishing to show that large towns and small have an equal claim to be well treated, he says: 'The gods are as great in one as in the other; and since the Graces are gods, they will be placed by you in one no less than in the other' (Aristot. *Fragm.* 609; ed. Berol.). The point he wishes to prove is fitted for a letter, and so is the proof itself."
+   },
+   "234": {
+    "1": "Since occasionally we write to States or royal personages, such letters must be composed in a slightly heightened tone. It is right to have regard to the person to whom the letter is addressed. The heightening should not, however, be carried so far that we have a treatise in place of a letter, as is the case with those of Aristotle to Alexander and with that of Plato to Dion's friends."
+   },
+   "235": {
+    "1": "In general it may be remarked that, from the point of view of expression, the letter should be a compound of two styles, viz. the graceful and the plain. - So much with regard to letter-writing and the plain style."
+   },
+   "236": {
+    "1": "Side by side with the plain style is found a defective counterpart, the so-called 'arid' style. This, again, has three sources, the first of which is the thought, as when someone says of Xerxes that 'he was coming down to the coast with all his following.' He has quite belittled the event by saying 'with all his following' in place of 'with the whole of Asia.'"
+   },
+   "237": {
+    "1": "In expression aridity is found when a writer describes a great event in terms as trivial as those applied by the Gadarene to the battle of Salamis. And someone said of the despot Phalaris that 'Phalaris inflicted certain annoyances on the people of Acragas' (Scr. Inc.). So momentous a sea-fight and so cruel a despot ought not to have been described by the word 'certain' nor by the word 'annoyances,' but in impressive terms appropriate to the subject."
+   },
+   "238": {
+    "1": "Aridity may also be due to composition. This is so when the detached clauses are many, as in the *Aphorisms:* 'Life is short, art long, opportunity fleeting, experience deceptive' (Hippocr. Aphor. cp. § 4 supra.). It is so, again, when in dealing with an important matter, the member is broken and not completed. Someone, for example, when accusing Aristeides for not being present at the battle of Salamis, said: 'Why, Demeter came unbidden and fought on our side; but Aristeides, no.' Here the abrupt ending is inappropriate and ill-timed. Abrupt endings of this kind should be reserved for other occasions."
+   },
+   "239": {
+    "1": "Often the thought is in itself frigid, or what we now term 'tasteless,' while the composition is abrupt and tries to disguise the licence of the thought. Someone says of a man who embraced his wife when dead: 'he does not embrace the creature again.' The meaning even a blind man can see, as the saying goes; but the compression of the phrasing hides to some extent the licence of the thing, and produces what is now called by the name of 'tasteless aridity,' being made up of two defects, tastelessness of subject-matter and aridity of style."
+   },
+   "240": {
+    "1": "We now come to the quality of force. It is clear, from what has already been said, that force also, like the styles previously described, may have three sources. Some things are forcible in themselves, so that those who give utterance to them seem to be forcible, even if they do not speak forcibly. Theopompus, for instance, in a certain passage describes the flute-girls in the Peiraeus, the stews, and the sailors who pipe and sing and dance; and through employing all this strong language he seems to be forcible, although his style is really feeble."
+   },
+   "241": {
+    "1": "In respect of composition this type of style requires, first of all, phrases in place of members. Prolixity paralyses vigour, while much meaning conveyed in a brief form is the more forcible. An example is the message of the Lacedaemonians to Philip: 'Dionysius at Corinth.' If they had expanded the thought at full length, saying 'Dionysius has been deposed from his sovereignty and is now a beggarly schoolmaster at Corinth,' the result would have been a bit of narrative rather than a taunt (cf. § 8 supra.)."
+   },
+   "242": {
+    "1": "The Lacedaemonians had a natural turn for brevity of speech under all circumstances. Brevity is, indeed, more forcible and peremptory, while prolixity is suited for begging and praying."
+   },
+   "243": {
+    "1": "For this reason symbolic expressions are forcible, as resembling brief utterances. We are left to infer the chief of the meaning from a short statement, as though it were a sort of riddle. Thus the saying 'your cicalas shall chirp from the ground' is more forcible in this figurative form than if the sentence had simply run 'your trees shall be hewed down' (cp. §§ 99, 100 supra.)."
+   },
+   "244": {
+    "1": "In this style the periods should be brought to a definite point at the end. The periodic form is forcible, while looseness of structure is more naive and betokens an innocent nature. This is true of all old-fashioned style, the ancients being distinguished by naïveté."
+   },
+   "245": {
+    "1": "It follows that, in the forcible style, we must avoid old-fashioned traits both of character and of rhythm, and regard the forcible style at present in vogue as our special goal. Now, for the members, cadences of the following kind, 'I have agreed to plead, to the best of my ability, my clients' case' (cp. §§ 10, 20, 31 supra), keep closest to the rhythm I have mentioned."
+   },
+   "246": {
+    "1": "Even violence conveys a certain impression of energy in composition. Yes, in many passages harshness gives all the effect of vehemence, as though we were jolted on rough roads. Demosthenes ' words are a case in point: '(he has deprived) you of the bestowal- you of the prerogative' (Demosthenes, Against Leptines 2)."
+   },
+   "247": {
+    "1": "We should avoid antitheses and exact parallelisms of words in the period, since in place of force they render the style laboured and often frigid. Theopompus, for example, when inveighing against the intimates of Philip, enfeebled his invective by the following antithesis: 'men-slayers in nature, they were men-harlots in life' (Theopomp. *Fragm.* 249: cp. §27 supra.). The hearer, having his attention fixed on this elaboration, or rather affectation, forgets to be angry."
+   },
+   "248": {
+    "1": "We shall often find ourselves constrained by the very nature of the subject-matter to construct sentences which are rounded, indeed, but forcible too, as in the following passage of Demosthenes: 'Just as you would not have made this proposal if any of the former parties had been convicted, so if you are convicted now no one will do so in future' (Demosthenes, Against Aristocrates 99: cp. § 31 supra.). This particular arrangement obviously grew naturally out of the subject and the order of words evoked by it. Not even by violent perversion could a writer easily have framed the sentence otherwise. There are many topics in handling which we are swept along by the subject itself, just as though we were running down a slope."
+   },
+   "249": {
+    "1": "It also conduces to force to place the most forcible expression at the end. If this be surrounded and enveloped, its point is blunted. Let the following sentence of Antisthenes serve as an example: 'almost torment will be caused by a man from brushwood started' (Antisth. *fragm.* 67, Mullach *F. Ph. G.* 11. p. 286). If a writer were to change the order thus, 'almost will a man from brushwood started cause torment,' he will be saying the same thing but will no longer be believed to be saying the same."
+   },
+   "250": {
+    "1": "Excessive antithesis, already condemned in the case of Theopompus, is out of place even in Demosthenes, as in the following passage: 'You were initiating, I was initiated; you taught, I attended classes; you took minor parts in the theatre, I was a spectator; you broke down, I hissed' (de Cor. 265). The elaborate parallelism of clauses produces the impression of false artifice; of trifling, rather than of honest indignation."
+   },
+   "251": {
+    "1": "An uninterrupted series of periods, although inappropriate in other styles, is favourable to force. Its crowded succession will convey the impression of line recited after line, - forcible lines like the choliambic."
+   },
+   "252": {
+    "1": "These massed periods should, however, be short (of two members, say), since many-membered periods will produce the feeling of beauty rather than of force."
+   },
+   "253": {
+    "1": "Conciseness is so favourable to this style that a sudden lapse into silence is often yet more forcible, as when Demosthenes says: 'I could on my part...but I do not desire to say anything offensive; only, my opponent accuses at a great advantage' (Demosthenes, de Cor. 3). The orator's reserve is here more effective than any possible retort could have been."
+   },
+   "254": {
+    "1": "And (strange though it may seem) obscurity often produces force, since what is distantly hinted is more forcible, while what is plainly stated is held cheap."
+   },
+   "255": {
+    "1": "Occasionally cacophony produces vigour, especially if the subject requires harshness of sound, as in Homer 's line:",
+    "2": "Then shuddered the Trojans, beholding the writhing serpent. (Iliad 12. 208)",
+    "3": "It would have been possible to construct the line more euphoniously, without violating the metre, thus:",
+    "4": "Then shuddered the Trojans, the writhing serpent beholding.",
+    "5": "But there would then have seemed to be nothing terrific whether in the speaker or in the serpent itself."
+   },
+   "256": {
+    "1": "On this model we may venture other similar experiments, such as the order *egrapsen an* in place of (*panta*) an *egrapsen* or *paregeneto houchi* in place of *parageneto*."
+   },
+   "257": {
+    "1": "In this style we shall, also, sometimes end with the conjunctions *de* or *te*, notwithstanding the instructions we have received to avoid terminations of the kind. Such endings are often useful, as in the words 'He did not praise him, though he deserved it; he insulted him, on the contrary' (*hêtimase de*; Scr. Inc.); or as in 'Schoenus too, Scolus too' (Homer, Iliad 2. 497). In Homer elevation is the result of ending thus with conjunctions."
+   },
+   "258": {
+    "1": "Force of style will also mark a sentence of this kind: 'He turned upside down, in his folly and his impiety too, things sacred and things holy too.' As a general rule, smoothness and a pleasant cadence are characteristic of the elegant rather than the forcible style; and these two styles seem to be direct opposites."
+   },
+   "259": {
+    "1": "In many passages there is an air of vigour due to a dash of fun. This is so in comedies; and all the Cynic manner is of this character. Crates ' words are an instance in Comedy:",
+    "2": "There lieth a dim land under a lurid smoke-pall smothered. (Cratetis *fragm.* 7, Bergk.)"
+   },
+   "260": {
+    "1": "So with a saying of Diogenes at Olympia, when (at the conclusion of the race between the men in armour) he ran up and proceeded to proclaim himself victor at the Olympic games over all mankind-in high personal character. This exclamation excites mingled laughter and applause, and there is a light touch of mordant wit about it too."
+   },
+   "261": {
+    "1": "So also with his words to the handsome youth, when wrestling with whom Diogenes unawares assumed an unseemly position. The lad was frightened and started back. 'Never fear, my dear boy,' he exclaimed, 'I am not your match in *that* way.' There is wit in the ready reply and point in the hidden meaning. And it may be said in general that every variety of Cynic speech reminds you of a dog that is ready to bite even while he fawns."
+   },
+   "262": {
+    "1": "Orators will always employ, as they always have employed, this weapon of sarcasm. Witness Lysias and his remark to an old woman's lover that 'it was easier to count her teeth than her fingers' (Lys. *Fragm.*; cp. § 128 supra). He has represented the grandam in a most repulsive and a most ridiculous light. So, too, Homer with his already quoted words 'Noman will I eat last' (Odyssey 9. 369: cp. § 130 supra.)."
+   },
+   "263": {
+    "1": "We shall next show how force can be secured by rhetorical figures. It can be secured by figures conveying the speaker's thought. Take, for instance, that which is called 'praetermission,' e.g. 'I pass over Olynthus, Methone, Apollonia, and the two-and-thirty towns on the confines of Thrace ' (Demosthenes, Philip. 3. 26). In these words the orator has said everything he wished, while professing to have passed everything over in his desire to proceed to weightier matters."
+   },
+   "264": {
+    "1": "The figure 'aposiopesis' already mentioned, which partakes of the same character, will also make expression more forcible."
+   },
+   "265": {
+    "1": "Another figure of thought-the so-called 'prosopopoeia'- may be employed to produce energy of style, as in the words: 'Imagine that your ancestors, or Hellas, or your native land, assuming a woman's form, should address such and such reproaches to you' (Scr. Inc.)."
+   },
+   "266": {
+    "1": "Plato uses the figure in his Funeral Oration:",
+    "2": "'Children, that you are sprung from noble sires, etc.' (Menexenus 246d). He does not speak in his own name, but in that of their ancestors. The personification makes the passage much more vehement and forcible, or rather makes it quite dramatic."
+   },
+   "267": {
+    "1": "The forms and figures of thought will, therefore, be employed in the way described; the instances cited may suffice to serve as a sample. As for the figures of language, the more ingeniously they are chosen, the more forcible can discourse be made. Take the figure 'reduplication,' as for example: 'Thebes, Thebes, our neighbour-state, has been torn from the heart of Greece ' (Aeschines, Against Ctesiphon 133). The repetition of the proper name has a powerful effect."
+   },
+   "268": {
+    "1": "The same thing is true of the figure 'anaphora,' as in the words: 'against yourself you summon him; against the laws you summon him; against the democracy you summon him' (Aeschines, Against Ctesiphon 202). Here the figure in question is threefold. It is, as has been already said, an 'epanaphora,' because of the repetition of the same word at the commencement of each clause; an 'asyndeton,' because of the absence of conjunctions; and a 'homoeoteleuton,' because of the recurring termination 'you summon him.' And force is the cumulative result of the three figures. Were we to write 'against yourself and the laws and the democracy you summon him,' the force would vanish together with the figures."
+   },
+   "269": {
+    "1": "It should be observed that, above all figures, disjunction is the handmaid of force: e.g. 'he passes through the place of assembly, puffing out his cheeks, raising his eyebrows, walking in step with Pythocles ' (Demosthenes, de Falsa Leg. 314) If the words be coupled by conjunctions, the effect will be tamer."
+   },
+   "270": {
+    "1": "The figure called 'climax' may also be employed. It is exemplified in the following sentence of Demosthenes: 'I did not speak thus, and then fail to move a resolution; I did not move a resolution, and then fail to act as an envoy: I did not act as an envoy, and then fail to convince the Thebans ' (Demosthenes, de Cor. 179). This sentence seems to climb ever higher and higher. If it were re-written thus, 'having expressed my views and moved a resolution, I acted as an envoy and convinced the Thebans,' it would be a mere recital of events, with nothing forcible about it."
+   },
+   "271": {
+    "1": "In a word, the figures of speech help the speaker in delivery and in debate; lending especially the effect of abruptness, - in other words, of energy. - With regard to both kinds of figures what has been said must suffice."
+   },
+   "272": {
+    "1": "In the forcible style the same kinds of diction may be employed as in the elevated style, but not with the same end in view. By the use of metaphor force can be gained, as in the words: 'Python was blustering and rushing upon you in full flood' (Demosthenes, de Cor. 136: cp. § 80 supra.)."
+   },
+   "273": {
+    "1": "So, too, by the use of similes, as in Demosthenes ' expression: 'this decree caused the danger which then threatened the city to pass by like a cloud' (de Cor. 188)."
+   },
+   "274": {
+    "1": "But poetical images do not suit the forcible style owing to their length: e.g. 'like as a gallant hound, ignorant of danger, charges a boar recklessly' (Xenoph. Cyropaedia 1. 4. 21: cp. § 89 supra.). There is an air of beauty and finish about this sentence. But the forcible style demands a certain vehemence and terseness, and resembles combatants dealing blows at close quarters."
+   },
+   "275": {
+    "1": "Compound words also lend vigour, as is seen in those which usage often forms so forcibly, e.g. 'earthward-hurled,' 'slant-shelving,' and the like. Many equally good examples may be found in the orators."
+   },
+   "276": {
+    "1": "We should endeavour to use picturesque words. For example, we may say of a man who has acted violently and unscrupulously, that 'he has elbowed his way through'; of one who has used violence openly and recklessly, that 'he has hewed his way through, he has swept aside obstacles;' of one who has had recourse to guile and evasion, that 'he has wormed his way,' or 'slipped through,' - or whatever expression is equally appropriate to the subject."
+   },
+   "277": {
+    "1": "A discreet use of elaborate language produces not only dignity but vigour of style. For instance: 'You ought not, Aeschines, to refrain from holding out your palm as a speaker, but to refrain from holding out your palm as an ambassador'. (Demosthenes, De Falsa Leg. 255)"
+   },
+   "278": {
+    "1": "And similarly: 'Nay, he was appropriating Euboea.' (Demosthenes, On the Crown 71) The object of the rise in tone here is not to make the style dignified, but to make it forcible. This occurs when in mid-height of our exaltation we are denouncing some opponent. So here, Aeschines and Philip are respectively denounced."
+   },
+   "279": {
+    "1": "In speaking it is sometimes forcible to address questions to the audience without disclosing one's own view. For instance: 'Nay, he was appropriating Euboea and establishing a fortress to command Attica; and in so doing was he wronging us and violating the peace, or was he not?' (Ibid.). The orator forces his hearer into a sort of corner, so that he seems to he brought to task and to have no answer. If the positive statement ' he was wronging us and violating the peace' were substituted, the effect would be that of precise information rather than of cross-examination."
+   },
+   "280": {
+    "1": "The figure called 'epimone,' which is a mode of expression going beyond the bare statement of fact, will contribute very greatly to vigour of style. An example of it may be quoted from Demosthenes: 'Men of Athens, a terrible malady has fallen upon Hellas...' (Demosthenes, De Falsa Leg. 259). [If thus changed], the sentence would have been less forcible."
+   },
+   "281": {
+    "1": "An element of vigour may also be found in what is called 'euphemism,' whereby a man makes inauspicious things appear auspicious and impious acts appear pious. A speaker once urged that the golden Statues of Victory should be melted down, so that the proceeds might be used to prosecute the war. But he did not say outright, 'Let us cut up the Victories for the war.' Such a proposal would have seemed impious and like an insult to the goddesses. He put it in the more euphemistic form: 'We will seek the cooperation of the Victories for the war.' This expression seems to suggest not the cutting up of the Victories, but the conversion of them into allies.'"
+   },
+   "282": {
+    "1": "The sayings of Demades, also, though thought to have a peculiar, even eccentric character, possess a certain force, which they owe to innuendo, to the employment of an allegorical element, and (lastly) to hyperbole."
+   },
+   "283": {
+    "1": "This is an example: 'Alexander is not dead, men of Athens; or the whole world would have scented the corpse' (Demad. *fragmm*., Baiter-Sauppe ii. p. 315). The use of 'scented' in place of 'perceived,' is allegorical and hyperbolical alike; and the idea of the whole world perceiving it suggests the might of Alexander. Further, the words convey a thrilling effect, which is the joint result of the three causes. And every such sensation is forcible, since it inspires fear."
+   },
+   "284": {
+    "1": "Of the same character are the words: 'It was not I that wrote this resolution, but the war wrote it with Alexander 's spear;'(*Ibid.*) and these; 'The might of Macedon, after losing Alexander, resembles the Cyclops with his blinded eye' (*Ibid.*)."
+   },
+   "285": {
+    "1": "And elsewhere: 'A State, no longer the sea-warrior of the days of our ancestors, but a lean and slippered crone supping her posset' (*Ibid.*). Here the expression 'crone' is used figuratively for a weak and declining State, whose impotence it indicates in an exaggerated way. The words 'supping her posset' imply that the city was occupied with feasts and banquets and was squandering the war-funds."
+   },
+   "286": {
+    "1": "Enough has been said with respect to the Demadean vigour, which indeed has dangers of its own and is not easily copied. There is in its nature something poetical, if allegory and hyperbole and innuendo are poetical. But it is poetry with a dash of burlesque in it."
+   },
+   "287": {
+    "1": "Next comes the so-called 'covert allusion.' This the orators of our day employ to a ridiculous extent, coupling it with low, and (so to say) suggestive, innuendo. The true 'covert allusion' depends on two conditions, good taste and circumspection."
+   },
+   "288": {
+    "1": "Good taste is shown in the 'Phaedo,' where Plato desires to reproach Aristippus and Cleombrotus because they were feasting at Aegina when Socrates was lying for many days imprisoned at Athens, and did not cross to visit their friend and master, although they were less than thirty miles from Athens (Phaedo 59c). He has not said all this in express terms (for that would have been an open reproach), but with fitting reserve as follows. Phaedo is asked who were with Socrates. He enumerates the men one by one. Next he is asked whether Aristippus and Cleombrotus were present. ' No,' he answers; 'they were in Aegina.' Everything that precedes owes its point to the words 'they were in Aegina.' The passage is all the more forcible because its point is conveyed by the fact itself and not by the speaker. So, although he might no doubt have reproached Aristippus and his companions without incurring any risk, Plato has done so under cover of a figure."
+   },
+   "289": {
+    "1": "Often in addressing a despot, or any person otherwise ungovernable, we may be driven to employ a figure of language if we wish to censure him. Demetrius of Phalerum dealt in this way with the Macedonian Craterus who was seated aloft on a golden couch, wearing a purple mantle and receiving the Greek embassies with haughty pride. Making use of a figure, he said tauntingly: 'We ourselves once received these men as ambassadors together with yon Craterus' (Demetr. Phaler. *fragm*. 7, C. Müller *Orat. Att.* 11. p. 476). By the use of the demonstrative *yon* all the pride of Craterus is indicated and rebuked in a figure."
+   },
+   "290": {
+    "1": "Under the same heading comes the reply of Plato to Dionysius who had broken a promise and then denied having ever made it: 'It is not I, Plato, who have to you made any promise: it is you-by heaven, it is you!' (cp. Plat. Epist. 7, 349b). Dionysius is thus convicted of falsehood, while the form of the words is at once dignified and circumspect."
+   },
+   "291": {
+    "1": "Words are often used with an equivocal meaning. If anyone wishes to practise this art and to deal in censures which seem unintentional hits, he has an example ready to his hand in the passage of Aeschines about Telauges. Almost the entire account of Telauges will leave one puzzled as to whether it is eulogy or satire. This ambiguous way of speaking, although not irony, yet has a suggestion of irony."
+   },
+   "292": {
+    "1": "The 'covert allusion' may be employed in yet another way as follows. Great lords and ladies dislike to hear their own faults mentioned. Accordingly, when counselling them to refrain from faults, we shall not speak in direct terms. We shall, rather, blame some other persons who have acted in the same way. For example, in addressing the tyrant Dionysius, we shall inveigh against the tyrant Phalaris and his cruelty. Or we shall praise individuals who have acted in the opposite way to Dionysius, saying of Gelon or Hieron (for example) that they were like fathers and educators of Sicily. The hearer is admonished without feeling himself censured; he emulates Gelon, the subject of these praises, and covets praise for himself."
+   },
+   "293": {
+    "1": "One has often to exercise such caution in dealing with the great. Because he had only one eye, Philip would grow angry if anyone spoke of the Cyclops in his presence or used the word 'eye' at all. Hermeias, the ruler of Atarneus, though for the most part of a gentle nature as it is said, became furious (because he was a eunuch) at hearing anybody speak of a 'surgeon's knife,' of 'amputation,' or of 'excision.' I have mentioned these facts out of a desire to bring into relief the true character of great potentates, and to show, that it specially calls for that wary form of language which bears the name of 'covert allusion.'"
+   },
+   "294": {
+    "1": "It must be observed, however, that great and powerful populaces no less than despots usually require these ceremonious forms of language. An instance in point is the Athenian republic, which in the hour of its ascendency over Greece, harboured such flatterers as Cleon and Cleophon. Flattery no doubt is shameful, while adverse criticism is dangerous. It is best to pursue the middle course, that of the covert hint."
+   },
+   "295": {
+    "1": "At times we shall compliment a man who has failings not on his failings but on his proved avoidance of them. We shall remind an irascible person that yesterday he was praised for the indulgence he showed to So-and-So's errors, and that he is a pattern to the citizens among whom he moves. Every man gladly takes himself as a model and is eager to add praise to praise, or rather to win one uniform record of praise."
+   },
+   "296": {
+    "1": "In fine, it is with language as with a lump of wax, out of which one man fashions a dog, another an ox, another a horse. One will deal with his subject in the way of exposition and asseveration, saying (for example) that 'men leave property to their children, but they do not therewith leave the knowledge which will rightly use the legacy' (Scr. Inc.): a way of putting it which is called 'Aristippean.' Another will (as Xenophon commonly does) express the same thought in the way of suggestion, e.g. 'men ought to leave not only money to their children, but also the knowledge which will use the money rightly.'"
+   },
+   "297": {
+    "1": "What is specifically called the 'Socratic' manner - one which seems to have excited the emulation of Aeschines as it is said, became furious (because he was a eunuch) at hearing anybody speak of a 'surgeon's knife,' of 'amputation,' or of 'excision.' I have mentioned these facts out of a desire to bring into relief the true character of great potentates, and to show, that it specially calls for that wary form of language which bears the name of 'covert allusion.'"
+   },
+   "298": {
+    "1": "Such dialogues met with great success in the days of their first invention, or rather they took society by storm through their verisimilitude, their vividness, their nobly didactic character. - With regard to artificial speech and the employment of figures, this treatment must suffice."
+   },
+   "299": {
+    "1": "Smoothness of composition (such as is employed particularly by the followers of Isocrates, who avoid the concurrence of vowels) is not altogether suited to forcible language. In many cases greater force will result from an actual clashing, e.g. 'when the Phocian war broke out originally, owing not to me, as I was not then engaged in public life' (Demosthenes, On the Crown 18). If you were to rearrange the words and fit them together thus (sc. in such a way as to avoid hiatus): 'when through no fault of mine the conflict began in the Phocian War, since I was not then engaged in public life,' you would rob them of a good part of their force, since in many passages even the jingle of clashing vowels may be held to make a sentence more forcible."
+   },
+   "300": {
+    "1": "The fact is that words which are actually unpremeditated, and are as it were a spontaneous growth, will give an impression of vigour, especially when we are venting our anger or our sense of injustice. Whereas anxious attention to niceties of smoothness and harmony does not betoken anger so much as elegant trifling and a desire to exhibit one's powers."
+   },
+   "301": {
+    "1": "It has already been said that the figure of disconnected speech has a forcible effect. The same may now be said of disconnected composition generally. Hipponax is a case in point. In his desire to assail his enemies, he shattered his verse, and caused it to limp instead of walking erect. By destroying the rhythm, he made the measure suitable for energetic invective, since correct and melodious rhythm would be fitter for eulogy than for satire. - Thus much with regard to the collision of vowels."
+   },
+   "302": {
+    "1": "Side by side with the forcible style there is found, as might be expected, a corresponding faulty style, called 'the repulsive.' It occurs in the subject-matter when a speaker mentions publicly things which are disgusting and defile the lips. The man, for instance, who accused Timandra of having lived a wanton life, bespattered the court with a description of her basin, her obols, her mat, and many other such unsavoury details (Scr. Inc.)."
+   },
+   "303": {
+    "1": "Composition has a repellent effect, if it seems disjointed, as (for example) 'this and that being thus, death' (Scr. Inc.). So, too, when the members are in no way linked to one another; but resemble fragmentary pieces. And long, continuous periods which run the speaker out of breath cause not only satiety but also disgust."
+   },
+   "304": {
+    "1": "Often objects which are themselves full of charm lose their attractiveness owing to the choice of words. Cleitarchus, for instance, when describing the wasp, an insect like a bee, says: 'It lays waste the hill-country, and dashes into the hollow oaks' (Clitarch. *Fragm.*). This might have served for a description of some wild ox, or of the Erymanthian boar, rather than of a species of bee. The result is that the passage is both repellent and frigid. And in a way these two defects are close neighbours."
+   }
+  }
+ }
+}

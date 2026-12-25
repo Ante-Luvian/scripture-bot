@@ -17,6 +17,7 @@ Afterwards: python scripts/clean_corpora.py.
 
     python scripts/build_cited.py [step ...]
 """
+import json
 import re
 import sys
 from pathlib import Path
@@ -1168,6 +1169,497 @@ def procopius() -> None:
     save("classical/procopius_wars.json", "trans. H. B. Dewing (1914-1919)", {"History of the Wars": chapters})
 
 
+def statius_silvae() -> None:
+    """Statius, Silvae, trans. D. A. Slater (1908; archive.org silvaetranslated00statuoft, OCR), a prose translation
+    of all five books (without Statius's prefaces). Chapter = book.poem; verse 1 = Slater's title for the poem in
+    italics, then a paragraph a verse (his translation prints no line numbers). Left out: the introduction, the
+    footnotes and note marks, the running heads, the endnotes and the index."""
+    t = _ia("silvaetranslated00statuoft")
+    a = t.index("SILVAE \nBook   I \n")
+    b = t.index("\n\n\nNOTES ", a)
+    chapters, book, poem, cur, state = {}, 0, 0, None, None
+    for blk in re.split(r"\n\s*\n", t[a + 7:b]):
+        lines = [re.sub(r"\s+", " ", x).strip() for x in blk.split("\n") if x.strip()]
+        drop = set()
+        for i, ln in enumerate(lines):                     # (a footnote run into the text: to the next page head)
+            if re.match(r"\S{0,2}\s*Lines?\s*[\dSylIi][\d.,\s]", ln):
+                j = next((k for k in range(i + 1, min(i + 6, len(lines)))
+                          if re.match(r"(?i)statius\b|Boo\s?k\b|\S{0,4}\s*\S{0,3}\s+Silvae$", lines[k])), None)
+                drop.update(range(i, (j if j is not None else i) + 1))
+        out = []
+        for i, ln in enumerate(lines):
+            if i in drop:
+                continue
+            if re.fullmatch(r"Book\s+[IVX]+\W*", ln) and roman(re.sub(r"\W", "", ln[4:])) == book + 1:
+                book, poem = book + 1, 0
+                continue
+            m = re.match(r"(I{1,3}|Ill|IV|VI{0,3}|IX|V)\s{1,}(\S.*)", ln)
+            if m and roman(m.group(1).replace("Ill", "III")) == poem + 1 and not re.search(r"\b(the|and|of)\b", m.group(2)):
+                poem, state = poem + 1, "incipit"
+                cur = chapters.setdefault(f"{book}.{poem}", [])
+                continue
+            if (re.match(r"Book\b.*\d|\S{0,4}\s*\S{0,3}\s+Silvae$|Silvae$|[\divxlIfm*\s—\-']{1,8}$|[Ss]tatius\s+\S{1,3}$|STAT\w*\s\S{1,2}$|[A-Za-z£]\s?\d(?:\s\S{1,2})?$", ln)
+                    or (re.match(r"[BR]o\s?[on]\s?[hkn]\b", ln) and len(ln) < 30 and not re.search(r"[a-z]{4}", ln))):
+                continue                                   # (running heads, page and signature marks)
+            out.append(ln)
+        if not out or cur is None:
+            continue
+        if re.match(r"[\d*]{1,2}\s+(?:Lines?\b|Cf\.|See\b|Op\.|Ibid|Or\b|i\.e|Read\b|['‘])", out[0]) or (drop and min(drop) == 0):
+            continue                                       # (a footnote block)
+        if re.search(r"\bcf\.|\b[Ll]ines? \d|Phillimore|Markland|Garrod|Housman|Vollmer|Gronovius|\(M\)|L\. & S\.|\b11\. \d|\b[A-Z]\. [xvi]+\. \d|\bsq\.|\bop\. cit", " ".join(out)):
+            continue                                       # (a footnote carried over from the page before)
+        out = [x for x in out if not re.match(r"\d{1,2}\s+Line\s", x)]
+        s = " ".join(out)
+        s = re.sub(r"\s+\d\s+Line\s.*$", "", s)
+        if state == "incipit" and (m2 := re.search(r"(?<=\.) (?=[A-Z]{3,}\b)", s)) and not re.match(r"(?:O )?[A-Z]{2,}", s):
+            cur.append("*" + re.sub(r"(\w)- (\w)", r"\1\2", s[:m2.start()]).rstrip(".") + ".*")   # (title and text in one block)
+            s, state = s[m2.end():], None
+        if state == "incipit":
+            if re.match(r"(?:O |A |Over-)?[A-Z]{2,}", s):
+                state = None
+            else:
+                if len(s.split()) >= 3 or s.endswith("."):
+                    s = re.sub(r"(\w)- (\w)", r"\1\2", s).replace("LucarCs", "Lucan's").replace("Meliois", "Melior's")
+                    cur.append("*" + re.sub(r"[?,.]*$", "", s).replace("Statins", "Statius").replace("Crispinns", "Crispinus").replace("him.1", "him").replace(" -poet", " poet").replace(" -poem", "-poem") + ".*")
+                    state = "titled"
+                continue
+        elif state == "titled":
+            state = None
+        s = s.replace("10RD", "LORD").replace("\\\\ ho", "Who").replace("\\ enus", "Venus").replace("Xi2ture,s", "Nature's")
+        s = re.sub(r"^[•\s\d)\-]+(?=[A-Z])|(?<=[a-z,]) \d{2,3}(?= [a-z])", "", s)
+        s = re.sub(r"\s*Boo\s?[hk]\W{0,2}\s*[IVXl1/][IVXl1/\\]{0,3}[,}\\)\s].{0,20}?\d[\d\-\\]*(?=\s|$)", "", s)   # (running heads
+        s = re.sub(r"\s*(?:\b[\dio] ?){0,3}\s?S[ti]lvae\b|\s+STAT\w*\s\S{1,2}(?=\s)", "", s)                 #  run into the text)
+        s = re.sub(r"(?<=[a-z,;]) (?:[A-Z£]|[a-z]) ?\d(?: \d)?(?= [a-z—])", "", s)                             # (signature marks)
+        s = re.sub(r"(?<=[a-z?!.,;:'’)]) \d(?=[\s,.;:—]|$)", "", s)
+        s = re.sub(r"(?<=[A-Za-z,;:.!?'—)])\d{1,2}(?=[\s,;:.!?—]|$)", "", s)        # (note marks)
+        s = re.sub(r"(?<=[a-z,;:.!?]) [A-Z]? ?\d{1,2}(?= [a-zA-Z(])| x(?= ['A-Za-z])", "", s)
+        s = re.sub(r"(?<=\w)\s?[\^■|]+\s?(?=\W?\w)", " ", s)
+        s = re.sub(r"\s*\*?[■^|]+|(?<= )[*s>]>?(?= [a-z])", "", s)
+        s = s.replace("{", "(").replace("}", ")").replace(" 0 ", " O ")
+        s = re.sub(r"(\w)- (\w)", r"\1\2", s)
+        s = re.sub(r"\s+([,;:!?.])", r"\1", s)
+        s = re.sub(r"^((?:O |A |Over-)?[A-Z])([A-Z]+)\b", lambda m_: m_.group(1) + m_.group(2).lower(), s)
+        s = s.replace("JS'o-w", "Now")
+        s = re.sub(r"^1 (?=[a-z])", "I ", s); s = re.sub(r"^0 (?=[a-z])", "O ", s).replace(" -poet", " poet").replace(" -poem", "-poem").replace("rejoice/'", "rejoice!'")
+        s = re.sub(r"\s+", " ", s).strip()
+        if len(re.findall(r"[A-Za-z]", s)) < 3:
+            continue
+        if len(cur) > 1 and (s[:1].islower() or not re.search(r"[.!?:;'—)]$", cur[-1])):
+            cur[-1] += " " + s
+        else:
+            cur.append(s)
+    chapters = {c: {str(i): v for i, v in enumerate(vs, 1)} for c, vs in chapters.items()}
+    want = {1: 6, 2: 7, 3: 5, 4: 9, 5: 5}
+    got = {bk: sum(1 for c in chapters if c.startswith(f"{bk}.")) for bk in want}
+    expect(got == want, f"Silvae poems {got}")
+    save("classical/statius_silvae.json", "trans. D. A. Slater (1908)", {"Silvae": chapters})
+
+
+def theophrastus_senses() -> None:
+    """Theophrastus, On the Senses (De sensibus), trans. George Malcolm Stratton, Theophrastus and the Greek
+    Physiological Psychology before Aristotle (1917; archive.org theophrastusgree00stra, from the OCR's word positions,
+    the djvu XML). Chapter = section (1-91), as Stratton numbers them in the margin of the English; a paragraph a verse.
+    A margin number marks the line where its section starts: there the section is put at the start of the line if a
+    paragraph begins on it or the line before, else after the widest gap following a sentence end on the line (Stratton
+    sets a wide space there). The OCR missed 17 margin numbers (4, 6-12, 20, 23, 25, 26, 31, 32, 39, 53, 84); those
+    were read off the scanned pages and are placed by START below. Left out: the Greek facing pages, the running heads,
+    the page numbers, the note marks, the notes and the introduction."""
+    import xml.etree.ElementTree as ET
+    START = {4: "For to perceive by the senses", 6: "Hearing he defines in terms of sound", 7: "Empedocles has a common method",
+             8: "Yet <eyes, he", 9: "He says that hearing results", 10: "The one is due to what is like",
+             11: "Those in whom these mingled", 12: "Such is Empedocles", 20: "Next, as to the effluences", 23: "One might likewise have serious",
+             25: "Of those who ascribe perception", 26: "Eyes see through the water", 31: "Now there is a certain reasonableness",
+             32: "Moreover since pleasure and pain alike", 39: "Diogenes connects the senses",
+             53: "Furthermore, why does not each person", 84: "With regard to pleasure and pain"}
+    root = ET.fromstring(_get("https://archive.org/download/theophrastusgree00stra/theophrastusgree00stra_djvu.xml", "ia"))
+    greek = re.compile(r"[\u0370-\u03ff\u1f00-\u1fff]")
+    lines, started = [], False              # (text, starts_paragraph, section marked on this line or None, word gaps)
+    for obj in root.iter("OBJECT"):
+        page = []
+        for ln in obj.iter("LINE"):
+            ws = [(w.text or "", *map(int, w.get("coords").split(",")[:4])) for w in ln.iter("WORD")]
+            if ws:
+                page.append(ws)
+        txt = " ".join(w[0] for ln in page for w in ln)
+        if not started:
+            if "various opinions concerning sense" not in txt:
+                continue
+            started = True
+        if "NOTES" in txt[:300]:
+            break
+        if not page or len(greek.findall(txt)) > 0.1 * len(txt):
+            continue                                       # (a Greek page)
+        ls = sorted(ws[0][1] for ws in page); rs = sorted(ws[-1][3] for ws in page)
+        L, R = ls[len(ls) // 4], rs[len(rs) * 3 // 4]
+        body, marks = [], []
+        for ws in page:
+            last = ws[-1]
+            m = [w for w in ws if re.fullmatch(r"[\dIlSgO!]{1,2}", w[0]) and (w[1] > R + 15 or (
+                w is last and last[1] > R - 40 and (len(ws) == 1 or last[1] - ws[-2][3] > 25)))]
+            ws = [w for w in ws if w not in m]
+            marks += [(w[4], w[2]) for w in m]
+            if ws:
+                body.append(ws)
+        body = [ws for ws in body if not re.fullmatch(r"[^a-z]{1,}|(?:[TFP]?HEOPHRASTUS|Theophrastus)\b.*|The Greek Physiological.*|\[PART.*",
+                                                     " ".join(w[0] for w in ws))]
+        prev_bottom = None
+        for i, ws in enumerate(body):
+            top, bottom = min(w[4] for w in ws), max(w[2] for w in ws)
+            indent = ws[0][1] - L
+            prev_indent = body[i - 1][0][1] - L if i else 0
+            para = (indent > 30 and indent - prev_indent > 30) or (prev_bottom is not None and top - prev_bottom > 60)
+            prev_bottom = bottom
+            sec = next((1 for t, b in marks if t < bottom and b > top), None)
+            gaps = [ws[k + 1][1] - ws[k][3] for k in range(len(ws) - 1)]
+            lines.append([[w[0] for w in ws], para or (i == 0 and indent > 30), sec, gaps])
+    sections, cur, n = {0: [[]]}, 0, 0
+    for i, (words, para, mark, gaps) in enumerate(lines):
+        if para and sections[cur][-1]:
+            sections[cur].append([])
+        text = " ".join(words)
+        k = None
+        nxt = n + 1
+        if nxt in START and START[nxt] in text:
+            k = len(text[:text.index(START[nxt])].split())
+        elif mark and nxt not in START:
+            if para or (i and lines[i - 1][1] and len(sections[cur][-1]) == 1):
+                k = 0 if para else None
+                if k is None:                              # (the paragraph began on the line before)
+                    sections[cur][-1].pop()
+                    sections.setdefault(nxt, [[]])[0].append(" ".join(lines[i - 1][0]))
+                    n = cur = nxt
+                    sections[cur][-1].append(text)
+                    continue
+            else:
+                ends = [j + 1 for j in range(len(words) - 1) if re.search(r"[.;:!?][\"'’”]?[\d°'™®!?]*$", words[j])
+                        and re.match(r"[\"'‘“<]?[A-Z]", words[j + 1])]
+                k = max(ends, key=lambda j: gaps[j - 1]) if ends else 0
+        if k is not None:
+            if k:
+                sections[cur][-1].append(" ".join(words[:k]))
+            n = cur = nxt
+            sections[cur] = [[" ".join(words[k:])]]
+        else:
+            sections[cur][-1].append(text)
+    expect(not any(sections.pop(0)), "text before section 1")
+    out = {}
+    for s, paras in sections.items():
+        vs = []
+        for p in paras:
+            t = " ".join(p)
+            t = re.sub(r"(\w)- (\w)", r"\1\2", t)
+            t = re.sub(r"(?<=[A-Za-z,;:.!?’'”\">)—])\s?(?:\d{1,3}|[°™®]|'°)(?=[\s,;:.—)]|$)", "", t)    # (note marks)
+            t = re.sub(r"(?<=[,;:.’'”\">)])(?:[\d°%®¢©!?*tIlO]{1,4})(?=[\s,;:.—)]|$)", "", t)
+            t = re.sub(r"(?<=[a-z])\d[\d°]*[?!+]?(?=[\s,;:.]|$)", "", t)
+            for a_, b_ in (("4o¢", "hot"), (" OS <organ", " the <organ"), ("_ taking", "taking"), ("ἃ further", "a further"),
+                           ("πὸ shadow", "no shadow"), ("qualifies>. 15°", "qualities>."), ("angular,ts", "angular,"),
+                           ("moisture! ", "moisture "), ("another,' ", "another, "), ("’,9+", "’,"), ("»", ">"),
+                           ("This‘at", "This at"), ("colours? glow", "colours glow"), ("sound :%8", "sound:"),
+                           ("οἵ", "of"), ("ἴοο", "too"), ("{κει", "like."), ("ἃ ", "a "), ("occurs ὃ", "occurs."),
+                           ("of rls", "of fire;"), ("zmprin¢", "imprint"), ("od7ects", "objects"), ("effect! ", "effect "),
+                           ("night.s¢", "night."), ("nights¢", "night."), ("Heraclitus?", "Heraclitus"), ("vision?", "vision"),
+                           ("Love,6s", "Love,"), ("_", " "), ("«οὔ", "<of"), ("«", "<"), ("Jd7¢ter", "bitter"), ("Odour!", "Odour"),
+                           ("WHAT may", "What may"), ("/keness", "likeness"), ("/fe/ess", "lifeless"), ("co/d", "cold"),
+                           ("sa/ine", "saline"), ("d/ack", "black"), ("drid/iant", "brilliant"), ("tongue.,", "tongue."), ("and “ght", "and light")):
+                t = t.replace(a_, b_)
+            t = re.sub(r"(?<=[a-z>’'])[\d?!%¢*#©\"+°™]{1,5}(?=[\s,;:.]|$)(?<!like\?)", lambda m_: m_.group(0) if m_.group(0) in ("?", "!") else "", t)
+            t = re.sub(r"(?<=[a-z>’'.,;:]) [\d?!%¢*#©\"'+°™]{1,5}(?= [a-z<(])", "", t)
+            t = re.sub(r"(?<=[.,;:’'\"”])[\d?!%¢*#©\"'+°™]{1,5}(?= )", "", t)
+            t = re.sub(r"(?<=[A-Za-z>])\.[\d?!%¢*#©\"'+°™]{1,4}(?= [A-Z])", ".", t)
+            t = re.sub(r"(?<=[a-z>]) (?:\d{1,3}|[°™®]|'°)(?=[\s,;:.—])", "", t)
+            t = re.sub(r"\s+([,;:.!?])", r"\1", re.sub(r"\s+", " ", t))
+            t = re.sub(r"^THE\b", "The", t).strip().replace("farwandering", "far-wandering")
+            if vs and t and not re.search(r"[.!?:;’”'\">)]$", vs[-1]):
+                vs[-1] += " " + t                          # (a paragraph run over a quotation or page)
+            elif t:
+                vs.append(t)
+        out[str(s)] = {str(i): v for i, v in enumerate(vs, 1)}
+    expect(list(out) == [str(i) for i in range(1, 92)], f"De sensibus sections: {list(out)[:5]}...{len(out)}")
+    save("classical/theophrastus_senses.json", "trans. George Malcolm Stratton (1917)", {"On the Senses": out})
+
+
+def _english_vocab() -> set:
+    """Lower-case words of a few large clean English corpora: what an OCR reading is checked against."""
+    words = set()
+    for rel in ("classical/plato.json", "classical/diodorus.json", "classical/dio.json", "classical/homer.json", "classical/aristotle_mit.json",
+                "classical/plotinus.json", "classical/procopius_wars.json"):
+        d = json.loads((ROOT / "data" / rel).read_text(encoding="utf-8"))
+        for ch in d["books"].values():
+            for vs in ch.values():
+                for v in vs.values():
+                    words.update(w.lower() for w in re.findall(r"[A-Za-z]+(?:'[a-z]+)?", v))
+    return words
+
+
+def _ocr_vote(base: list, others: list, vocab: set) -> list:
+    """Correct the OCR words of base (a list of tokens) from other scans of the same printing: where a base word
+    is not English and a scan reads the same spot as a word that is, take that reading."""
+    import difflib
+    norm = lambda w: re.sub(r"[^a-z]", "", w.lower())
+    good = lambda w: norm(w) in vocab or not norm(w)
+    out = list(base)
+    nb = [norm(w) for w in base]
+    for other in others:
+        no = [norm(w) for w in other]
+        sm = difflib.SequenceMatcher(None, nb, no, autojunk=False)
+        for op, i1, i2, j1, j2 in sm.get_opcodes():
+            if op != "replace" or i2 - i1 != j2 - j1:
+                continue
+            for i, j in zip(range(i1, i2), range(j1, j2)):
+                if not good(out[i]) and good(other[j]) and norm(other[j]):
+                    lead = re.match(r"^[^A-Za-z]*", out[i]).group(0)
+                    trail = re.search(r"[^A-Za-z]*$", out[i]).group(0)
+                    lead = lead if lead in ("", "(", "\"", "'", "‘", "“", "[") else ""
+                    trail = trail if re.fullmatch(r"[,.;:!?)'\"’”]*", trail) else ""
+                    w = re.sub(r"^[^A-Za-z]+|[^A-Za-z]+$", "", other[j])
+                    out[i] = lead + w + trail
+    return out
+
+
+_GOS_CHAPTERS = {}       # Latin chapter -> the English words that open it (filled in below)
+
+
+def _gos_paragraphs() -> list:
+    """The paragraphs of Bohn's God of Socrates in the 1878 printing's OCR (IA worksofapuleiusc00apulrich, the
+    cleanest of three scans of the plates): its blocks, less running heads and notes. The notes, set smaller, run
+    longer lines (a median over 66 characters, against 58-63 for the text) or open with a mark and a lemma; on a page
+    they come last, so everything after a note's start is note until the next running head."""
+    import statistics
+    t = _ia("worksofapuleiusc00apulrich")
+    a = t.index("Plato  has  made  a  triple")
+    b = re.search(r"approach\s+them", t[a:]).end() + a + 3
+    paras, in_note, page_top = [], False, False
+    for blk in re.split(r"\n\s*\n", t[a:b]):
+        lines = [re.sub(r"\s+", " ", ln.strip()) for ln in blk.strip().split("\n") if ln.strip()]
+        if not lines:
+            continue
+        letters = re.findall(r"[A-Za-z]", lines[0])
+        if len(lines) == 1 and (len(lines[0]) <= 6 or len(lines[0].split()) <= 8 and letters and
+                                sum(ch.isupper() for ch in letters) / len(letters) > 0.6 or
+                                len(lines[0].split()) <= 6 and re.search(r"^\d{3}\b|\b\d{3}\W*$", lines[0])):
+            in_note, page_top = False, True                                  # running head, signature
+            continue
+        lens = [len(ln) for ln in lines[:-1]]
+        if (lens and statistics.median(lens) > 66 or
+                re.match(r"^[*†‡§¶%+tfJ•♦|]{1,2}\s+(?:[A-Z].{0,50}?[\]}]|These? vers|This verse|See |Approach)", lines[0])):
+            in_note = True
+        if in_note:
+            continue
+        verse = max(len(ln) for ln in lines) < 56 and lines[0][:1] in "\"“'‘*" or len(lines) == 1 and len(lines[0]) < 56
+        text = "\n".join(lines) if verse else " ".join(lines)
+        text = re.sub(r"(\w)- (\w)", "\\1\x00\\2", text)
+        if paras and page_top and not verse and (not re.search(r"[.?!:;\"”’']\W*$", paras[-1]) or text[:1].islower()):
+            paras[-1] += ("\x00" if paras[-1].endswith("-") else " ") + text
+        else:
+            paras.append(text)
+        page_top = False
+    return paras
+
+
+def god_of_socrates() -> None:
+    """Apuleius, On the God of Socrates, in Bohn's Works of Apuleius (1853), from the OCR of the 1878 printing
+    (_gos_paragraphs), its misreadings corrected against two other scans of the same plates (1907, 1914). Chapters
+    are the Latin chapters 1-24 (Bohn has none: _GOS_CHAPTERS gives where each begins); a paragraph is a verse."""
+    vocab = _english_vocab()
+    others = []
+    for ident in ("worksofapuleiusc00apul", "worksofapuleiusn00apul"):
+        t = _ia(ident)
+        a = re.search(r"\S+\s+\S+\s+\S+\s+\S+\s+\S+\s+\S+\s+of\s+all\s+nature", t).start()
+        b_ = re.search(r"Sirens", t[a:]).end() + a + 40
+        others.append(re.sub(r"-\s*\n\s*", "", t[a:b_]).split())
+    text = []
+    for p in _gos_paragraphs():
+        p = re.sub(r"(\w+)-?\x00(\w+)", lambda m_: m_.group(1) + ("-" if m_.group(1) == "co" else "") + m_.group(2), p)
+        text.append("\n".join(" ".join(_ocr_vote(line.split(), others, vocab)) for line in p.split("\n")))
+    t = "\x01".join(text)
+    for a_, b_ in (("* These lines are taken from Book III. of the Georgics of Virg;!!. ", ""),
+                   ("tragedy \" Fam'd hero, in a little island born, Of celebrated name and powerful mind, Once to the Grecian "
+                    "ships war's leading light, And to the Dardan race th' avenger dire. Son of Laertes.\"",
+                    "tragedy:\x01\"Fam'd hero, in a little island born,\nOf celebrated name and powerful mind,\nOnce to the "
+                    "Grecian ships war's leading light,\nAnd to the Dardan race th' avenger dire,\nSon of Laertes.\""),
+                   ("Bears : * and likewise", "Bears:\x01and likewise"), ("Mars, Mercurius", "Mars,\nMercurius"),
+                   ("foes.\" And not to discuss", "foes.\"\x01And not to discuss"),
+                   ("You. refulgent", "You, refulgent"), ("di\\dded,J", "divided,"), ("or§ ", "or "), ("Godsf", "Gods"),
+                   ("Jovi,J", "Jovi,"), (" aa much", " as much"), ("Has r ature", "Has nature"), ("favour ot", "favour of"),
+                   ("contempt, f but", "contempt, but"), ("lulus", "Iulus"), ("believe^", "believed"), ("ray right", "my right"),
+                   ("God/'f", "God.\""), ("cai'riers tot", "carriers for"), ("what they arc,", "what they are,"),
+                   ("fiery'", "fiery"), ("Have 5^ou", "Have you"), ("Geeek", "Greek"), ("Jutuma", "Juturna"),
+                   ("perceived,\" f\"", "perceived,\""), ("Ajid", "And"), ("state \"of mind", "state of mind"),
+                   ("'Now, according", "Now, according"), ("gooQ", "good"), ("svda//j,ovsg, eudcemones", "eudaemones"),
+                   ("his dmeon", "his demon"), (" !For so", " For so"), ("hia censure", "his censure"),
+                   ("rather '* a voice,\" '' or", "rather \"a voice,\" or"), ("says, •' I thought", "says,\x01\"I thought"),
+                   ("voice,\"+", "voice.\""), ("con- 'ierning", "concerning"), ("1 know not how to play", "I know not how to play"),
+                   ("fee'. no shame", "feel no shame"), ("beautiful r \"Wait", "beautiful? Wait"), ("heard althe", "heard all the"), ("\" 0 say", "\"O say"), ("unseen.\" *", "unseen.\""),
+                   ("N^or", "Nor"), ("\"planets,''^", "\"planets,\""), ("elliptic] ty", "ellipticity"),
+                   ("''No God", "\"No God"), ("''after", "\"after"), ("''perfect", "\"perfect"), ("** that", "\"that"),
+                   ("** The azure", "\"The azure"), ("Book IV. —", "Book IV.,"), ("an end. or", "an end or"),
+                   ("through, the various", "through the various")):
+        expect(a_ in t, f"God of Socrates: {a_!r} not found")
+        t = t.replace(a_, b_)
+    t = re.sub(r"(?<=[\w.,;:?!'\"”])[*†‡§¶+]+|(?<=[.,;:?!])[fJt](?=[\s\x01]|$)| [*f](?= )", "", t)
+    t = re.sub(r"\" (?=[A-Z])", "\"", re.sub(r"(?m)^\" ", "\"", t))
+    t = re.sub(r" ([;:?!])", r"\1", t)
+    paras = [p.strip() for p in t.split("\x01") if p.strip()]
+    # where each Latin chapter begins (the Latin Library's text), in Bohn's words
+    starts = [(2, "Whichever of these opinions"), (3, "The crowd, however, of the ignorant"),
+              (4, "Men, therefore, dwell on"), (5, "\"What, then, shall I do,\""), (6, "Such is not the fact"),
+              (7, "for it was through the employment"), (8, "For since there are four elements"),
+              (9, "If, therefore, reason evidently"), (10, "However, that I may not appear"),
+              (11, "But if the clouds fly aloft"), (12, "And not to discuss prolixly"),
+              (13, "But all these, and other qualities"), (14, "and on this account it is that we may place"),
+              (15, "Now, according to a certain signification"), (16, "All this distribution, however"),
+              (17, "What wonder, then, if Socrates"), (18, "In like manner, when in dubious"),
+              (19, "The reason also, has been"), (20, "But be this as it may"),
+              (21, "Do we not, then, ourselves feel elevated"), (22, "But, on the other hand, be good enough"),
+              (23, "for in purchasing horses"), (24, "Why, then, do not you apply")]
+    for ch, words in starts:
+        hit = [k for k, p in enumerate(paras) if words in p]
+        expect(len(hit) == 1, f"God of Socrates: chapter {ch} start {words!r} found {len(hit)} times")
+        k = hit[0]
+        i = paras[k].index(words)
+        head, tail = paras[k][:i].strip(), paras[k][i:]
+        paras[k:k + 1] = ([head] if head else []) + ["\x02%d\x02" % ch + tail[0].upper() + tail[1:]]
+    chapters, cur = {"1": {}}, "1"
+    for p in paras:
+        m = re.match(r"\x02(\d+)\x02", p)
+        if m:
+            cur, p = m.group(1), p[m.end():]
+            chapters[cur] = {}
+        chapters[cur][str(len(chapters[cur]) + 1)] = p
+    expect(list(chapters) == [str(i) for i in range(1, 25)], "God of Socrates: chapters 1-24")
+    save("classical/apuleius_god_of_socrates.json", "Bohn's Library (1853)", {"On the God of Socrates": chapters})
+
+
+def horapollo() -> None:
+    """Horapollo, Hieroglyphics, trans. Alexander Turner Cory (1840), from sacred-texts.com (egy/hh/hh003-192.htm,
+    one chapter a page, without Cory's Greek and the notes on it). Chapter = book.chapter; verse 1 is the chapter's
+    heading, in italics, then its paragraphs. Fetched slowly: the site refuses quick runs of requests."""
+    import html as _html
+    import time
+    import urllib.error
+    chapters, book, count, slips = {}, 0, {}, []
+    for n in range(3, 193):                                 # (193-194: Cory's plates and index)
+        url = f"https://sacred-texts.com/egy/hh/hh{n:03d}.htm"
+        for attempt in range(8):
+            try:
+                cached = (ROOT / "scripts" / ".cache" / "sacred_hh" / f"hh{n:03d}.htm").exists()
+                t = _get(url, "sacred_hh")
+                if not cached:
+                    time.sleep(6)
+                break
+            except urllib.error.HTTPError:
+                time.sleep(60 * (attempt + 1))
+        else:
+            raise SystemExit(f"Horapollo: could not fetch {url}")
+        t = t[t.index('data-slot="ad-content">'):]
+        t = t[:t.index("<section") if "<section" in t else len(t)]
+        if re.search(r"<h4>\s*BOOK\s+I\.?\s*</h4>", t):
+            book = 1
+        if re.search(r"<h4>\s*BOOK\s+II\.?\s*</h4>", t):
+            book = 2
+        t = re.sub(r'<a href="#fn[^>]*>.*?</a>|<p>\s*<a id="page_\d+">p\. \d+</a>\s*</p>|<img[^>]*>|<a>\s*</a>', "", t)
+        t = re.sub(r"(?is)<(i|em)>\s*(.*?)\s*</\1>", r"*\2*", t)
+        for h, body in re.findall(r"(?s)<h3>(.*?)</h3>(.*?)(?=<h3>|$)", t):
+            h = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", "", h))).strip()
+            if re.fullmatch(r"BOOK\s+II?\.?", h):
+                book = len(h.split()[1].strip("."))
+                continue
+            if not re.search(r"[A-Za-z]", h):                    # (the Greek book title)
+                continue
+            m = re.match(r"([IVXLC]+)\.\s*(.*?)\.?\s*(?:\d+)?$", h)
+            expect(m and book, f"Horapollo: heading {h!r} on page {n}")
+            title = m.group(2).strip()
+            title = re.sub(r"[^\W\d_][\w']*", lambda m_: m_.group(0).capitalize(), title.replace("OK AN", "OR AN"))
+            title = re.sub(r"\.(?=[)\]]$)", "", title.replace(" 1S ", " is ").replace(" 1s ", " is "))
+            title = re.sub(r"\b(Of|And|The|A|An|To|By|In|Or|From|For|With|That|Has|Not|Its|At)\b",
+                           lambda m_: m_.group(1).lower(), title)
+            title = title[0].upper() + title[1:]
+            title = re.sub(r"\[(\w)", lambda m_: "[" + m_.group(1).upper(), title)
+            paras = []
+            for p in re.findall(r"(?s)<p>(.*?)</p>", body):
+                s = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", p))).replace("\xa0", " ").strip()
+                s = re.sub(r"\s+([,.;:!?)\]])", r"\1", s.replace("[paragraph continues]", ""))
+                s = re.sub(r"^'(?=[A-Z])| ' (?=[a-z])", lambda m_: " " if m_.group(0).strip() else "", s).strip()
+                s = re.sub(r"\s+", " ", s.replace("delineate the Isis; for this animal", "delineate the Ibis; for this animal"))
+                if not re.search(r"[A-Za-z]", s):
+                    continue
+                if paras and not re.search(r"[.!?:;\"'”’)\]]$", paras[-1]):
+                    paras[-1] += " " + s                 # (a paragraph run over a page)
+                else:
+                    paras.append(s)
+            count[book] = count.get(book, 0) + 1                 # (numbered in order: the headings have slips,
+            if roman(m.group(1)) != count[book]:                  #  as "XVI." for XXVI)
+                slips.append(f"{book}.{count[book]} headed {m.group(1)}")
+            key = f"{book}.{count[book]}"
+            expect(key not in chapters, f"Horapollo: {key} twice")
+            chapters[key] = {"1": f"*{title}.*", **{str(i): v for i, v in enumerate(paras, 2)}}
+    print("  heading slips:", "; ".join(slips) or "none")
+    save("classical/horapollo.json", "trans. Alexander Turner Cory (1840)", {"Hieroglyphics": chapters})
+
+
+def demetrius_style() -> None:
+    """Demetrius, On Style, trans. W. Rhys Roberts (1902), from attalus.org's copy (old/demetr1-5.html, once at
+    classicpersuasion.org), which numbers the sections 1-304: chapter = section, a paragraph a verse. Attalus's links to
+    the Greek left out; the references Roberts gives in brackets kept."""
+    import html as _html
+    chapters = {}
+    for n in range(1, 6):
+        t = _get(f"https://www.attalus.org/old/demetr{n}.html", "attalus")
+        t = re.sub(r'(?is)<A CLASS="Latin"[^>]*>.*?</A>', "", t)
+        t = re.sub(r'(?s)(</P>\s*)(&nbsp;\s*<A CLASS="help"[^>]*>Plato</A> uses the figure in his Funeral)',
+                   r'\1<P><A CLASS="ref" NAME="266">[266]</A>\2', t)        # (attalus's copy lacks the mark for 266)
+        t = t[:t.rfind('<P ALIGN=CENTER>')] if '<P ALIGN=CENTER>' in t else t
+        segs = re.split(r"<A CLASS=\"ref\" NAME=['\"](\d+)['\"]>\[\d+\]</A>", t.replace("`", "'"))
+        for k in range(1, len(segs), 2):
+            body = re.sub(r"(?is)<(i|em)>(\s*)(.*?)(\s*)</\1>",
+                          lambda m_: m_.group(2) + "*" + re.sub(r"<[^>]+>", "", m_.group(3)) + "*" + m_.group(4), segs[k + 1])
+            body = re.sub(r"(?is)<(?:BR|HR)[^>]*>.*$", "", body) if k + 2 >= len(segs) else body
+            paras = []
+            for p in re.split(r"(?i)</?P\b[^>]*>|<blockquote>|</blockquote>", body):
+                s = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", p))).replace("\xa0", " ")
+                s = re.sub(r"\s+([,.;:!?)\]])", r"\1", re.sub(r"([(\[])\s+", r"\1", s)).strip()
+                if re.search(r"[A-Za-z]", s) and not re.fullmatch(r"\W*Chapter \d+\W*|Table of Contents\W*", s):
+                    paras.append(s)
+            if paras:
+                chapters[segs[k]] = {str(i): v for i, v in enumerate(paras, 1)}
+    expect(list(chapters) == [str(i) for i in range(1, 305)], f"On Style: {len(chapters)} sections")
+    save("classical/demetrius_on_style.json", "trans. W. Rhys Roberts (1902)", {"On Style": chapters})
+
+
+def justin_epitome() -> None:
+    """Justin's Epitome of Pompeius Trogus' Philippic Histories, trans. J. S. Watson (1853), from attalus.org's
+    transcription (justin1-11.html), which marks book.chapter and the sections: chapter = book.chapter, verse =
+    section. Attalus's links, margin notes and Latin-text links left out; the Prologues aren't in this transcription."""
+    import html as _html
+    chapters = {}
+    for n in range(1, 12):
+        t = _get(f"https://www.attalus.org/translate/justin{n}.html", "attalus")
+        t = re.sub(r'(?is)<FONT CLASS="margins">.*?</FONT>|<A CLASS="Latin"[^>]*>.*?</A>', "", t)
+        t = t[:t.rfind('<P ALIGN=CENTER>')]
+        segs = re.split(r"\[(\d+)\.(\d+)\]\s*</(?:FONT|A)>", t)
+        for k3 in range(1, len(segs) - 2, 3):
+            book, chap, body = segs[k3], segs[k3 + 1], segs[k3 + 2]
+            body = re.sub(r"(?is)<H2>.*?</H2>|<A[^>]*NAME=\"\d+\.\d+\"[^>]*>\s*$", "", body)
+            body = re.sub(r"(?is)<(i|em)>(.*?)</\1>", r"*\2*", body)
+            parts = re.split(r'<FONT CLASS="verse">\s*(\d+)\s*</FONT>', body)
+            verses = {"1": parts[0]}
+            for k in range(1, len(parts), 2):
+                verses[parts[k]] = parts[k + 1]
+            clean = {}
+            for v, s in verses.items():
+                s = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", s))).replace("\xa0", " ")
+                s = re.sub(r"\s+([,.;:])", r"\1", re.sub(r"\s+", " ", s)).strip()
+                s = re.sub(r"\s*(?:Following|Previous|previous) books? \([\d\-]+\)\s*\S?$", "", s).replace("certain]y", "certainly")
+                if s:
+                    clean[v] = s
+            if clean:
+                chapters[f"{book}.{chap}"] = clean
+    books = sorted({int(c.split(".")[0]) for c in chapters})
+    expect(books == list(range(1, 45)), f"Justin books {books}")
+    chapters = dict(sorted(chapters.items(), key=lambda kv: tuple(map(int, kv[0].split(".")))))
+    save("classical/justin_epitome.json", "trans. J. S. Watson (1853)", {"Epitome of Pompeius Trogus": chapters})
+
+
 def testament_of_our_lord() -> None:
     """The Testament of Our Lord (Testamentum Domini), trans. from the Syriac by James Cooper and A. J. Maclean (1902;
     archive.org cu31924029296170, OCR): its two books, chapter = book.chapter (the preface before I.1 is 1.0), a
@@ -1427,7 +1919,7 @@ def history_of_the_virgin() -> None:
                                                  for p, vs in sorted(pages.items())}})
 
 
-STEPS = {"testament": testament_of_our_lord, "gelasian": gelasian_decree, "procopius": procopius, "apollonius": apollonius, "virgin": history_of_the_virgin, "longinus": longinus, "pionius": pionius, "patriarchs": patriarchs, "nicomachus": nicomachus, "censorinus": censorinus, "singer": singer, "stobaeus": stobaean_hermetica, "rp": records_of_the_past, "edessa": edessa, "cicero_finibus": cicero_finibus, "porphyry": porphyry, "barlaam": barlaam, "callimachus": callimachus, "egeria": egeria, "cory": cory, "praeparatio": praeparatio, "zachariah": zachariah, "onomasticon": onomasticon, "cicero": cicero, "theocritus": theocritus,
+STEPS = {"horapollo": horapollo, "socrates": god_of_socrates, "style": demetrius_style, "senses": theophrastus_senses, "silvae": statius_silvae, "justin": justin_epitome, "testament": testament_of_our_lord, "gelasian": gelasian_decree, "procopius": procopius, "apollonius": apollonius, "virgin": history_of_the_virgin, "longinus": longinus, "pionius": pionius, "patriarchs": patriarchs, "nicomachus": nicomachus, "censorinus": censorinus, "singer": singer, "stobaeus": stobaean_hermetica, "rp": records_of_the_past, "edessa": edessa, "cicero_finibus": cicero_finibus, "porphyry": porphyry, "barlaam": barlaam, "callimachus": callimachus, "egeria": egeria, "cory": cory, "praeparatio": praeparatio, "zachariah": zachariah, "onomasticon": onomasticon, "cicero": cicero, "theocritus": theocritus,
          "aristophanes": aristophanes, "romances": romances, "ptahhotep": ptahhotep}
 
 if __name__ == "__main__":

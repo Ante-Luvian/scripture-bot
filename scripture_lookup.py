@@ -2337,6 +2337,19 @@ ALIASES: dict[str, str] = {
     "apoll rhod": "Argonautica of Apollonius", "ap rhod": "Argonautica of Apollonius",
     "history of the wars": "History of the Wars", "procopius": "History of the Wars", "procopius wars": "History of the Wars",
     "wars of justinian": "History of the Wars", "de bellis": "History of the Wars", "proc bell": "History of the Wars",
+    "epitome of pompeius trogus": "Epitome of Pompeius Trogus", "justin epitome": "Epitome of Pompeius Trogus",
+    "epitome of trogus": "Epitome of Pompeius Trogus", "trogus": "Epitome of Pompeius Trogus", "pompeius trogus": "Epitome of Pompeius Trogus",
+    "justin epit": "Epitome of Pompeius Trogus", "justinus": "Epitome of Pompeius Trogus", "philippic histories": "Epitome of Pompeius Trogus",
+    "silvae": "Silvae", "statius silvae": "Silvae", "stat silv": "Silvae", "silv": "Silvae", "sylvae": "Silvae",
+    "on the senses": "On the Senses", "de sensibus": "On the Senses", "theophrastus de sensibus": "On the Senses",
+    "hieroglyphics": "Hieroglyphics", "horapollo": "Hieroglyphics", "hieroglyphica": "Hieroglyphics",
+    "horapollo hieroglyphics": "Hieroglyphics", "hieroglyphics of horapollo": "Hieroglyphics", "horap": "Hieroglyphics",
+    "on style": "On Style", "demetrius on style": "On Style", "de elocutione": "On Style", "demetr eloc": "On Style",
+    "demetrius": "On Style", "peri hermeneias demetrius": "On Style", "eloc": "On Style",
+    "on the god of socrates": "On the God of Socrates", "god of socrates": "On the God of Socrates",
+    "de deo socratis": "On the God of Socrates", "daemon of socrates": "On the God of Socrates", "the daemon of socrates": "On the God of Socrates",
+    "deo socr": "On the God of Socrates", "apul soc": "On the God of Socrates",
+    "theophrastus on the senses": "On the Senses", "theophr sens": "On the Senses", "de sens": "On the Senses", "sens": "On the Senses",
     "cory": "Ancient Fragments (Cory)", "ancient fragments": "Ancient Fragments (Cory)",
     "cory ancient fragments": "Ancient Fragments (Cory)", "cory's ancient fragments": "Ancient Fragments (Cory)",
     "berossus": "Ancient Fragments (Cory)", "berosus": "Ancient Fragments (Cory)", "sanchoniatho": "Ancient Fragments (Cory)",
@@ -2842,7 +2855,7 @@ class ScriptureLookup:
                 "cory_ancient_fragments.json",   # Cory, 1832 (scripts/build_cited.py)
                 "callimachus.json",              # Mair's Loeb, 1921 (scripts/build_cited.py; line-chunked)
                 "apollonius_argonautica.json",   # Seaton's Loeb, 1912 (scripts/build_cited.py; line-chunked)
-                "procopius_wars.json",           # Dewing's Loeb, 1914-1919 (scripts/build_cited.py)
+                "procopius_wars.json", "justin_epitome.json", "statius_silvae.json", "theophrastus_senses.json", "demetrius_on_style.json", "apuleius_god_of_socrates.json", "horapollo.json",           # Dewing's Loeb, 1914-1919 (scripts/build_cited.py)
             ],
             "jewish": [
                 "singer_prayer_book.json",       # Singer, 1915 (scripts/build_cited.py)
