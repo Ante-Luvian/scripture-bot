@@ -378,6 +378,12 @@ ALIASES: dict[str, str] = {
     "ch": "Corpus Hermeticum",
     "hermes": "Corpus Hermeticum",
     "asclepius": "Asclepius",
+    "stobaean hermetica": "Hermetic Excerpts from Stobaeus", "stobaeus hermetica": "Hermetic Excerpts from Stobaeus",
+    "hermetic excerpts": "Hermetic Excerpts from Stobaeus", "excerpts of stobaeus": "Hermetic Excerpts from Stobaeus",
+    "stobaei hermetica": "Hermetic Excerpts from Stobaeus",
+    "singer": "Standard Prayer Book", "singer prayer book": "Standard Prayer Book",
+    "authorised daily prayer book": "Standard Prayer Book", "authorized daily prayer book": "Standard Prayer Book",
+    "daily prayer book": "Standard Prayer Book", "siddur": "Standard Prayer Book", "spb": "Standard Prayer Book",
     "chaldaean oracles": "Chaldaean Oracles",
     "chaldean oracles": "Chaldaean Oracles",
     "oracles of zoroaster": "Chaldaean Oracles",
@@ -2734,6 +2740,7 @@ class ScriptureLookup:
                 "definitions_of_hermes.json",
                 "emerald_tablet.json",
                 "asclepius.json",
+                "stobaean_hermetica.json",       # Mead, 1906 (scripts/build_cited.py)
                 "chaldaean_oracles.json",
                 "hesiod_theogony.json",
                 "vivec_sermons.json",
@@ -2806,6 +2813,7 @@ class ScriptureLookup:
                 "callimachus.json",              # Mair's Loeb, 1921 (scripts/build_cited.py; line-chunked)
             ],
             "jewish": [
+                "singer_prayer_book.json",       # Singer, 1915 (scripts/build_cited.py)
                 "josephus.json",
                 "philo.json",
                 "legends_of_the_jews.json",

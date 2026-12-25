@@ -271,6 +271,121 @@ def records_of_the_past() -> None:
          books)
 
 
+def stobaean_hermetica() -> None:
+    """The Hermetic excerpts preserved by Stobaeus, trans. G. R. S. Mead, Thrice-Greatest Hermes vol. III (1906;
+    sacred-texts' transcription): Mead's twenty-seven excerpts (Of Piety, ..., the Virgin of the World, the Sermon of
+    Isis to Horus), chapter = excerpt, verse = Mead's numbered section. Mead's titles kept in italics; his source notes,
+    comments and footnotes left out."""
+    import html as _html
+    base = "https://archive.sacred-texts.com/gno/th3/"
+    idx = _get(base + "index.htm", "th3")
+    out = {}
+    for fname, title in re.findall(r'(?i)href="(th3\d\d\.htm)"[^>]*>\s*(Excerpt [IVXL]+\.[^<]*)<', idx):
+        n = str(roman_to_int(re.match(r"Excerpt ([IVXL]+)", title).group(1)))
+        t = _get(base + fname, "th3")
+        body = t[t.find("</P>", t.find("tease.jpg")) + 4:]
+        body = re.split(r'(?i)<h4[^>]*>\s*COMMENT|<h3[^>]*>\s*Footnotes|<hr>\s*<center>|<script|'
+                        r'<p[^>]*>\s*<font[^>]*>\s*<a href="index', body)[0]
+        body = re.sub(r'(?is)<a href="#fn_\d+">.*?</a>|<small>.*?</small>', "", body)
+        verses, cur, head = {}, "1", None
+        for m in re.finditer(r"(?is)<(h3)[^>]*>(.*?)</h3>|<p\b[^>]*>(.*?)(?=<p\b|</?h\d|$)", body):
+            s = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", "", m.group(2) or m.group(3) or ""))).strip()
+            s = re.sub(r"^p\. \d+\s*", "", s).replace("\xa0", " ").strip()
+            if not s or re.fullmatch(r"EXCERPT [IVXL]+\.?|[_\-—\s*.]+", s):
+                continue
+            if m.group(1):
+                s = s.strip(" .")
+                if s.startswith("[") and s.endswith("]") and s.count("[") == 1:
+                    s = s[1:-1]
+                s = re.sub(r"\b(Of|The|And|In|To|From)\b", lambda w: w.group().lower(), s.title())
+                s = re.sub(r"\b[IVXivx]{1,4}\b", lambda w: w.group().upper(), s[:1].upper() + s[1:])
+                head = "*" + s.replace("’S ", "’s ") + "*"
+                continue
+            k = re.match(r"(\d+)\.\s+", s)
+            if k:
+                cur, s = k.group(1), s[k.end():]
+            if head:
+                s, head = head + "\n" + s, None
+            if cur in verses:                       # (a paragraph, or the rest of one cut by a page break)
+                verses[cur] += ("\n" if re.search(r"[.!?:;’”\"\]—)]$", verses[cur]) else " ") + s
+            else:
+                verses[cur] = s
+        out[n] = verses
+    expect(sorted(map(int, out)) == list(range(1, 28)), f"Stobaean excerpts: {sorted(out)}")
+    save("classical/stobaean_hermetica.json", "trans. G. R. S. Mead (1906)",
+         {"Hermetic Excerpts from Stobaeus": {k: out[k] for k in sorted(out, key=int)}})
+
+
+def _st_paged(base: str, folder: str, files: list) -> dict:
+    """A sacred-texts book by its printed pages: {page: [paragraphs]}, headings (h1-h6) in italics before the
+    paragraph they head, a paragraph cut by a page break ("[paragraph continues]") kept whole on the page it starts on,
+    the footnotes, note marks and site furniture left out."""
+    import html as _html
+    chapters, page, pending = {}, None, []
+    for fname in files:
+        t = _get(base + fname, folder)
+        body = re.sub(r"(?i)^\s*<hr\s*/?>\s*(</p>)?", "", t[re.search(r"(?i)</p>", t[t.find("tease.jpg"):]).end()
+                                                         + t.find("tease.jpg"):])
+        body = re.split(r'(?i)<h3[^>]*>\s*Footnotes|<script|<hr>\s*<center>', body)[0]
+        body = re.sub(r'(?is)<a href="#fn_\d+">.*?</a>', "", body)
+        body = re.sub(r"(?is)<tr\b.*?</tr>", lambda m: "<p>" + " ".join(
+            re.sub(r"(?is)</?p\b[^>]*>", " ", c) for c in re.findall(r"(?is)<td\b[^>]*>(.*?)</td>", m.group())) + "</p>",
+            body)
+        for m in re.finditer(r'(?is)<a name="page_(\d+)">|<(h\d)\b[^>]*>(.*?)</h\d>|<p\b[^>]*>(.*?)(?=<p\b|</?h\d|$)',
+                             body):
+            if m.group(1):
+                page = m.group(1)
+                continue
+            inner = m.group(3) if m.group(2) else m.group(4)
+            pm = re.search(r'<a name="page_(\d+)">', inner)
+            if pm:
+                page = pm.group(1)
+                inner = re.sub(r'(?is)<a name="page_\d+">.*?</a>', "", inner)
+            s = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", "", inner))).replace("\xa0", " ").strip()
+            s = re.sub(r"^p\. [\divxlc]+\s*", "", s)
+            if not s or re.fullmatch(r"[_\-—\s*.]+", s) or page is None:
+                continue
+            if m.group(2):
+                letters = re.findall(r"[A-Za-z]", s)
+                if letters and sum(c.isupper() for c in letters) > 0.7 * len(letters):
+                    s = re.sub(r"\b(Of|The|And|In|To|From|At|On|By|For|A|An)\b", lambda w: w.group().lower(),
+                               s.title()).replace("’S ", "’s ").replace("'S ", "'s ")
+                    s = re.sub(r"\b[IVXLivxl]{2,}\b", lambda w: w.group().upper(), s[:1].upper() + s[1:])
+                pending.append(f"*{s.strip(' .')}*")
+                continue
+            if s.startswith("[paragraph continues]"):
+                s = s[len("[paragraph continues]"):].strip()
+                prev = chapters.get(page) or chapters.get(str(int(page) - 1)) or []
+                if prev and not pending:
+                    prev[-1] += " " + s
+                    continue
+            chapters.setdefault(page, []).append("\n".join(pending + [s]))
+            pending = []
+    return {c: {str(i): v for i, v in enumerate(vs, 1)} for c, vs in sorted(chapters.items(), key=lambda x: int(x[0]))}
+
+
+def singer() -> None:
+    """The Standard Prayer Book, trans. Simeon Singer (American edition, 1915; sacred-texts' transcription): the
+    Ashkenazi daily, Sabbath, festival and occasional services in English (the Amidah, Shema, Kaddish, Grace after
+    Meals, the Ethics of the Fathers...). Chapter = the printed page, as the book is cited ("Singer, p. 44"), a
+    paragraph a verse; the front matter and footnotes left out."""
+    base = "https://archive.sacred-texts.com/jud/spb/"
+    idx = _get(base + "index.htm", "spb")
+    files = sorted({f for f in re.findall(r'(?i)href="(spb\d\d\.htm)"', idx)} - {"spb00.htm", "spb01.htm", "spb02.htm"})
+    pages = _st_paged(base, "spb", files)
+    expect(len(pages) > 250, f"Singer: {len(pages)} pages")
+    save("jewish/singer_prayer_book.json", "trans. Simeon Singer, The Standard Prayer Book (1915)",
+         {"Standard Prayer Book": pages})
+
+
+def roman_to_int(s: str) -> int:
+    vals, total = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100}, 0
+    for i, c in enumerate(s):
+        v = vals[c]
+        total += -v if i + 1 < len(s) and vals[s[i + 1]] > v else v
+    return total
+
+
 def roman_out(n: int) -> str:
     return ["", "I", "II", "III", "IV", "V", "VI"][n]
 
@@ -764,7 +879,7 @@ def barlaam() -> None:
          {"Barlaam and Ioasaph": chapters})
 
 
-STEPS = {"rp": records_of_the_past, "edessa": edessa, "cicero_finibus": cicero_finibus, "porphyry": porphyry, "barlaam": barlaam, "callimachus": callimachus, "egeria": egeria, "cory": cory, "praeparatio": praeparatio, "zachariah": zachariah, "onomasticon": onomasticon, "cicero": cicero, "theocritus": theocritus,
+STEPS = {"singer": singer, "stobaeus": stobaean_hermetica, "rp": records_of_the_past, "edessa": edessa, "cicero_finibus": cicero_finibus, "porphyry": porphyry, "barlaam": barlaam, "callimachus": callimachus, "egeria": egeria, "cory": cory, "praeparatio": praeparatio, "zachariah": zachariah, "onomasticon": onomasticon, "cicero": cicero, "theocritus": theocritus,
          "aristophanes": aristophanes, "romances": romances, "ptahhotep": ptahhotep}
 
 if __name__ == "__main__":

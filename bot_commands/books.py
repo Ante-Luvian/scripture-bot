@@ -319,6 +319,7 @@ BOOKS_TREE = [
             # (Ginzberg's retelling of the legends from all of these, Creation to Esther)
             "Legends of the Jews",
         ]),
+        ("Liturgy", ["Standard Prayer Book"]),   # (Singer, 1915)
     ]),
     ("✨ Jewish Mysticism", [
         ("Hekhalot", ["3 Enoch", "Hekhalot Rabbati", "Sar Torah", "Chapter of Rabbi Nehuniah"]),   # (3 Enoch, Hekhalot
@@ -1033,7 +1034,7 @@ BOOKS_TREE = [
         ("Cathar", ["The Secret Supper", "Book of the Two Principles", "Cathar Ritual"]),
     ]),
     ("🔮 Magic & Esotericism", [
-        ("Hermetica", ["Corpus Hermeticum", "Asclepius", "Definitions of Hermes Trismegistus to Asclepius",
+        ("Hermetica", ["Corpus Hermeticum", "Asclepius", "Hermetic Excerpts from Stobaeus", "Definitions of Hermes Trismegistus to Asclepius",
                        "The Emerald Tablet"]),
         ("Renaissance Magic", [
             ("Marsilio Ficino", ["Three Books on Life", "Ficino's Apology", "On the Tranquillity of Life",
