@@ -2304,6 +2304,8 @@ ALIASES: dict[str, str] = {
     "cory ancient fragments": "Ancient Fragments (Cory)", "cory's ancient fragments": "Ancient Fragments (Cory)",
     "berossus": "Ancient Fragments (Cory)", "berosus": "Ancient Fragments (Cory)", "sanchoniatho": "Ancient Fragments (Cory)",
     "sanchuniathon": "Ancient Fragments (Cory)", "sanchoniathon": "Ancient Fragments (Cory)",
+    "life of porphyry": "Life of Porphyry", "vita porphyrii": "Life of Porphyry", "porphyry of gaza": "Life of Porphyry", "mark the deacon": "Life of Porphyry",
+    "barlaam": "Barlaam and Ioasaph", "barlaam and josaphat": "Barlaam and Ioasaph", "barlaam and joasaph": "Barlaam and Ioasaph", "barlaam and ioasaph": "Barlaam and Ioasaph",
     "egeria": "Pilgrimage of Egeria", "etheria": "Pilgrimage of Egeria", "pilgrimage of etheria": "Pilgrimage of Egeria",
     "itinerarium egeriae": "Pilgrimage of Egeria", "peregrinatio egeriae": "Pilgrimage of Egeria",
     "peregrinatio aetheriae": "Pilgrimage of Egeria", "travels of egeria": "Pilgrimage of Egeria",
@@ -3068,6 +3070,8 @@ class ScriptureLookup:
                 "eusebius_of_caesarea.json",
                 "praeparatio_evangelica.json",   # Gifford, 1903 (scripts/build_cited.py)
                 "egeria.json",                   # McClure and Feltoe, 1919 (scripts/build_cited.py)
+            "life_of_porphyry.json",         # Hill, 1913 (scripts/build_cited.py)
+            "barlaam_and_ioasaph.json",      # Woodward and Mattingly, 1914 (scripts/build_cited.py)
                 "evagrius_scholasticus.json",
                 "gildas.json",
                 "hermias.json",

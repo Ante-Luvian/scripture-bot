@@ -522,7 +522,124 @@ def praeparatio() -> None:
          {"Praeparatio Evangelica": {c: {str(i): v for i, v in enumerate(vs, 1)} for c, vs in chapters.items() if vs}})
 
 
-STEPS = {"callimachus": callimachus, "egeria": egeria, "cory": cory, "praeparatio": praeparatio, "zachariah": zachariah, "onomasticon": onomasticon, "cicero": cicero, "theocritus": theocritus,
+def _ia(ident: str) -> str:
+    """An archive.org item's OCR text (cached)."""
+    import urllib.request
+    path = ROOT / "scripts" / ".cache" / "ia" / f"{ident}.txt"
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(urllib.request.urlopen(urllib.request.Request(
+            f"https://archive.org/download/{ident}/{ident}_djvu.txt",
+            headers={"User-Agent": "ScriptureBotCorpusBuilder/1.0"}), timeout=120).read())
+    return path.read_text(encoding="utf-8")
+
+
+def porphyry() -> None:
+    """Mark the Deacon's Life of Porphyry, Bishop of Gaza, trans. G. F. Hill (Oxford, 1913; archive.org
+    lifeofporphyrybi00marcuoft, OCR checked against the scans): the 103 chapters of the Teubner text, which Hill
+    numbers in the margin (at the line's start on a left-hand page, at its end on a right-hand one), a paragraph a
+    verse. Hill's footnotes and the Teubner page marks ("T 9") are left out."""
+    t = _ia("lifeofporphyrybi00marcuoft")
+    a = t.index("IT  is  a  good  thing  to  behold")
+    b = t.index("NOTES", t.index("ever  and  ever.     Amen.", a))
+    chapters, cur, n = {}, [], 1
+    para: list[str] = []
+    # chapters whose number the OCR lost or misread, by their first words (checked against the scans)
+    manual = {"And on a day meeting him on the steps": 5, "But after the tenth day came the admirable": 63,
+              "And this marvel came also unto the hearing": 67, "But after a few days Saint Porphyry remem": 100,
+              "note all that was said and disputed": 88}
+
+    def flush_para():
+        if para:
+            text = " ".join(para)
+            text = re.sub(r"(\w)- (\w)", r"\1\2", text)
+            text = re.sub(r" [\\/](?= )", "", text).replace("f eareth", "feareth")
+            cur.append(text)
+            para.clear()
+
+    def num_of(x: str) -> int | None:
+        x = x.replace(" ", "").replace("!", "1").replace("°", "0")
+        return int(x) if x.isdigit() else None
+
+    in_notes = False
+    # (a reader's underlinings and marks in the scanned copy, read against the scans)
+    for k, v in {"^ch^n^e^that": "by chance that", "^manner": "manner", "doT36": "do T36", "T<i4": "T44"}.items():
+        t = t.replace(k, v)
+    for raw in t[a:b].split("\n"):
+        s = re.sub(r"\s+", " ", raw).strip()
+        if not s:
+            if para and re.search(r"[.!?'’]$", para[-1]):
+                flush_para()
+            in_notes = False
+            continue
+        if re.fullmatch(r"(?:\S{1,4} ){0,3}(?:Life of P ?orphyry|Bishop ?of ?G\S{1,4})(?: \S{1,4}){0,3}\W*", s):
+            in_notes = False                # (a running head)
+            continue
+        if in_notes or re.match(r"[\d*a-z]{1,2} (?:\d )?\[?(?:Cp\.|\[\d\] [A-Z][a-z]+ [ivxlc]+\.|[A-Z][a-z]*\.? [ivxlc]+\.|Ps\.|Num\.|"
+                                r"Isa\.|Acts|Tit\.|Prov\.|Matt\.)", s) \
+                or re.fullmatch(r"\[?[A-Z][a-z]*\. [ivxlc]+\. \d+\.\]?", s) or re.match(r"\d [a-z] [A-Z][a-z]+\. [ivxlc]+\.", s):
+            in_notes = True                 # (the footnotes, to the page's end)
+            continue
+        s = re.sub(r"\s?\b546[-.]20 [a-hG]\b", "", s).strip()
+        if not s or re.fullmatch(r"[a-h] ?2|\d+[A-Z]-\d+|t|\d{1,3}", s) or s.startswith("THE LIFE OF SAINT") or s == "BISHOP OF GAZA":
+            continue                        # (signature marks)
+        s = re.sub(r"^(?:T ?[\dioa]{1,3}|T [a-z]) ?(?=[a-zA-Z])|(?<=\S) (?:T ?[\dioa]{1,3}|T [a-z])$", "", s)  # (Teubner pages)
+        num = None
+        m = re.match(r"((?:\d|!) ?\d?\d?) (?=\S)", s)
+        if m and num_of(m.group(1)) == n + 1:
+            num, s = n + 1, s[m.end():]
+        m = re.search(r" (\d ?\d?\d?|\d°)$", s)
+        if m and num_of(m.group(1)) is not None:
+            if num_of(m.group(1)) == n + 1:
+                num = n + 1
+            s = s[:m.start()]               # (else a footnote mark)
+        for k, v in manual.items():
+            i = s.find(k)
+            if 0 <= i <= 6 and v == n + 1:
+                num, s = v, s[i:]
+        if num:
+            # a chapter can begin inside a line, after the sentence that ends the chapter before
+            last = (para[-1] if para else cur[-1] if cur else ".")
+            if s[:1].islower() or not re.search(r"[.!?'’:]$", last):
+                parts = re.split(r"(?<=[.!?’'])\s+(?=[A-Z‘'])", s)
+                if len(parts) > 1:
+                    para.append(" ".join(parts[:-1]))
+                    s = parts[-1]
+            flush_para()
+            chapters[str(n)] = cur
+            cur, n = [], num
+        s = re.sub(r"^(?=\S*[\d\\/%&$^<>])\S{1,3} (?=\S)|(?<=\S) (?=\S*[\d\\/%&$^<>])\S{1,3}$", "", s)  # (margin specks)
+        s = re.sub(r" [\\/%&] ", " ", s)
+        s = re.sub(r"(?<=[a-z,;:.!?'’)])(?: ?\d| \*)(?= |$)", "", s)       # (footnote marks)
+        s = re.sub(r"(?<=[a-z,;:]) [\d*]{1,2}(?= )", "", s)
+        s = re.sub(r"\s+([,;:.!?])", r"\1", s)
+        if s:
+            para.append(s)
+    flush_para()
+    chapters[str(n)] = cur
+    expect(n == 103 and len(chapters) == 103, f"Life of Porphyry: reached chapter {n}, {len(chapters)} chapters")
+    out = {c: {str(i): v for i, v in enumerate(vs, 1)} for c, vs in chapters.items()}
+    save("patristics/life_of_porphyry.json", "Mark the Deacon, trans. G. F. Hill (1913)", {"Life of Porphyry": out})
+
+
+def barlaam() -> None:
+    """Barlaam and Ioasaph, ascribed to John of Damascus, trans. G. R. Woodward and H. Mattingly (Loeb, 1914; Project
+    Gutenberg 749): the introduction as chapter 0 and the forty chapters, a paragraph a verse."""
+    t = _get("https://www.gutenberg.org/cache/epub/749/pg749.txt", "gutenberg").replace("\r", "")
+    a = t.index("\nINTRODUCTION\n", t.index("BARLAAM AND IOASAPH\n\nAN EDIFYING STORY"))
+    b = t.index("End of Project Gutenberg's Barlaam")
+    parts = re.split(r"(?m)^(INTRODUCTION|[IVXL]+\.|X)\s*$", t[a:b])
+    chapters = {}
+    for i in range(1, len(parts), 2):
+        c = "0" if parts[i] == "INTRODUCTION" else str(roman(parts[i].rstrip(".")))
+        paras = [re.sub(r"\s+", " ", p).strip() for p in re.split(r"\n\s*\n", parts[i + 1])]
+        chapters[c] = {str(k): p for k, p in enumerate((p for p in paras if p), 1)}
+    expect(list(chapters) == [str(k) for k in range(41)], f"Barlaam: {list(chapters)}")
+    save("patristics/barlaam_and_ioasaph.json", "trans. G. R. Woodward and H. Mattingly (1914)",
+         {"Barlaam and Ioasaph": chapters})
+
+
+STEPS = {"porphyry": porphyry, "barlaam": barlaam, "callimachus": callimachus, "egeria": egeria, "cory": cory, "praeparatio": praeparatio, "zachariah": zachariah, "onomasticon": onomasticon, "cicero": cicero, "theocritus": theocritus,
          "aristophanes": aristophanes, "romances": romances, "ptahhotep": ptahhotep}
 
 if __name__ == "__main__":

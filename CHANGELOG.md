@@ -4,6 +4,10 @@ What's new, newest first. When the bot starts after an update, she posts any
 entries a server hasn't seen yet to that server's changelog channel
 (`!changelogsetup #channel`); anyone can read recent ones with `!changelog`.
 
+## 2026-12-24 · The Life of Porphyry of Gaza and Barlaam and Ioasaph
+- ✝️ **New: Mark the Deacon's *Life of Porphyry, Bishop of Gaza*.** An eyewitness account by Porphyry's own deacon of how a bishop won Gaza, one of the last great pagan cities of Palestine, around AD 395-420: the drought and the rain, the journey to the empress Eudoxia in Constantinople, the burning of the temple of Marnas, and a debate with a Manichaean teacher. G. F. Hill's translation (1913), by the 103 chapters scholars cite: `!verse Life of Porphyry 75` for the Marneion's fall, `!verse Life of Porphyry 85` for the Manichaean Julia.
+- ✝️ **New: *Barlaam and Ioasaph*.** The medieval Christian retelling of the Buddha's life: an Indian prince, kept from all sight of suffering, is converted by the hermit Barlaam through a long run of parables. It was read all over Christendom, and both men came to be honoured as saints. Woodward and Mattingly's translation (1914), with the introduction as chapter 0 and then forty chapters: `!verse Barlaam 12`.
+
 ## 2026-12-23 · Egeria's pilgrimage, Berossus and Callimachus
 - ✝️ **New: the *Pilgrimage of Egeria*.** A woman pilgrim's letters home from the Holy Land around AD 381-384: her climb of Sinai, the sites of the Exodus, Edessa, and then the most detailed early account of how the church in Jerusalem worshipped through the day and through Holy Week. McClure and Feltoe's translation (1919), a chapter for each of their section headings: `!verse Egeria 2` for the ascent of Sinai, `!verse Egeria 29` for Holy Week.
 - 🏛️ **New: Cory's *Ancient Fragments* (1832).** The scraps of lost ancient historians that survive only as quotations: Berossus the Babylonian priest on the creation and the Flood, Sanchoniatho on the Phoenician gods, Megasthenes, the Chaldaean Oracles, Orphic and Pythagorean fragments. Try `!verse Berossus 2:1` for Berossus' Flood story.

@@ -1347,6 +1347,8 @@ BOOKS_TREE = [
             ]),
             ("Rufinus", ["Apology (Rufinus)","Commentary on the Apostles' Creed","Prefaces and Other Works"]),
             ("Egeria", ["Pilgrimage of Egeria"]),
+            ("Mark the Deacon", ["Life of Porphyry"]),
+            ("John of Damascus (attributed)", ["Barlaam and Ioasaph"]),
             ("Augustine of Hippo", [
                 "Confessions","City of God","On the Trinity","Enchiridion",
                 "On Christian Doctrine","On Nature and Grace",
