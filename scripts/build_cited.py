@@ -188,6 +188,131 @@ def cicero() -> None:
          {"Tusculan Disputations": to(tusc), "On the Nature of the Gods": to(natd)})
 
 
+def cicero_finibus() -> None:
+    """Yonge's translation (1875, Gutenberg 29247) of On the Chief Good and Evil (De finibus) and the Academic Questions
+    (the surviving first book of the second edition and the second book of the first, "Lucullus"): book.chapter by the
+    translation's chapter numbers. The introductions and notes are left out (the Tusculans in the same volume are in
+    already, from Gutenberg 14988)."""
+    from build_world_texts import gutenberg
+    t = gutenberg(29247)
+    t = re.sub(r"\(\d+\)", "", t[:t.find("THE TUSCULAN DISPUTATIONS.", t.find("A TREATISE ON THE CHIEF GOOD"))])
+    for w, r in zip(["First", "Second", "Third", "Fourth", "Fifth"], ["I", "II", "III", "IV", "V"]):
+        t = t.replace(f"{w} Book Of The Treatise On The Chief Good And Evil.", f"BOOK {r}.")
+        t = t.replace(f"{w.upper()} BOOK OF THE ACADEMIC QUESTIONS.", f"BOOK {r}.")
+    fin_at = t.find("A TREATISE ON THE CHIEF GOOD AND EVIL.")
+    acad = _books_chapters(t[t.find("BOOK I.", t.find("INTRODUCTION.")):fin_at])
+    fin = _books_chapters(t[t.find("BOOK I.", fin_at):])
+    for k in acad:                                   # (the first book breaks off: Yonge's note says so)
+        acad[k] = [p for p in acad[k] if p != "*The rest of this Book is lost.*"]
+    expect(len({k.split(".")[0] for k in acad}) == 2 and len({k.split(".")[0] for k in fin}) == 5, "Cicero: books")
+    counts = [sum(k.startswith(f"{b}.") for k in fin) for b in range(1, 6)]
+    expect(counts == [21, 35, 22, 28, 32], f"De finibus: {counts} chapters")         # (the Latin's chapters)
+    to = lambda ch: {c: {str(i): v for i, v in enumerate(vs, 1)} for c, vs in ch.items()}
+    save("classical/cicero_finibus.json", "trans. C. D. Yonge (1875)",
+         {"On the Chief Good and Evil": to(fin), "Academic Questions": to(acad)})
+
+
+def records_of_the_past() -> None:
+    """Records of the Past, 2nd series, ed. A. H. Sayce (1888-1890), vols. I-IV (sacred-texts' transcription):
+    Assyrian, Babylonian, Sumerian and Egyptian texts in translation (the Babylonian chronicles, Uru-Kagina, the Tell
+    el-Amarna letters, Ptah-hotep...), with the translators' introductions. One book a volume, chapter = the printed page
+    (as the volumes are cited, "RP² iii 61"), a paragraph a verse, headings in italics; the footnotes and front matter
+    are left out."""
+    import html as _html
+    books = {}
+    for vol in (1, 2, 3, 4):
+        base = f"https://archive.sacred-texts.com/ane/rp/rp20{vol}/"
+        idx = _get(base + "index.htm", f"rp{vol}")
+        pages = sorted(set(re.findall(rf'href="(rp20{vol}(\d\d)\.htm)"', idx)), key=lambda x: int(x[1]))
+        chapters, page, pending = {}, None, []
+        for fname, num in pages:
+            t = _get(base + fname, f"rp{vol}")
+            body = re.sub(r"^\s*<hr\s*/?>", "", t[t.find("</p>", t.find("tease.jpg")) + 4:])
+            body = re.split(r'(?i)<hr\s*/?>|<h3[^>]*>\s*Footnotes', body)[0]
+            if re.search(r"(?i)<title>[^<]*(Title Page|Preface|Contents|Transliteration|Calendar|Equivalents|"
+                         r"Advertisements|Errata|Kings of|List of Kings|Table of the)", t):
+                continue
+            body = re.sub(r'(?is)<a href="#fn_\d+">.*?</a>', "", body)
+            body = re.sub(r"(?is)<tr\b.*?</tr>", lambda m: "<p>" + " ".join(                 # (a table row: a line)
+                re.sub(r"(?is)</?p\b[^>]*>", " ", c) for c in re.findall(r"(?is)<td\b[^>]*>(.*?)</td>", m.group())) + "</p>", body)
+            for m in re.finditer(r'(?is)<a name="page_(\d+)">|<(h\d|p)\b[^>]*>(.*?)</\2>', body):
+                if m.group(1):
+                    page = m.group(1)
+                    continue
+                inner = re.sub(r'(?is)<a name="page_(\d+)">.*?</a>', "", m.group(3))
+                pm = re.search(r'<a name="page_(\d+)">', m.group(3))
+                s = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", "", inner))).strip()
+                s = re.sub(r"^p\. \d+\s*", "", s)
+                if pm:
+                    page = pm.group(1)
+                if not s or re.fullmatch(r"[_\-—\s*.]+", s) or page is None:
+                    continue
+                if m.group(2).lower().startswith("h"):
+                    letters = re.findall(r"[A-Za-z]", s)
+                    if letters and sum(c.isupper() for c in letters) > 0.7 * len(letters):
+                        s = re.sub(r"\b(Of|The|And|In|To|From|At|On|By|For|A|An)\b", lambda w: w.group().lower(),
+                                   s.title()).replace("’S ", "’s ").replace("'S ", "'s ")
+                        s = re.sub(r"\b[IVXLivxl]{2,}\b", lambda w: w.group().upper(), s[:1].upper() + s[1:])
+                    pending.append(f"*{s.strip(' .')}*")
+                    continue
+                if s.startswith("[paragraph continues]"):
+                    s = s[len("[paragraph continues]"):].strip()
+                    prev = chapters.get(page) or chapters.get(str(int(page) - 1)) or []
+                    if prev and not pending:
+                        prev[-1] += " " + s
+                        continue
+                chapters.setdefault(page, []).append("\n".join(pending + [s]))
+                pending = []
+        books[f"Records of the Past {roman_out(vol)}"] = {
+            c: {str(i): v for i, v in enumerate(vs, 1)} for c, vs in sorted(chapters.items(), key=lambda x: int(x[0]))}
+    for name, ch in books.items():
+        expect(len(ch) > 100, f"{name}: {len(ch)} pages")
+    save("ancient_near_east/records_of_the_past.json", "ed. A. H. Sayce, Records of the Past, 2nd series (1888-1890)",
+         books)
+
+
+def roman_out(n: int) -> str:
+    return ["", "I", "II", "III", "IV", "V", "VI"][n]
+
+
+def edessa() -> None:
+    """Two Syriac works from tertullian.org (Roger Pearse's transcriptions): the Doctrine of Addai (Phillips, 1876), a
+    paragraph a verse, Phillips's pages of the Syriac left out; and the Chronicle of Edessa (B. H. Cowper, Journal of
+    Sacred Literature 1864), verse = the chronicle's numbered entry, with any paragraphs that follow an entry kept in it.
+    Notes left out."""
+    blocks = [(k, s.strip()) for k, s in _blocks(_tert_clean(_tertullian("addai_2_text.htm")))]
+    start = next(i for i, (k, s) in enumerate(blocks) if s.startswith("THE letter of king Abgar"))
+    end = next(i for i, (k, s) in enumerate(blocks) if i > start and re.match(r"1\.\s", s))
+    addai = []
+    for k, s in blocks[start:end]:
+        s = re.sub(r"\s?\|\d+\s?", " ", s)
+        s = re.sub(r"(?<=[A-Za-z.,;:!?\"'’)])\d+\b", "", s)                # (note numbers)
+        s = re.sub(r"\s+", " ", s).strip()
+        if s and not re.fullmatch(r"[-\s]+", s) and not s.startswith("[Footnotes"):
+            addai.append(s)
+    blocks = [(k, s.strip()) for k, s in _blocks(_tert_clean(_tertullian("chronicle_of_edessa.htm")))]
+    start = next(i for i, (k, s) in enumerate(blocks) if s == "[Translation.]") + 1
+    chron, n = {}, 0
+    for k, s in blocks[start:]:
+        s = re.sub(r"\s?\|\d+\s?", " ", s)
+        m = re.match(r"(\d+)\.\s+", s)
+        if m and int(m.group(1)) == n + 1:
+            n += 1
+            s = s[m.end():]
+            chron[str(n)] = []
+        elif m:                                                          # (the notes: numbering starts again)
+            break
+        s = re.sub(r"(?<=[A-Za-z.,;:!?\"'’)])\d+\b", "", s).strip()
+        if n and s:
+            chron[str(n)].append(s)
+    expect(n > 100, f"Chronicle of Edessa: {n} entries")
+    expect(len(addai) > 60, f"Doctrine of Addai: {len(addai)} paragraphs")
+    save("patristics/edessa.json", "trans. George Phillips (1876); B. H. Cowper (1864)",
+         {"Doctrine of Addai": {"1": {str(i): v for i, v in enumerate(addai, 1)}},
+          "Chronicle of Edessa": {"1": {k: "\n".join(v) for k, v in chron.items()}}},
+         {"Doctrine of Addai": "trans. George Phillips (1876)", "Chronicle of Edessa": "trans. B. H. Cowper (1864)"})
+
+
 def theocritus() -> None:
     """Andrew Lang's prose translation (1880, Gutenberg 4775): Idylls I-XXX, a speech or paragraph a verse, each led by
     Lang's italic summary. Bion, Moschus and the epigrams in the same volume are left out."""
@@ -639,7 +764,7 @@ def barlaam() -> None:
          {"Barlaam and Ioasaph": chapters})
 
 
-STEPS = {"porphyry": porphyry, "barlaam": barlaam, "callimachus": callimachus, "egeria": egeria, "cory": cory, "praeparatio": praeparatio, "zachariah": zachariah, "onomasticon": onomasticon, "cicero": cicero, "theocritus": theocritus,
+STEPS = {"rp": records_of_the_past, "edessa": edessa, "cicero_finibus": cicero_finibus, "porphyry": porphyry, "barlaam": barlaam, "callimachus": callimachus, "egeria": egeria, "cory": cory, "praeparatio": praeparatio, "zachariah": zachariah, "onomasticon": onomasticon, "cicero": cicero, "theocritus": theocritus,
          "aristophanes": aristophanes, "romances": romances, "ptahhotep": ptahhotep}
 
 if __name__ == "__main__":

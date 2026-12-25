@@ -1210,6 +1210,8 @@ ALIASES: dict[str, str] = {
     "zachariah rhetor": "Syriac Chronicle (Zachariah of Mitylene)", "pseudo-zachariah": "Syriac Chronicle (Zachariah of Mitylene)",
     "ps-zacharias rhetor": "Syriac Chronicle (Zachariah of Mitylene)", "syriac chronicle": "Syriac Chronicle (Zachariah of Mitylene)",
     "onomasticon eusebius": "Onomasticon", "eusebius onomasticon": "Onomasticon",
+    "de finibus": "On the Chief Good and Evil", "finibus": "On the Chief Good and Evil", "de fin": "On the Chief Good and Evil",
+    "on ends": "On the Chief Good and Evil", "academica": "Academic Questions", "acad": "Academic Questions",
     "tusculans": "Tusculan Disputations", "tusculan disputations": "Tusculan Disputations", "tusc": "Tusculan Disputations",
     "nature of the gods": "On the Nature of the Gods", "de natura deorum": "On the Nature of the Gods",
     "theocritus": "Idylls (Theocritus)", "idylls of theocritus": "Idylls (Theocritus)",
@@ -1218,7 +1220,11 @@ ALIASES: dict[str, str] = {
     "heliodorus": "Ethiopics", "aethiopica": "Ethiopics", "ethiopian story": "Ethiopics", "theagenes and chariclea": "Ethiopics",
     "longus": "Daphnis and Chloe", "achilles tatius": "Clitophon and Leucippe", "leucippe and clitophon": "Clitophon and Leucippe",
     "ptahhotep": "The Instruction of Ptah-hotep", "ptah-hotep": "The Instruction of Ptah-hotep",
-    "instruction of ptahhotep": "The Instruction of Ptah-hotep", "kagemni": "The Instruction of Ke'gemni",
+    "instruction of ptahhotep": "The Instruction of Ptah-hotep",
+    "records of the past 1": "Records of the Past I", "records of the past 2": "Records of the Past II",
+    "records of the past 3": "Records of the Past III", "records of the past 4": "Records of the Past IV",
+    "rp i": "Records of the Past I", "rp ii": "Records of the Past II", "rp iii": "Records of the Past III",
+    "rp iv": "Records of the Past IV", "kagemni": "The Instruction of Ke'gemni",
     "kegemni": "The Instruction of Ke'gemni", "amenemhet": "The Instruction of Amenemhe'et",
     "instruction of amenemhat": "The Instruction of Amenemhe'et",
     "disticha catonis": "Distichs of Cato", "dicta catonis": "Distichs of Cato", "distichs": "Distichs of Cato",
@@ -1754,7 +1760,7 @@ ALIASES: dict[str, str] = {
     "liturgy of james": "Liturgy of St. James", "liturgy of st james": "Liturgy of St. James",
     "liturgy of mark": "Liturgy of St. Mark", "liturgy of st mark": "Liturgy of St. Mark",
     "addai and mari": "Liturgy of Addai and Mari", "anaphora of addai and mari": "Liturgy of Addai and Mari",
-    "doctrine of addai": "The Teaching of Addaeus the Apostle", "teaching of addai": "The Teaching of Addaeus the Apostle",
+    "doctrine of addai": "Doctrine of Addai", "addai": "Doctrine of Addai", "chronicle of edessa": "Chronicle of Edessa", "chronicon edessenum": "Chronicle of Edessa", "teaching of addai": "The Teaching of Addaeus the Apostle",
     "mara bar serapion": "Letter of Mara, Son of Serapion", "letter of mara bar serapion": "Letter of Mara, Son of Serapion",
     "testament of abraham": "The Testament of Abraham: First Version",
     "nativity hymns": "Hymns on the Nativity", "epiphany hymns": "Hymns for the Feast of the Epiphany",
@@ -2792,6 +2798,7 @@ class ScriptureLookup:
                 "greek_anthology.json",          # Paton's Loeb
                 "solinus.json",                  # Apps, 2011
                 "cicero_philosophy.json",        # Yonge (scripts/build_cited.py)
+            "cicero_finibus.json",           # Yonge (scripts/build_cited.py)
                 "theocritus.json",               # Lang (scripts/build_cited.py)
                 "aristophanes_more.json",        # Athenian Society, 1912 (scripts/build_cited.py)
                 "greek_romances.json",           # Bohn, 1855 (scripts/build_cited.py)
@@ -2976,6 +2983,7 @@ class ScriptureLookup:
                 "ptahhotep.json",                # Gunn, 1906 (scripts/build_cited.py)
                 "book_of_two_ways.json",
                 "story_of_ahikar.json",
+                "records_of_the_past.json",      # Sayce, 2nd series, 1888-1890 (scripts/build_cited.py)
             ],
             "dharmic": [
                 "rig_veda.json",
@@ -3070,6 +3078,7 @@ class ScriptureLookup:
                 "eusebius_of_caesarea.json",
                 "praeparatio_evangelica.json",   # Gifford, 1903 (scripts/build_cited.py)
                 "egeria.json",                   # McClure and Feltoe, 1919 (scripts/build_cited.py)
+            "edessa.json",                   # Phillips; Cowper (scripts/build_cited.py)
             "life_of_porphyry.json",         # Hill, 1913 (scripts/build_cited.py)
             "barlaam_and_ioasaph.json",      # Woodward and Mattingly, 1914 (scripts/build_cited.py)
                 "evagrius_scholasticus.json",

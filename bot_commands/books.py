@@ -780,7 +780,8 @@ BOOKS_TREE = [
                 "Firmus, Saturninus, Proculus and Bonosus", "Carus, Carinus and Numerian")]),
         ]),
         ("Philosophy", [
-            ("Cicero", ["On Old Age", "Scipio's Dream", "Tusculan Disputations", "On the Nature of the Gods"]),
+            ("Cicero", ["On Old Age", "Scipio's Dream", "Tusculan Disputations", "On the Nature of the Gods",
+                        "On the Chief Good and Evil", "Academic Questions"]),
             ("Seneca", [
                 "Moral Letters to Lucilius", "On Providence", "On the Firmness of the Wise Man", "On Anger",
                 "To Marcia, On Consolation", "On the Happy Life", "On Leisure", "On Peace of Mind",
@@ -1145,6 +1146,9 @@ BOOKS_TREE = [
         ("Aramaic / Syriac", [
             "The Story of Ahikar",
         ]),
+        ("Records of the Past (Sayce, 1888-1890)", [
+            "Records of the Past I", "Records of the Past II", "Records of the Past III", "Records of the Past IV",
+        ]),
         ("Pre-Islamic Arabic", [
             # (by the books' own names: display labels here weren't counted as listing them, so the same seven
             # odes were shelved a second time under "Also in the library")
@@ -1375,6 +1379,7 @@ BOOKS_TREE = [
             ("Bardesanes", ["The Book of the Laws of Various Countries"]),
             ("Ancient Syriac Documents", [
                 "The Teaching of Addaeus the Apostle","Extracts Concerning Abgar the King and Addaeus the Apostle",
+                "Doctrine of Addai","Chronicle of Edessa",
                 "The Story Concerning the King of Edessa","The Teaching of the Apostles",
                 "The Teaching of Simon Cephas in the City of Rome","Acts of Sharbil","Martyrdom of Barsamya",
                 "Martyrdom of Habib the Deacon","Martyrdom of Shamuna, Guria and Habib",
