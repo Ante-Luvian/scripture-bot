@@ -381,6 +381,17 @@ ALIASES: dict[str, str] = {
     "stobaean hermetica": "Hermetic Excerpts from Stobaeus", "stobaeus hermetica": "Hermetic Excerpts from Stobaeus",
     "hermetic excerpts": "Hermetic Excerpts from Stobaeus", "excerpts of stobaeus": "Hermetic Excerpts from Stobaeus",
     "stobaei hermetica": "Hermetic Excerpts from Stobaeus",
+    "censorinus": "De Die Natali", "de die natali": "De Die Natali", "the birthday book": "De Die Natali",
+    "nicomachus": "Introduction to Arithmetic", "introduction to arithmetic": "Introduction to Arithmetic",
+    "arithmetic introduction": "Introduction to Arithmetic", "arith intr": "Introduction to Arithmetic",
+    "nicomachus arithmetic": "Introduction to Arithmetic",
+    "on the sublime": "On the Sublime", "longinus": "On the Sublime", "de sublimitate": "On the Sublime",
+    "peri hypsous": "On the Sublime", "sublime": "On the Sublime",
+    "life of polycarp": "Life of Polycarp", "pionius": "Life of Polycarp", "vita polycarpi": "Life of Polycarp",
+    "history of the patriarchs of alexandria": "History of the Patriarchs of Alexandria",
+    "history of the patriarchs": "History of the Patriarchs of Alexandria",
+    "hist patr alex": "History of the Patriarchs of Alexandria",
+    "severus of al ashmunein": "History of the Patriarchs of Alexandria",
     "singer": "Standard Prayer Book", "singer prayer book": "Standard Prayer Book",
     "authorised daily prayer book": "Standard Prayer Book", "authorized daily prayer book": "Standard Prayer Book",
     "daily prayer book": "Standard Prayer Book", "siddur": "Standard Prayer Book", "spb": "Standard Prayer Book",
@@ -835,6 +846,9 @@ ALIASES: dict[str, str] = {
     "history of joseph the carpenter": "The History of Joseph the Carpenter",
     "infancy gospel of thomas": "Gospel of Thomas: First Greek Form", "infancy thomas": "Gospel of Thomas: First Greek Form",
     "arabic infancy gospel": "The Arabic Gospel of the Infancy of the Saviour",
+    "history of the blessed virgin mary": "History of the Blessed Virgin Mary", "history of the virgin": "History of the Blessed Virgin Mary",
+    "history of the virgin mary": "History of the Blessed Virgin Mary", "syriac history of the virgin": "History of the Blessed Virgin Mary",
+    "hist virg": "History of the Blessed Virgin Mary", "budge history of the virgin": "History of the Blessed Virgin Mary",
     "acts of pilate": "Acts of Pilate: First Greek Form", "gospel of nicodemus": "Acts of Pilate: First Greek Form",
     "nicodemus": "Acts of Pilate: First Greek Form",
     "descent into hell": "Descent of Christ into Hell: Greek Form",
@@ -2704,7 +2718,8 @@ class ScriptureLookup:
                              "james_apocrypha_more.json",     # (scripts/build_pseudepigrapha.py)
                              "gospel_fragments.json",         # (scripts/build_early_christian.py)
                              "agrapha.json",                  # (scripts/build_agrapha.py, from the library's own texts)
-                             "coptic_apocrypha.json"],        # Budge, 1913 (scripts/build_religious_more.py)
+                             "coptic_apocrypha.json",         # Budge, 1913 (scripts/build_religious_more.py)
+                             "history_of_the_virgin.json"],   # Budge, 1899 (scripts/build_cited.py)
             "apostolic_fathers": [
                 "1_clement.json",
                 "2_clement.json",
@@ -2741,6 +2756,9 @@ class ScriptureLookup:
                 "emerald_tablet.json",
                 "asclepius.json",
                 "stobaean_hermetica.json",       # Mead, 1906 (scripts/build_cited.py)
+                "censorinus.json",               # Maude, 1900 (scripts/build_cited.py)
+                "nicomachus_arithmetic.json",    # D'Ooge, 1926 (scripts/build_cited.py)
+                "longinus_sublime.json",         # Havell, 1890 (scripts/build_cited.py)
                 "chaldaean_oracles.json",
                 "hesiod_theogony.json",
                 "vivec_sermons.json",
@@ -3088,6 +3106,8 @@ class ScriptureLookup:
                 "egeria.json",                   # McClure and Feltoe, 1919 (scripts/build_cited.py)
             "edessa.json",                   # Phillips; Cowper (scripts/build_cited.py)
             "life_of_porphyry.json",         # Hill, 1913 (scripts/build_cited.py)
+            "pionius_life_of_polycarp.json", # Lightfoot, 1889 (scripts/build_cited.py)
+            "history_of_the_patriarchs.json",  # Evetts, 1904-1915 (scripts/build_cited.py)
             "barlaam_and_ioasaph.json",      # Woodward and Mattingly, 1914 (scripts/build_cited.py)
                 "evagrius_scholasticus.json",
                 "gildas.json",

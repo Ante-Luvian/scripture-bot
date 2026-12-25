@@ -23,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from build_religious_more import _blocks, _tertullian, save  # noqa: E402
+from build_religious_more import _blocks, _tertullian, heading_case, save  # noqa: E402
 from build_world_texts import expect, roman  # noqa: E402
 
 
@@ -879,7 +879,360 @@ def barlaam() -> None:
          {"Barlaam and Ioasaph": chapters})
 
 
-STEPS = {"singer": singer, "stobaeus": stobaean_hermetica, "rp": records_of_the_past, "edessa": edessa, "cicero_finibus": cicero_finibus, "porphyry": porphyry, "barlaam": barlaam, "callimachus": callimachus, "egeria": egeria, "cory": cory, "praeparatio": praeparatio, "zachariah": zachariah, "onomasticon": onomasticon, "cicero": cicero, "theocritus": theocritus,
+def censorinus() -> None:
+    """Censorinus, De Die Natali, trans. William Maude (New York, 1900; elfinspell.com's transcription). Maude
+    translates only chapters 12-24 (music, the music of the spheres, the stages of life, the great year, the calendar,
+    the day); he numbers them I-XIII with the Latin chapter in brackets, and the Latin numbering, by which Censorinus is
+    cited ("De Die Natali, 18"), is kept here. A paragraph a verse; Maude's footnotes left out."""
+    import html as _html
+    base = "https://elfinspell.com/ClassicalTexts/Maude/Censorinus/"
+    chapters = {}
+    for fname in ("DeDieNatale-Part1.html", "DeDieNatale-Part2.html"):
+        t = _get(base + fname, "censorinus")
+        body = re.split(r"(?i)<H2>\s*FOOTNOTES", t)[0]
+        body = re.sub(r'(?is)<A name="topref\d+"[^>]*>.*?</A>|<SPAN CLASS="pagenum">.*?</SPAN>', "", body)
+        parts = re.split(r'(?i)<H2><A NAME="chap(\d+)"></A>', body)
+        for k in range(1, len(parts), 2):     # (Maude's chapter n is the Latin n + 11; the transcription's
+            head, _, rest = parts[k + 1].partition("</H2>")   # bracketed numbers slip at IX and X)
+            n = int(parts[k]) + 11
+            title = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", head.split("(", 1)[1].split(")", 1)[1])))
+            title = re.sub(r"(?<!^)\b(Of|The)\b", lambda w: w.group().lower(), title.strip(" .").title())
+            paras = []
+            for p in re.findall(r"(?is)<P>(.*?)</P>", rest):
+                s = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", "", p))).replace("\xa0", " ").strip()
+                if s:
+                    paras.append(s.replace("Thisis why", "This is why"))
+            paras[0] = f"*{title}*\n" + paras[0]
+            chapters[str(n)] = {str(i): v for i, v in enumerate(paras, 1)}
+    expect(list(chapters) == [str(k) for k in range(12, 25)], f"Censorinus: {list(chapters)}")
+    save("classical/censorinus.json", "trans. William Maude (1900)", {"De Die Natali": chapters})
+
+
+def nicomachus() -> None:
+    """Nicomachus of Gerasa, Introduction to Arithmetic, trans. Martin Luther D'Ooge (University of Michigan Studies,
+    1926; archive.org nicomachus-introduction-to-arithmetic, OCR): the translation's two books, chapter "book.chapter"
+    as the work is cited ("Arith. Intr. 1.6"), a paragraph a verse (the OCR keeps too few of D'Ooge's margin section
+    numbers to number by them). The footnotes (set in smaller type: longer lines, a note mark first), running heads and
+    note marks are left out; the number tables, which the OCR scrambles, are marked "[Table not reproduced.]"."""
+    t = _ia("nicomachus-introduction-to-arithmetic")
+    a = t.index("\nBOOK I \n", t.index("TRANSLATION OF THE INTRODUCTION TO ARITHMETIC"))
+    b = re.compile(r"\nPART I\S* \n").search(t, a).start()       # (Part III: the notes and glossary)
+    head = re.compile(r"(?:\S{1,4} )?NICOMACHUS OF GERASA|TRANSLATION: BOOK I+ \S+|\S{3}|.*(?:Original from|Digitized by|"
+                      r"OF MICHIGAN|by Google|GOORTE).*|.{0,3}")
+    note = re.compile(r"(?:\d{1,2} ?|[?!*'‘’\"]+ ?)(?=[A-Z(‘'\"*+])|1 rots dws|The reference is to Homer")
+    chapters, book, chap = {}, 0, None
+    for i, piece in enumerate(re.split(r"\n(BOOK I+|CHAPTER [IVXL]+) \n", t[a - 1:b])[1:]):
+        if i % 2 == 0:
+            if piece.startswith("BOOK"):
+                book, chap = piece.count("I"), None
+            else:
+                chap = f"{book}.{roman(piece.split()[1])}"
+            continue
+        if chap is None:
+            continue
+        paras_out, in_notes = [], False
+        for p in re.split(r"\n\s*\n", piece):
+            lines = [re.sub(r"\s+", " ", x).strip() for x in p.split("\n") if x.strip()]
+            lines = [x for x in lines if not re.fullmatch(r".{0,3}|[^a-z]{0,6}", x)]      # (specks)
+            if not lines:
+                continue
+            if any(head.fullmatch(x) for x in lines):
+                in_notes = False            # (a page break: running head, page number, library stamp)
+                continue
+            text = " ".join(lines)
+            if re.search(r"^1 rots dws|The reference is to Homer|^Lam!$", text) \
+                    or (note.match(lines[0]) and (max(map(len, lines)) > 80 or len(text) < 70)) \
+                    or sum(len(x) > 80 for x in lines) * 2 > len(lines):
+                in_notes = True             # (the footnotes, to the page's foot)
+            if in_notes:
+                continue
+            lines[0] = re.sub(r"^\d{1,2} (?=[A-Z‘])", "", lines[0])                 # (section numbers)
+            lines = [re.sub(r"(?<=[a-z,;:.’)]) \d{1,2}$", "", x) for x in lines]
+            s = re.sub(r"(\w)- (\w)", r"\1\2", " ".join(lines))
+            s = re.sub(r" ' (?=\w)| \* (?=\w)|(?<=[a-z,])[?!*'‘] (?=[a-z])", " ", s)  # (note marks)
+            s = re.sub(r"(?<=[a-z,;])[?!*'](?= )", "", s)
+            s = re.sub(r"\s?\*?[®°]+|(?<=\w)\*(?=\W)", "", s)
+            q = []                           # (a ” with no “ open before it is a note mark)
+            for ch in s:
+                if ch == "”" and q.count("“") <= q.count("”"):
+                    continue
+                q.append(ch)
+            s = re.sub(r"\s+", " ", "".join(q)).strip()
+            s = re.sub(r"(?<=[.,;:’])[*?!]+(?=\s|$)|(?<=\w)[*!]+(?=[\s’,.;:])| [?!*] (?=[a-z])", lambda m: " " if
+                       m.group().startswith(" ") else "", s)
+            s = re.sub(r" [?!*] (?=[A-Z])", ". " if False else " ", s).replace(" ,", ",")
+            toks = s.split()
+            words = [w for w in toks if re.fullmatch(r"[‘“(]*[A-Za-z][a-z’'\-]*[a-z]?[’”),.;:?!]*", w)]
+            if len(toks) > 6 and len(words) < 0.6 * len(toks):
+                s = "[Table not reproduced.]"   # (the number tables, which the OCR scrambles)
+            if paras_out and (s[:1].islower() or not re.search(r"[.!?:’”)]$", paras_out[-1])):
+                paras_out[-1] += " " + s    # (a paragraph cut by a page break)
+            else:
+                paras_out.append(s)
+        fixed = []
+        for s in paras_out:                 # (notes the page layout ran into the text, read against the scan)
+            s = re.sub(r",? 1 xal edOds.*?is omitted by Codex G\.", ",", s)
+            s = s.replace("[Table not reproduced.] [Table not reproduced.] OF, ; mei (sm+5™) = 6m, ", "")
+            s = re.sub(r"Pyramids numerically represented : .*?Third Pyramid ", "[Figure not reproduced.] ", s)
+            s = re.sub(r" a_a—5b The harmonic proportion is .*?extremes and differences respectively\.", "", s)
+            s = re.sub(r"^10 ©0\. |^! See I\. 19\. 2 and the note.*$", "", s)
+            s = re.sub(r"(?<=[a-z.,])\"(?= )|(?<=[a-z.])!'(?= )", "", s)
+            s = re.sub(r"\bI(?=\d)|(?<=\d)I\b", "1", s)            # (figures the OCR misread)
+            s = re.sub(r"\b(?:ro|Io)\b", "10", s)
+            s = re.sub(r"(?<=[\d,] )g\b|\bg(?=[,:;.]? ?\d)", "9", s)
+            s = re.sub(r"(\d)(or|and|is)\b", r"\1 \2", s)
+            s = re.sub(r"\b6?1s\b", lambda m: "6 is" if m.group().startswith("6") else "is", s)
+            for k, v in {"1m": "in", "1f": "if", "0n": "on", "1o": "10", "9g": "9", "4g": "49", "Is": "is"}.items():
+                s = re.sub(rf"(?<=[\w,] ){k}\b" if k == "Is" else rf"\b{k}\b", v, s)
+            s = re.sub(r"^(?:9o|t) (?=[A-Z])| \| | l4o \+10 = 2% 25\.", " ", s).replace("Buton", "But on")
+            s = re.sub(r"(\[Table not reproduced\.\] )+\[Table not reproduced\.\]", "[Table not reproduced.]", s)
+            if s.strip():
+                fixed.append(s.strip())
+        chapters[chap] = {str(k): v for k, v in enumerate(fixed, 1)}
+    want = [f"1.{i}" for i in range(1, 24)] + [f"2.{i}" for i in range(1, 30)]
+    expect(list(chapters) == want, f"Nicomachus: {list(chapters)}")
+    save("classical/nicomachus_arithmetic.json", "trans. Martin Luther D'Ooge (1926)",
+         {"Introduction to Arithmetic": chapters})
+
+
+def pionius() -> None:
+    """Pionius, Life of Polycarp, trans. J. B. Lightfoot, The Apostolic Fathers II.3 (1889; tertullian.org): the 32
+    chapters, a paragraph a verse."""
+    t = _get("https://www.tertullian.org/fathers/pionius_life_of_polycarp_01_text.htm", "tertullian")
+    t = t[t.find("<hr>") + 4:]
+    t = t[:re.search(r"(?i)<hr>\s*<p align=\"center\">\s*<a href", t).start()]
+    t = re.sub(r"(?is)<a name=\"p\d+\">\s*<span class=\"?pb\"?>\|\d+</span>\s*</a>", " ", t)
+    t = re.sub(r"(?is)<a href=\"#\d+\">\s*<sup>.*?</sup>\s*</a>", "", t)
+    chapters = {}
+    parts = re.split(r'(?i)<SPAN class="chapterno"><A NAME="C(\d+)"></A>\d+\.</SPAN>', t)
+    for k in range(1, len(parts), 2):
+        paras = [s for kind, s in _blocks("<p>" + parts[k + 1]) if kind == "p"]
+        chapters[parts[k]] = {str(i): s.strip() for i, s in enumerate(paras, 1)}
+    expect(list(chapters) == [str(i) for i in range(1, len(chapters) + 1)] and len(chapters) >= 30,
+           f"Pionius: {list(chapters)}")
+    save("patristics/pionius_life_of_polycarp.json", "trans. J. B. Lightfoot (1889)", {"Life of Polycarp": chapters})
+
+
+_ORDN = ("first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth "
+         "fifteenth sixteenth seventeenth eighteenth nineteenth twentieth").split()
+_ORDN += [""] * 9 + ["thirtieth"] + [""] * 9 + ["fortieth"] + [""] * 9 + ["fiftieth"]
+
+
+def patriarchs() -> None:
+    """Severus of al-Ashmunein (and continuators), History of the Patriarchs of the Coptic Church of Alexandria, trans.
+    B. Evetts, Patrologia Orientalis 1, 5, 10 (1904-1915; tertullian.org): St Mark to Joseph (849). Chapter = the
+    patriarch, numbered in order as the book has them (1 Mark ... ), the four prefaces and the Priesthood of Christ
+    as chapter 0; a paragraph a verse; each life's heading in italics. Evetts's footnotes left out."""
+    base = "https://www.tertullian.org/fathers/severus_hermopolis_hist_alex_patr_0{}_part{}.htm"
+    chapters, n, cur = {}, 0, []
+    chapters["0"] = cur
+    for k in range(1, 5):
+        t = _get(base.format(k, k), "tertullian")
+        t = t[t.rfind("<p", 0, t.find("CLASS=pb>")):]                  # (from the first page mark)
+        t = re.split(r'(?i)<p class="editorial">\[Footnotes|<hr>\s*<p align="center">\s*<a href', t)[0]
+        t = re.sub(r"(?is)<a href=\"#\d+\">\s*<sup>.*?</sup>\s*</a>", "", t)
+        t = re.sub(r"(?is)<a name=\"p\d+\">\s*<span class=\"?pb\"?>\|\d+</span>\s*</a>", " ", t)
+        t = re.sub(r'(?is)<p align="center">\s*<b>\s*(<a name="[^"]+">.*?)</p>',
+                   lambda m: "<h4>" + m.group(1) + "</h4>", t)
+        for kind, s in _blocks(t):
+            s = re.sub(r"\s+", " ", s).strip()
+            if not s or re.fullmatch(r"\|?\d+|[IVX]+", s):
+                continue
+            if kind == "h":
+                o = re.search(r"\b((?:twenty|thirty|forty|fifty)-)?(first|second|third|fourth|fifth|sixth|seventh|"
+                              r"eighth|ninth|tenth|eleventh|twelfth|thirteenth|fourteenth|fifteenth|sixteenth|"
+                              r"seventeenth|eighteenth|nineteenth|twentieth|thirtieth|fortieth|fiftieth) patriarch", s,
+                              re.I)
+                if o or (n == 0 and s.upper().startswith("CHAPTER I.")):
+                    m = 1
+                    if o:
+                        m = _ORDN.index(o.group(2).lower()) + 1
+                        if o.group(1):
+                            m += {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50}[o.group(1)[:-1].lower()]
+                    if m != n:
+                        n = m
+                        cur = chapters.setdefault(str(n), [])
+                head = re.sub(r"\b(Of|The|And|In|To|A|An|Upon)\b", lambda w: w.group().lower(), s.title()).strip(" .")
+                head = re.sub(r"(?i)\ba\. ?d\.|\b[ivx]{1,4}\b", lambda w: w.group().upper(), head[:1].upper() + head[1:])
+                head = re.sub(r"\s+([,.])", r"\1", head).replace("----", "—").replace("Agripp1Nus", "Agrippinus")
+                cur.append(f"*{head}*")
+                continue
+            if cur and re.fullmatch(r"\*.*\*", cur[-1]):
+                cur[-1] += "\n" + s
+            else:
+                cur.append(s)
+    expect(n > 50, f"Patriarchs: {n} lives")
+    save("patristics/history_of_the_patriarchs.json", "trans. B. Evetts (1904-1915)",
+         {"History of the Patriarchs of Alexandria": {c: {str(i): v for i, v in enumerate(vs, 1)}
+                                                     for c, vs in chapters.items() if vs}})
+
+
+def longinus() -> None:
+    """[Longinus], On the Sublime, trans. H. L. Havell (1890; Project Gutenberg 17957): the 44 chapters, verse = the
+    numbered section within each (the first section of a chapter is unnumbered in the print and is 1 here). Havell's
+    footnotes and note marks left out."""
+    t = _get("https://www.gutenberg.org/cache/epub/17957/pg17957.txt", "gutenberg").replace("\r", "")
+    a = t.index("\nI\n\n1\nThe treatise of Caecilius")
+    b = t.index("\nNOTES ON LONGINUS", a)
+    body = re.sub(r"(?s)\[Footnote[^\]]*?(?:\[[^\]]*\][^\]]*?)*\]", "", t[a:b])
+    body = re.sub(r"\[\d+\]", "", body)
+    body = re.sub(r"_([^_\n]+(?:\n[^_\n]+)?)_", r"*\1*", body)          # (italics)
+    body = re.sub(r"\+([^+]+)\+", r"*\1*", body)                         # (Havell's Greek, transliterated)
+    parts = re.split(r"\n([IVXL]+)\n", "\n" + body)
+    chapters = {}
+    for k in range(1, len(parts), 2):
+        n = roman(parts[k])
+        verses, cur = {}, "1"
+        for blk in re.split(r"\n\s*\n", parts[k + 1]):
+            m = re.match(r"\s*(\d+)\n", blk)
+            if m:
+                cur, blk = m.group(1), blk[m.end():]
+            s = re.sub(r"\s+", " ", blk).strip()
+            if not s or re.fullmatch(r"[*\s]+", s):
+                continue
+            verses[cur] = verses[cur] + "\n" + s if cur in verses else s
+        if n > 44:
+            break
+        chapters[str(n)] = verses
+    expect(list(chapters) == [str(i) for i in range(1, 45)], f"Longinus: {list(chapters)}")
+    save("classical/longinus_sublime.json", "trans. H. L. Havell (1890)", {"On the Sublime": chapters})
+
+
+def history_of_the_virgin() -> None:
+    """The (Syriac) History of the Blessed Virgin Mary, trans. E. A. Wallis Budge, Luzac's Semitic Text and
+    Translation Series V (1899; archive.org historyofblessed02budg, OCR): the translation from "By the might of our
+    Lord Jesus Christ we begin to write the History" to its end (Budge's pp. 3-168). Chapter = Budge's printed page, a
+    paragraph a verse (one cut by a page break split there, as the page is cited); each page's running head, which
+    Budge writes as a caption for the page, in italics before its first paragraph. Left out: the translator's preface
+    (printed in black-letter, which the OCR cannot read), the footnotes (set in a wider measure: longer lines), the
+    margin references to the Syriac pages, note marks, and a reader's pencillings in the scanned copy."""
+    t = _ia("historyofblessed02budg")
+    a = t.index("BY    THE     IMIGHT     OF     OUR     LORD")
+    b = t.index("Here    endeth    the   History", a)
+    t = t[a:b]
+    digit = str.maketrans({"l": "1", "I": "1", "i": "1", "O": "0", "o": "0", "g": "9", "y": "7", "S": "3"})
+
+    def is_head(s):
+        letters = re.findall(r"[A-Za-z]", s)
+        return len(letters) >= 6 and sum(c.isupper() for c in letters) > 0.85 * len(letters)
+
+    def num_of(x):
+        x = (x or "").replace(" ", "").translate(digit)
+        return int(x) if x.isdigit() else None
+
+    note_line = re.compile(r"(?:[\d^'*‘’\"tTI.,;:\-]{1,3}\s*)?(?:See |Gr\.|In the |The Greek|There is no|Literally|Read |Syr\.|Pseudo-Matthew|Protevang|I\.\s?e\.|Cf\.|Lit\.)|[\d^*'’]{1,2}\s+[A-Z]")
+    note_any = re.compile(r"\^\s*See |\bVar\. |\by\.a[lt]\b|\[j|\bIn B the text")
+    pages, page, cur_head, num_set, in_notes = {}, 3, "", False, False
+    lines = [re.sub(r"\s+", " ", x).strip() for x in t.split("\n")]
+    # the opening title, "By the might of our Lord Jesus Christ we begin to write the History...", is page 3's head
+    k = 0
+    while k < len(lines) and (not lines[k] or is_head(lines[k])):
+        k += 1
+    cur_head = heading_case(re.sub(r"\s*Page 3|\*", "", " ".join(x for x in lines[:k] if x)).replace("IMIGHT", "MIGHT").strip(" ."))
+    blocks, blk = [], []
+    for x in lines[k:] + [""]:
+        if re.fullmatch(r"[\dIlO ]{1,5}", x) and num_of(x) is not None or is_head(x):
+            if blk:
+                blocks.append(blk)
+            blocks.append(("EVENT", x))
+            blk = []
+        elif not x:
+            if blk:
+                blocks.append(blk)
+            blk = []
+        else:
+            blk.append(x)
+    for blk in blocks:
+        if isinstance(blk, tuple):
+            x = blk[1]
+            in_notes = False
+            if not is_head(x):                       # (a page number by itself)
+                n = num_of(x)
+                if n == page + 1:
+                    page, num_set = n, True
+                continue
+            if num_set:
+                num_set = False
+            else:
+                page += 1
+            m = re.match(r"(\S{1,3}(?: \S)?) (?=[A-Z])", x)
+            m2 = re.search(r" (\S{1,2}(?: \S{1,2})?)$", x)
+            for g in (m.group(1) if m else None, m2.group(1) if m2 else None):
+                n = num_of(g)
+                if n is not None and abs(n - page) <= 2:
+                    page = n
+            head = re.sub(r"^(?:[\dIl]{1,3} ){1,3}(?=[A-Z]{2})|^\S{1,3}(?: \S)? (?=[A-Z]{2})|(?<=[A-Z.]) \S{1,2}(?: \S{1,2})?$|(?<=[A-Z.]) \S*\d\S*$", "", x)
+            cur_head = heading_case(head.replace("OP'", "OF").replace("OP^", "OF").strip(" .,"))
+            continue
+        if len(blk) == 1 and re.fullmatch(r"\S{1,4}|\d+\*|Pa[gs]e \d+", blk[0]):
+            continue                                  # (signature marks, specks)
+        if in_notes:
+            continue
+        long = sum(len(x) > 60 for x in blk)
+        if long * 2 > len(blk) or re.match(r"[\^'*\d.{(]{1,4}\s", blk[0]) and long:
+            in_notes = True                           # (footnotes, to the page's foot)
+            continue
+        cut = next((i for i, x in enumerate(blk) if note_line.match(x) or note_any.search(x)), None)
+        if cut is not None:
+            blk, in_notes = blk[:cut], True
+            if not blk:
+                continue
+        out, qopen = [], False
+        for x in blk:
+            x = re.sub(r"\s*\|\s*", " ", x)
+            x = re.sub(r"\s*\bPa[gs]i?e\s+\d+\b\s*", " ", x)                     # (the Syriac pages)
+            x = re.sub(r"(?<=[a-z.,;:\"])\^+|\S*-\^ge \d+", "", x)                     # (note marks; a misread page)
+            x = re.sub(r"(?:^| )(?=\S*[\^/{}<>~])\S+(?= |$)", "", x)              # (pencillings)
+            if qopen and x.startswith('"'):
+                x = x[1:]                             # (Budge's quotation marks repeated at each line's head)
+            qopen = (qopen + x.count('"')) % 2 == 1
+            out.append(x.strip())
+        s = " ".join(o for o in out if o)
+        s = re.sub(r"(\w)- (\w)", r"\1\2", s)
+        s = re.sub(r" ['’*-](?= )|(?<=[a-z,;.])['*-]+(?= )|(?<=[a-z,.;!?\"])\d(?= |$)|\"\*", "", s)  # (note marks)
+        s = re.sub(r"\s*Pa[gs]i?e ?[\dioIlgS]{1,3}\b\s*", " ", s)                  # (the Syriac pages, misread)
+        s = re.sub(r"\s+", " ", s).strip()
+        notes = r"\b[Ii]n the (?:Greek|Arabic|Latin)\b|Pseudo-Matthew|Protevang|\bGr\.|ends the Protevangelium"
+        if re.search(notes, s):                       # (a footnote the layout ran into the text)
+            if len(s) < 400:
+                continue
+            s = re.sub(r" (?:\d )?(?:" + notes + r")[^\"“”]*$", "", s)
+        s = re.sub(r"(?:^| )(?:\"\w+ )?\S{0,4} (?:has|reads|adds),? [\"“].*$", "", s)  # (variant notes)
+        s = re.sub(r" \S+ name is probably a mistake.*$| DESCRI\S* OK .*$", "", s)
+        s = re.sub(r"(?<=[.;\"]) \d (?=[A-Z])", " ", s)
+        if re.search(r"[\"”],? etc\.$", s) and not re.search(r"[.!?]\"? [A-Z]", s):
+            continue                                  # (the tail of a variant note)
+        s = re.sub(r"\b0 (?=[A-Za-z])", "O ", s).replace("ParN9u oghitha e.", "Paroghitha")
+        s = re.sub(r"(?<=[a-z]) 1 (?=[a-z])|(?<=\w)\\(?=\w)|(?<=\w) \\ (?=\w)", " ", s)
+        if re.match(r"is probably a mistake|see my ", s):
+            continue
+        damaged = s.count("(;") + s.count("\\") > 5
+        if damaged:
+            s = "[This page of the scanned copy is too damaged to read.]"
+        if not s or len(re.findall(r"[a-z]", s)) < 5:
+            continue
+        if cur_head:
+            s, cur_head = f"*{cur_head}*\n{s}", ""
+        prev = pages.get(page)
+        if prev and not damaged and (s[:1].islower() or not re.search(r"[.!?:;\"’)\]]$", prev[-1])):
+            prev[-1] += " " + s                       # (a paragraph cut by a footnote block)
+        else:
+            pages.setdefault(page, []).append(s)
+    for vs in pages.values():                         # (what the joins above brought together)
+        for i, v in enumerate(vs):
+            v = re.sub(r" \S+ name is probably a mistake.*$| DESCRI\S* OK .*$| \"liftec$| \S?iterally,? \"[^\"]*\"", "", v)
+            v = v.replace("**", "").replace("Coming Off", "Coming of")
+            v = re.sub(r" (?:[Pp]a[gsy]e|I'aye) \d{1,3}(?= )|(?<=[a-z,]) \d{1,3} (?=[\"a-z])", " ", v)
+            v = re.sub(r" \S{0,2}\)? ?Literally, ['\"]+[^\"]*\";?", "", v)
+            v = re.sub(r"^(\*[^*\n]*?),? \d+\*", r"\1*", v)
+            vs[i] = re.sub(r"(?<=[.;\"]) \d (?=[A-Z])", " ", v)
+    expect(len(pages) > 140, f"History of the Virgin: {len(pages)} pages: {sorted(pages)}")
+    save("nt_apocrypha/history_of_the_virgin.json", "trans. E. A. Wallis Budge (1899)",
+         {"History of the Blessed Virgin Mary": {str(p): {str(i): v for i, v in enumerate(vs, 1)}
+                                                 for p, vs in sorted(pages.items())}})
+
+
+STEPS = {"virgin": history_of_the_virgin, "longinus": longinus, "pionius": pionius, "patriarchs": patriarchs, "nicomachus": nicomachus, "censorinus": censorinus, "singer": singer, "stobaeus": stobaean_hermetica, "rp": records_of_the_past, "edessa": edessa, "cicero_finibus": cicero_finibus, "porphyry": porphyry, "barlaam": barlaam, "callimachus": callimachus, "egeria": egeria, "cory": cory, "praeparatio": praeparatio, "zachariah": zachariah, "onomasticon": onomasticon, "cicero": cicero, "theocritus": theocritus,
          "aristophanes": aristophanes, "romances": romances, "ptahhotep": ptahhotep}
 
 if __name__ == "__main__":

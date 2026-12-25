@@ -64,6 +64,7 @@ BOOKS_TREE = [
                 "The Gospel of the Nativity of Mary", "The History of Joseph the Carpenter",
                 "Gospel of Thomas: First Greek Form", "Gospel of Thomas: Second Greek Form",
                 "Gospel of Thomas: Latin Form", "The Arabic Gospel of the Infancy of the Saviour",
+                "History of the Blessed Virgin Mary",
             ]),
             ("Pilate & the Descent into Hell (Gospel of Nicodemus)", [
                 "Acts of Pilate: First Greek Form", "Acts of Pilate: Second Greek Form",
@@ -697,6 +698,9 @@ BOOKS_TREE = [
             ]),
             ("Rhetoric & Poetics", ["Rhetoric", "Poetics", "Metaphysics"]),
         ]),
+        ("Literary Criticism", [
+            ("Longinus", ["On the Sublime"]),
+        ]),
         ("Stoics", [
             ("Epictetus", ["Enchiridion of Epictetus"]),
             ("Marcus Aurelius", ["Meditations"]),
@@ -750,6 +754,7 @@ BOOKS_TREE = [
         ]),
         ("Science & Astrology", [
             ("Aratus", ["Phaenomena"]),
+            ("Nicomachus", ["Introduction to Arithmetic"]),
             ("Ptolemy", ["Tetrabiblos", "Centiloquy"]),
         ]),
         ("Fables", [
@@ -790,6 +795,7 @@ BOOKS_TREE = [
                 "On Clemency", "On Benefits", "Natural Questions",
             ]),
             ("Boethius", ["Consolation of Philosophy"]),
+            ("Censorinus", ["De Die Natali"]),
         ]),
         ("Letters & Essays", [
             ("Pliny the Younger", ["Letters of Pliny", "Correspondence with Trajan"]),
@@ -1215,7 +1221,8 @@ BOOKS_TREE = [
                 "Ignatius to the Romans","Ignatius to the Philadelphians","Ignatius to the Smyrnaeans",
                 "Ignatius to Polycarp",
             ]),
-            ("Polycarp", ["Polycarp to the Philippians","Martyrdom of Polycarp","The Martydom of St. Polycarp"]),
+            ("Polycarp", ["Polycarp to the Philippians","Martyrdom of Polycarp","The Martydom of St. Polycarp",
+                          "Life of Polycarp"]),
             ("Barnabas", ["Epistle of Barnabas"]),
             "Didache","The Didache, or Teaching of the Twelve Apostles","Shepherd of Hermas","Epistle to Diognetus","Fragments (Papias)",
         ]),
@@ -1406,6 +1413,7 @@ BOOKS_TREE = [
             ("Zachariah of Mitylene", ["Syriac Chronicle (Zachariah of Mitylene)"]),
             ("Philostorgius", ["Ecclesiastical History (Epitome)"]),
             ("Evagrius Scholasticus", ["Ecclesiastical History"]),
+            ("Severus of al-Ashmunein", ["History of the Patriarchs of Alexandria"]),
         ]),
         ("Desert and Monastic", [
             ("Paradise of the Fathers", [
@@ -1843,7 +1851,8 @@ def _place_perseus(authors: list) -> None:
 # Perseus authors the tree has already (Aristotle's Poetics is on his own shelf, from aristotle_perseus.json)
 PERSEUS_ELSEWHERE = {"Aristotle", "Didache", "Martyrium Polycarpi"}     # (the last two: with the Apostolic Fathers)
 SHELF_ORDER = {
-    "Greek": ["Epic & Hymns", "Lyric Poetry", "Drama", "Historians", "Oratory", "Presocratics & Pythagoreans",
+    "Greek": ["Epic & Hymns", "Lyric Poetry", "Drama", "Historians", "Oratory", "Literary Criticism",
+              "Presocratics & Pythagoreans",
               "Plato", "Aristotle", "Stoics", "Platonists", "Oracles", "Lives, Essays & Satire",
               "Myth & Geography", "Science & Astrology", "Fables", "More"],
     "Latin": ["Epic", "Poetry", "Drama", "Historians", "Oratory & Rhetoric", "Philosophy", "Letters & Essays",
