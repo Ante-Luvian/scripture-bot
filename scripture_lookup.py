@@ -903,6 +903,10 @@ ALIASES: dict[str, str] = {
     "fayyum": "Fayoum Gospel Fragment", "preaching of peter": "Preaching of Peter", "kerygma petrou": "Preaching of Peter",
     "muratorian canon": "Muratorian Canon", "muratorian fragment": "Muratorian Canon", "muratorian": "Muratorian Canon",
     "canon muratorianus": "Muratorian Canon", "marcionite prologues": "Marcionite Prologues",
+    "testament of our lord": "Testament of Our Lord", "testamentum domini": "Testament of Our Lord",
+    "testament of our lord jesus christ": "Testament of Our Lord", "test dom": "Testament of Our Lord",
+    "gelasian decree": "Gelasian Decree", "decretum gelasianum": "Gelasian Decree", "decree of gelasius": "Gelasian Decree",
+    "the gelasian decree": "Gelasian Decree", "decr gel": "Gelasian Decree",
     "anti-marcionite prologues": "Anti-Marcionite Prologues", "anti marcionite prologues": "Anti-Marcionite Prologues",
     "abercius": "Inscription of Abercius", "inscription of abercius": "Inscription of Abercius",
     "epitaph of abercius": "Inscription of Abercius", "scillitan martyrs": "Passion of the Scillitan Martyrs",
@@ -2326,6 +2330,13 @@ ALIASES: dict[str, str] = {
     "preparation of the gospel": "Praeparatio Evangelica", "preparation for the gospel": "Praeparatio Evangelica",
     "callimachus": "Hymns (Callimachus)", "hymns of callimachus": "Hymns (Callimachus)",
     "callimachus hymns": "Hymns (Callimachus)",
+    "argonautica of apollonius": "Argonautica of Apollonius", "apollonius": "Argonautica of Apollonius",
+    "apollonius of rhodes": "Argonautica of Apollonius", "apollonios of rhodes": "Argonautica of Apollonius",
+    "apollonius rhodius": "Argonautica of Apollonius", "apollonios of rhodes argonautika": "Argonautica of Apollonius",
+    "apollonius argonautica": "Argonautica of Apollonius", "argonautika": "Argonautica of Apollonius",
+    "apoll rhod": "Argonautica of Apollonius", "ap rhod": "Argonautica of Apollonius",
+    "history of the wars": "History of the Wars", "procopius": "History of the Wars", "procopius wars": "History of the Wars",
+    "wars of justinian": "History of the Wars", "de bellis": "History of the Wars", "proc bell": "History of the Wars",
     "cory": "Ancient Fragments (Cory)", "ancient fragments": "Ancient Fragments (Cory)",
     "cory ancient fragments": "Ancient Fragments (Cory)", "cory's ancient fragments": "Ancient Fragments (Cory)",
     "berossus": "Ancient Fragments (Cory)", "berosus": "Ancient Fragments (Cory)", "sanchoniatho": "Ancient Fragments (Cory)",
@@ -2719,7 +2730,8 @@ class ScriptureLookup:
                              "gospel_fragments.json",         # (scripts/build_early_christian.py)
                              "agrapha.json",                  # (scripts/build_agrapha.py, from the library's own texts)
                              "coptic_apocrypha.json",         # Budge, 1913 (scripts/build_religious_more.py)
-                             "history_of_the_virgin.json"],   # Budge, 1899 (scripts/build_cited.py)
+                             "history_of_the_virgin.json",    # Budge, 1899 (scripts/build_cited.py)
+                             "testament_of_our_lord.json"],   # Cooper and Maclean, 1902 (scripts/build_cited.py)
             "apostolic_fathers": [
                 "1_clement.json",
                 "2_clement.json",
@@ -2829,6 +2841,8 @@ class ScriptureLookup:
                 "greek_romances.json",           # Bohn, 1855 (scripts/build_cited.py)
                 "cory_ancient_fragments.json",   # Cory, 1832 (scripts/build_cited.py)
                 "callimachus.json",              # Mair's Loeb, 1921 (scripts/build_cited.py; line-chunked)
+                "apollonius_argonautica.json",   # Seaton's Loeb, 1912 (scripts/build_cited.py; line-chunked)
+                "procopius_wars.json",           # Dewing's Loeb, 1914-1919 (scripts/build_cited.py)
             ],
             "jewish": [
                 "singer_prayer_book.json",       # Singer, 1915 (scripts/build_cited.py)
@@ -3146,6 +3160,7 @@ class ScriptureLookup:
                 "remains_of_the_second_and_third_centuries.json",
                 "anatolius_and_minor_writers.json",
                 "early_church_more.json",        # Muratorian Canon, prologues, Abercius, Scillitans (build_early_christian.py)
+            "gelasian_decree.json",          # Pearse, 2000 (scripts/build_cited.py)
                 # ── The Philokalia (scripts/build_philokalia.py) ──────────
                 "philokalia.json",
                 # ── Budge's Paradise of the Holy Fathers, from Wikisource (scripts/build_paradise.py)

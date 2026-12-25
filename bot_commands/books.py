@@ -631,6 +631,7 @@ BOOKS_TREE = [
             ("Homeric", ["Homeric Hymns"]),
             ("Orphic", ["Orphic Hymns", "Orphic Gold Tablets"]),
             ("Callimachus", ["Hymns (Callimachus)"]),
+            ("Apollonius of Rhodes", ["Argonautica of Apollonius"]),
             ("Nonnus", ["Dionysiaca"]),
         ]),
         ("Epigram", [
@@ -743,6 +744,7 @@ BOOKS_TREE = [
         ("Oracles", ["Delphic Maxims", "Oracular Statements", "Chaldaean Oracles"]),
         ("Historians", [
             ("Cory's Ancient Fragments", ["Ancient Fragments (Cory)"]),   # (Berossus, Sanchoniatho and others, 1832)
+            ("Procopius", ["History of the Wars"]),
             ("Manetho", ["Manetho", "Pseudo-Manetho", "Eratosthenes' List of Theban Kings", "The Old Chronicle",
                          "The Book of Sothis"]),
             ("Diodorus Siculus", ["Library of History"]),
@@ -1434,12 +1436,12 @@ BOOKS_TREE = [
                 "Apostolic Canons","Canons of Ancyra","Canons of Neocaesarea","Canons of Gangra","Canons of Antioch",
                 "Canons of Laodicea","Canons of Sardica","Canons of Carthage",
             ]),
-            "Apostolic Constitutions", "Didascalia Apostolorum", "Statutes of the Apostles",
+            "Apostolic Constitutions", "Didascalia Apostolorum", "Statutes of the Apostles", "Testament of Our Lord",
             ("Early Liturgies", ["Liturgy of St. James","Liturgy of St. Mark","Liturgy of Addai and Mari"]),
         ]),
         ("Early Church Documents", [
             "Muratorian Canon", "Marcionite Prologues", "Anti-Marcionite Prologues",
-            "Inscription of Abercius", "Passion of the Scillitan Martyrs", "Acts of Apollonius",
+            "Inscription of Abercius", "Passion of the Scillitan Martyrs", "Acts of Apollonius", "Gelasian Decree",
         ]),
     ]),
     ("🏰 Medieval Christianity", [

@@ -649,6 +649,42 @@ def callimachus() -> None:
     print(f"  classical/callimachus.json: Hymns (Callimachus): {len(chapters)} passages")
 
 
+def apollonius() -> None:
+    """Apollonius of Rhodes' Argonautica in R. C. Seaton's Loeb (1912), from theoi.com, whose paragraphs carry the Greek
+    line each begins at: line-chunked like Callimachus, a paragraph keyed book.first-line ("Argonautica of Apollonius
+    1.493" finds the paragraph holding that line). Seaton's notes left out. Three of theoi's line numbers are misprinted
+    (3.383 after 3.471, 3.388 after 3.828, 4.204 after 4.253): those paragraphs are kept with the one before rather than
+    given a guessed number."""
+    import html as _html
+    import json as _json
+    chapters = {}
+    for book in range(1, 5):
+        t = _get(f"https://www.theoi.com/Text/ApolloniusRhodius{book}.html", "theoi")
+        t = t[t.find("TRANSLATED BY R. C. SEATON"):]
+        t = re.sub(r"(?is)<sup>.*?</sup>", "", t)
+        for m in re.finditer(r"(?is)<p\b[^>]*>(.*?)</p>", t):
+            body = re.sub(r"(?is)<(i|em)>(.*?)</\1>", r"*\2*", m.group(1))
+            s = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", "", body))).strip()
+            line = re.match(r"\[(\d+)\]\s*", s)
+            if not line:
+                if chapters and re.search(r"(?i)footnotes|notes|bibliography", s[:40]):
+                    break
+                continue
+            n, last = int(line.group(1)), max((int(c.split(".")[1]) for c in chapters if c.startswith(f"{book}.")),
+                                              default=0)
+            if n <= last:                             # (a misprinted line number: kept with the paragraph before)
+                chapters[f"{book}.{last}"]["1"] += " " + s[line.end():]
+                continue
+            chapters[f"{book}.{n}"] = {"1": s[line.end():]}
+    expect(len({c.split(".")[0] for c in chapters}) == 4 and len(chapters) > 300,
+           f"Apollonius: {len(chapters)} passages")
+    path = ROOT / "data" / "classical" / "apollonius_argonautica.json"
+    path.write_text(_json.dumps({"source": "trans. R. C. Seaton (1912)", "line_chunked": ["Argonautica of Apollonius"],
+                                 "books": {"Argonautica of Apollonius": chapters}}, ensure_ascii=False, indent=1),
+                    encoding="utf-8")
+    print(f"  classical/apollonius_argonautica.json: {len(chapters)} passages")
+
+
 # ── Egeria ─────────────────────────────────────────────────────────────────
 
 def egeria() -> None:
@@ -1098,6 +1134,165 @@ def longinus() -> None:
     save("classical/longinus_sublime.json", "trans. H. L. Havell (1890)", {"On the Sublime": chapters})
 
 
+def procopius() -> None:
+    """Procopius, History of the Wars, Books I-VI.15 (the Persian and Vandalic Wars and the Gothic War to VI.15: Dewing's first three volumes), trans. H. B. Dewing, Loeb
+    (1914-1919; Project Gutenberg 16764, 16765, 20298). Chapter = book.chapter; Gutenberg's text has no section numbers,
+    so a paragraph is a verse. Dewing's notes, note marks, illustrations and plans left out; his Greek, transliterated in
+    the transcription, in italics. The rest (VI.16-VIII; Dewing 1924, 1928) isn't on Gutenberg."""
+    chapters = {}
+    for gid in (16764, 16765, 20298):
+        t = _get(f"https://www.gutenberg.org/cache/epub/{gid}/pg{gid}.txt", "gutenberg").replace("\r", "")
+        t = t[:t.rfind("\n INDEX\n")] if "\n INDEX\n" in t else t
+        heads = list(re.finditer(r"HISTORY OF THE WARS[:.][\s*]*BOOK ([IVX]+)\s*\n\s*THE (?:PERSIAN|VANDALIC|GOTHIC) WAR"
+                                 r"[^\n]*\n(?=(?:\s*\n)+[IVXL]+\n)", t))
+        expect(len(heads) == 2, f"Procopius {gid}: {len(heads)} book heads")
+        for i, h in enumerate(heads):
+            book = roman(h.group(1))
+            end = heads[i + 1].start() if i + 1 < len(heads) else len(t)
+            body = t[h.end():end]
+            body = re.sub(r"(?s)\nFOOTNOTES?:.*?(?=\n[IVXL]+\n|\Z)", "\n", body)          # (after a chapter or a book)
+            body = re.sub(r"\s?\[(?:[A-Z][a-z]*\.?,?\s)?(?:\d{1,2},?\s)?\d{3}(?:-\d{3})?(?:\sA\.D\.)?\]\s?", " ", body)  # (margin dates)
+            body = re.sub(r"\[[A-Z]\]", "", body)                                     # (note marks)
+            body = re.sub(r"(?s)\[Illustration[^\]]*\]", "", body)
+            body = re.sub(r"\[Greek: ([^\]]+)\]", r"*\1*", body)
+            body = re.sub(r"\[\d+\]", "", body)
+            body = re.sub(r"_([^_\n]+(?:\n[^_\n]+)?)_", r"*\1*", body)
+            parts = re.split(r"\n([IVXL]+)\n", "\n" + body)
+            for k in range(1, len(parts), 2):
+                verses = [re.sub(r"\s+", " ", b).strip() for b in re.split(r"\n\s*\n", parts[k + 1])]
+                verses = [v for v in verses if v and not re.fullmatch(r"[*\s]+", v)]
+                if verses:
+                    chapters[f"{book}.{roman(parts[k])}"] = {str(j): v for j, v in enumerate(verses, 1)}
+    books = sorted({int(c.split(".")[0]) for c in chapters})
+    expect(books == [1, 2, 3, 4, 5, 6], f"Procopius books {books}")
+    save("classical/procopius_wars.json", "trans. H. B. Dewing (1914-1919)", {"History of the Wars": chapters})
+
+
+def testament_of_our_lord() -> None:
+    """The Testament of Our Lord (Testamentum Domini), trans. from the Syriac by James Cooper and A. J. Maclean (1902;
+    archive.org cu31924029296170, OCR): its two books, chapter = book.chapter (the preface before I.1 is 1.0), a
+    paragraph a verse, with paragraphs cut by a page break joined. Left out: the introduction, the translators'
+    footnotes and endnotes, running heads, and the note marks (some superscript numbers the OCR read as ? or ! may
+    remain as punctuation)."""
+    t = _ia("cu31924029296170")
+    a = t.index("\nTHE FIRST BOOK \n")
+    b = t.index("The Second Book of Clement is ended", a)
+    b = t.index("\n\n", t.index("998 of the Greeks", b))
+    t = t[a:b]
+    t = re.sub(r"\n([(\[]*C[HhUu][AaPp][A-Za-z]{2,5} +\d[^\n]{0,8})\n", r"\n\n\1\n\n", t)   # (heads run into a block)
+    head = re.compile(r"[(\[]*C[HhUu][AaPp][A-Za-z]{2,5}\s+(\d[\d ]*)\S*\s*")
+    run = re.compile(r"(?:\d{1,3}\s+TESTAMENT OF OUR LORD\s*\[|[I1l]{1,2}\.\s*[\d\s,\-]+\]\s+[A-Z ]+\d{1,3}|\[[I1l]{1,2}\.\s*\d)")
+    note = re.compile(r"[\d*§�>°®$#\u2020\u2021]{1,3}\s*(?:[A-Z]|Lit|Or|So|Cf|St\.|Ie|Ze|Te|\w\.)|(?:Lit\.|Or:|Cf\.)")
+    noteln = re.compile(r"(?:[\d§*!?]{1,2}\]?\s?\S.*(?::|translated|transliterated|\b[IVXL]+\.|\b[a-z]+\. [ivxl]+[.,]"
+                        r"|Note|omits|adds|Lit\.|Or\b)|\d{1,3} _? ?TESTAMENT OF OUR LORD|[IVX1l]+\. [\d\- ,]+\] [A-Z ]+\d+$)")
+    chapters, book, chap, in_notes = {}, 1, 0, False
+    cur = chapters.setdefault("1.0", [])
+    for blk in re.split(r"\n\s*\n", t):
+        lines = [re.sub(r"\s+", " ", x).strip() for x in blk.split("\n") if x.strip()]
+        if not lines:
+            continue
+        first = lines[0]
+        if "SECOND BOOK OF CLEMENT" in first:
+            book, chap, in_notes = 2, 0, False
+            continue
+        if "FIRST BOOK" in first:
+            continue
+        if run.match(first) or re.fullmatch(r"\d{1,3}|[a-z]\.?|\S{1,3}", first) and len(lines) == 1:
+            in_notes = False                          # (a page break)
+            if len(lines) == 1:
+                continue
+            lines = lines[1:]
+            first = lines[0]
+        m = head.fullmatch(first) if len(lines) == 1 else None
+        if m:
+            digits = m.group(1).replace(" ", "")
+            want = str(chap + 1)
+            if digits.startswith(want):
+                chap, in_notes = chap + 1, False
+                cur = chapters.setdefault(f"{book}.{chap}", [])
+                continue
+        if in_notes or noteln.match(first) or note.match(first) and (len(lines) < 3 or re.match(r"[\d*§�>°®$#]", first)):
+            in_notes = True
+            continue
+        lines = [x for x in lines if not noteln.match(x)]   # (note lines the layout set among the text's)
+        s = " ".join(lines)
+        s = re.sub(r"(\w)- (\w)", r"\1\2", s)
+        s = re.sub(r"(?<=[A-Za-z,;:.\]\)’'])[\d*§�$#®°\u2020\u2021]+(?=[\s,;:.)]|$)", "", s)   # (note marks)
+        s = re.sub(r" [\d*§�$#®°]{1,3}(?= [a-z])", "", s)
+        s = re.sub(r" [\d*]{1,2} ?(?:Lit\.|Or[: ]|Cf\.|So |See |There may|Ie\.|I\.e\.|[SMCB]\.(?:,? [SMCB]\.)*[:,]? (?:omits|adds|has|inserts|reads)|[SMCB]\.:|Copto-arab).*$", "", s)  # (a note run in)
+        s = re.sub(r"[®™>°\u2020\u2021]|(?<=\S)!\*|(?<= )[\d*]{1,2}°? (?=[A-Z][a-z])", "", s)
+        s = re.sub(r"^Ir came", "It came", s).replace(" Lf the", " If the")
+        s = re.sub(r"^Lf ", "If ", s)
+        s = re.sub(r"^T tell ", "I tell ", s)
+        s = re.sub(r"\s+", " ", s).strip()
+        if not s:
+            continue
+        if cur and (s[:1].islower() or not re.search(r"[.!?:;’'\"\]]$", cur[-1])):
+            cur[-1] += " " + s
+        else:
+            cur.append(s)
+    for vs in chapters.values():                      # (what the joins brought together)
+        for i, v in enumerate(vs):
+            v = re.sub(r" \?? ?Copto-arab\..*$| \S? ?Lit\.:.*$", "", v)
+            v = re.sub(r"\s(?:of |\d\] )?(?:[1-3] )?[A-Z][a-z]{1,5}\. [ivxlc]+[.,] ?\d+\.(?= )", "", v)   # (a note's text)
+            v = re.sub(r"(?<=[,;.”’!?])!?[\d§*]{1,2}(?= )|(?<=[\s{])[*§](?=[\s;,\]—])|[}”]?\d$|(?<= )\d (?=\[)", "", v)
+            v = re.sub(r"(?<=\w)\}\??|\} ,|(?<=\]) ?!\*|(?<= )[17]%? (?=[A-Z])|(?<= )1\? | §\. here breaks off.*$", " ", v)
+            v = re.sub(r"\{(?=\w+\])", "[", v)
+            v = re.sub(r"(?<=[a-z,;:])[?!]+(?= [a-z])|(?<=[,;])[?!]+|\s?!\*|(?<=[a-z\u2019]) [?!](?= [a-z])|(?<=\u2019)\?",
+                       "", v)          # (note marks read as ? or !)
+            v = re.sub(r" 18 (?=\[)| 4 (?=Similarly)", " ", v)
+            vs[i] = re.sub(r"\s+", " ", v).replace(" ;", ";").replace("{them ]", "[them]").replace(" ,", ",").strip()
+        vs[:] = [v for v in vs if v and not re.match(r"[‘'+]?(?:Or:|[+§]\S*,? .*(?:resumes|breaks off))", v)]
+    chapters = {c: {str(i): v for i, v in enumerate(vs, 1)} for c, vs in chapters.items() if vs}
+    n1 = sum(c.startswith("1.") for c in chapters) - 1
+    n2 = sum(c.startswith("2.") for c in chapters)
+    expect(n1 >= 46 and n2 == 27, f"Testament of Our Lord: book I {n1}, book II {n2} chapters")
+    save("nt_apocrypha/testament_of_our_lord.json", "trans. James Cooper and A. J. Maclean (1902)",
+         {"Testament of Our Lord": chapters})
+
+
+def gelasian_decree() -> None:
+    """The Decretum Gelasianum, from E. von Dobschütz's edition (TU 38.4, 1912), English translation by Roger Pearse
+    (tertullian.org, 2000; part V checked by him against Hennecke-Schneemelcher). Chapter = part I-V, verse = the
+    numbered section, any text before a part's first section kept with it. Part V's list of apocrypha is unnumbered:
+    its opening is verse 1 and each listed book a verse after it, in order, with the closing anathema last; the
+    list's verdict ("apocryphal") follows each title after a dash."""
+    import html as _html
+    t = _get("https://www.tertullian.org/decretum_eng.htm", "tertullian")
+    s = _html.unescape(re.sub(r"(?s)<[^>]+>", "", re.sub(r"(?i)<br\s*/?>|</p>", "\n", t))).replace("\r", "")
+    s = s[s.find("HERE BEGINS THE COUNCIL OF ROME"):s.find("This page has been online")]
+    s = re.sub(r"(?<=[a-z'\]])([.;])(?=[A-Za-z])", r"\1 ", s)                    # (spaces lost in the transcription)
+    parts = re.split(r"\n\s*(I|II|III|IV|V)\. ", "\n" + s)
+    chapters = {}
+    for k in range(1, len(parts), 2):
+        n, body = roman(parts[k]), parts[k + 1]
+        if n == 5:
+            head, _, rest = body.partition("LIKEWISE")
+            items = [re.sub(r"\s+", " ", b).strip() for b in re.split(r"\n\s*\n", rest) if b.strip()]
+            intro = re.sub(r"\s+", " ", head).strip()
+            verses, first = [intro], items[0]
+            first = re.sub(r"^\s*A LIST OF APOCRYPHAL BOOKS\s*", "", first)
+            verses.append(first)
+            for it in items[1:]:
+                m = re.fullmatch(r"(.*?)\s+(apocryph\w*)", it)
+                verses.append(f"{m.group(1)} — {m.group(2)}" if m else it)
+            chapters["5"] = {str(i): v for i, v in enumerate(verses, 1)}
+            continue
+        secs = re.split(r"\n\s*(\d+)\. ", "\n" + body)
+        verses = {}
+        pre = re.sub(r"\s+", " ", secs[0]).strip()
+        for j in range(1, len(secs), 2):
+            blocks = [re.sub(r"\s+", " ", b).strip() for b in re.split(r"\n\s*\n", secs[j + 1]) if b.strip()]
+            v = "; ".join(blocks).replace(":;", ":") if n == 2 else "\n".join(blocks)
+            if j == 1 and pre:
+                v = pre + "\n" + v
+            verses[secs[j]] = v
+        chapters[str(n)] = verses or {"1": pre}
+    expect(list(chapters) == ["1", "2", "3", "4", "5"] and len(chapters["5"]) > 50,
+           f"Gelasian Decree: {list(chapters)}")
+    save("patristics/gelasian_decree.json", "trans. Roger Pearse (2000)", {"Gelasian Decree": chapters})
+
+
 def history_of_the_virgin() -> None:
     """The (Syriac) History of the Blessed Virgin Mary, trans. E. A. Wallis Budge, Luzac's Semitic Text and
     Translation Series V (1899; archive.org historyofblessed02budg, OCR): the translation from "By the might of our
@@ -1232,7 +1427,7 @@ def history_of_the_virgin() -> None:
                                                  for p, vs in sorted(pages.items())}})
 
 
-STEPS = {"virgin": history_of_the_virgin, "longinus": longinus, "pionius": pionius, "patriarchs": patriarchs, "nicomachus": nicomachus, "censorinus": censorinus, "singer": singer, "stobaeus": stobaean_hermetica, "rp": records_of_the_past, "edessa": edessa, "cicero_finibus": cicero_finibus, "porphyry": porphyry, "barlaam": barlaam, "callimachus": callimachus, "egeria": egeria, "cory": cory, "praeparatio": praeparatio, "zachariah": zachariah, "onomasticon": onomasticon, "cicero": cicero, "theocritus": theocritus,
+STEPS = {"testament": testament_of_our_lord, "gelasian": gelasian_decree, "procopius": procopius, "apollonius": apollonius, "virgin": history_of_the_virgin, "longinus": longinus, "pionius": pionius, "patriarchs": patriarchs, "nicomachus": nicomachus, "censorinus": censorinus, "singer": singer, "stobaeus": stobaean_hermetica, "rp": records_of_the_past, "edessa": edessa, "cicero_finibus": cicero_finibus, "porphyry": porphyry, "barlaam": barlaam, "callimachus": callimachus, "egeria": egeria, "cory": cory, "praeparatio": praeparatio, "zachariah": zachariah, "onomasticon": onomasticon, "cicero": cicero, "theocritus": theocritus,
          "aristophanes": aristophanes, "romances": romances, "ptahhotep": ptahhotep}
 
 if __name__ == "__main__":
