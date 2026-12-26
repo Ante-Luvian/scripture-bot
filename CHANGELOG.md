@@ -4,6 +4,10 @@ What's new, newest first. When the bot starts after an update, she posts any
 entries a server hasn't seen yet to that server's changelog channel
 (`!changelogsetup #channel`); anyone can read recent ones with `!changelog`.
 
+## 2026-12-26 · Augustus' Res Gestae and Hippocrates' Regimen
+- 🏛️ **New: the *Res Gestae Divi Augusti*.** The first Roman emperor's own account of his life and deeds, written for bronze pillars outside his tomb and best known from a copy carved on a temple wall at Ankara: his wars, his offices, his building works, his gifts to the people, and the title "Father of his Country". Shipley's translation (1924), cited by its 35 chapters; chapter 0 is the heading, 36 the appendix someone added after his death: `!verse Res Gestae 34` for the naming of "Augustus", `!verse Monumentum Ancyranum 0`.
+- 🏛️ **New: Hippocrates' *Regimen*.** A Greek medical treatise (around 400 BC) on keeping well by balancing food against exercise: the body made of fire and water, the effects of every food, drink, bath and walk, a programme for the healthy, and a last book on what dreams tell a doctor. Jones's translation (1931), cited book.chapter with the chapters numbered straight through all four books (Book I 1-36, II 37-66, III 67-85, IV on dreams 86-93): `!verse Regimen 2.45` for beans and peas, `!verse Regimen 4.86` for dreams.
+
 ## 2026-12-25 · The Elegies of Propertius
 - 🏛️ **New: the *Elegies* of Propertius.** Love poems by a Roman poet of Augustus' day (1st century BC), most of them to or about his mistress Cynthia, with later poems on the legends of Rome. They include Hylas carried off by the water-nymphs, and Cynthia's ghost coming back to scold him. Butler's prose translation (1912), cited book.elegy in the usual four-book numbering, a paragraph a verse: `!verse Propertius 1.20` for Hylas, `!verse Propertius 4.7` for the ghost.
 

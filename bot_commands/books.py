@@ -760,6 +760,7 @@ BOOKS_TREE = [
             ("Aratus", ["Phaenomena"]),
             ("Nicomachus", ["Introduction to Arithmetic"]),
             ("Theophrastus", ["On the Senses"]),
+            ("Hippocrates", ["Regimen"]),
             ("Ptolemy", ["Tetrabiblos", "Centiloquy"]),
         ]),
         ("Fables", [
@@ -781,6 +782,7 @@ BOOKS_TREE = [
             ]),
         ]),
         ("Historians", [                                       # (Caesar, Livy, Tacitus... join from Perseus)
+            ("Augustus", ["Res Gestae Divi Augusti"]),
             ("Velleius Paterculus", ["Roman History"]),
             ("Florus", ["Epitome of Roman History"]),
             ("Justin", ["Epitome of Pompeius Trogus"]),
@@ -1866,7 +1868,7 @@ SHELF_ORDER = {
               "Novels & Satire", "Myth & Legend", "Science", "Farming & Practical Arts", "Fables & Proverbs", "Astrology"],
 }
 AUTHOR_ORDER = {
-    ("Latin", "Historians"): ["Julius Caesar", "Pseudo-Caesar", "Sallust", "Livy", "Velleius Paterculus", "Tacitus",
+    ("Latin", "Historians"): ["Julius Caesar", "Pseudo-Caesar", "Sallust", "Livy", "Augustus", "Velleius Paterculus", "Tacitus",
                               "Suetonius", "Florus", "Historia Augusta", "Ammianus Marcellinus"],
 }
 

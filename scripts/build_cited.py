@@ -1790,6 +1790,186 @@ def propertius() -> None:
     save("classical/propertius.json", "trans. H. E. Butler (1912)", {"Elegies of Propertius": chapters})
 
 
+def hippocrates_regimen() -> None:
+    """Hippocrates, Regimen I-IV (IV being Dreams), trans. W. H. S. Jones (Loeb Hippocrates IV, 1931), from the OCR
+    of the Toronto scan (IA hippocrates04hippuoft; the other scans of the volume are lending-only), corrected by hand.
+    The English pages only (the Greek ones told by their Greek letters); footnotes (longer
+    lines), running heads and page numbers left out. Chapters numbered straight through, as the Loeb and the usual
+    citations do (I 1-36, II 37-66, III 67-85, IV 86-93), with the book: chapter = "2.45"; a paragraph a verse."""
+    import statistics
+    vocab = _english_vocab()
+    t = _ia("hippocrates04hippuoft")
+    a = t.rfind("\nREGIMEN", 0, t.index("REGIMEN, I.")) + 1          # (the title over chapter I's English)
+    b = t.index("\nHERACLEITUS", a)
+    books_at = {"I": 1, "II": 2, "Ii": 2, "III": 3, "[{ΠΠ": 3, "IV": 4}
+    chapters, book, expect_n, cur, in_fn = {}, 1, 1, None, False
+    first_ch = {1: 1, 2: 37, 3: 67, 4: 86}
+    for blk in re.split(r"\n\s*\n", t[a:b]):
+        lines = [re.sub(r"\s+", " ", ln).strip() for ln in blk.split("\n") if ln.strip()]
+        if not lines:
+            continue
+        s0 = lines[0]
+        m = re.fullmatch(r"REGIMEN\s+(\S+)", s0)
+        if m and len(lines) == 1:
+            if m.group(1) in books_at and books_at[m.group(1)] > book:
+                book = books_at[m.group(1)]
+            continue
+        if re.match(r"^REGIMEN\b", s0):
+            in_fn = False                                             # (a running head: a new page)
+            lines = lines[1:]
+            if not lines:
+                continue
+            s0 = lines[0]
+        if re.match(r"^DREAMS$|^\d{1,3}$|^[A-Z]{1,3}\s*\d*$|^VOL\.|^BOOK \d$", s0) and len(lines) == 1:
+            continue
+        text = " ".join(lines)
+        greek = len(re.findall(r"[\u0370-\u03ff\u1f00-\u1fff]", text))
+        if greek > len(text) * 0.1:
+            in_fn = False
+            continue
+        med = statistics.median(len(x) for x in lines[:-1]) if len(lines) > 1 else len(s0)
+        if len(lines) > 1 and med > 56 or re.match(r"^(?:\d|[*†‡§])\s?\S", s0):
+            in_fn = True                                              # (a footnote, to the page's end)
+        if in_fn:
+            continue
+        def starts(ln):                   # (a chapter's numeral, "XXXVII. ", at a line's start, as the OCR reads it)
+            m_ = re.match(r"^([IVXLCivxlcTtUuΠῚ1lι|]{1,8})[.,]\s+(?=[A-Z\"“‘'(\[])", ln)
+            if not m_:
+                return None
+            tok = m_.group(1)
+            if re.fullmatch(r"[IVXLC]+", tok):
+                want, n_ = "", expect_n
+                for v_, r_ in ((90, "XC"), (50, "L"), (40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")):
+                    while n_ >= v_:
+                        want, n_ = want + r_, n_ - v_
+                import difflib
+                close = len(want) >= 4 and difflib.SequenceMatcher(None, tok, want).ratio() >= 0.8
+                return m_ if roman(tok) == expect_n or close else None
+            return m_ if len(tok) >= 3 and re.search(r"[IVXL]", tok) else None
+        subs, cur_lines = [], []
+        for ln in lines:
+            if starts(ln) and cur_lines:
+                subs.append(cur_lines)
+                cur_lines = []
+            cur_lines.append(ln)
+        subs.append(cur_lines)
+        for sub in subs:
+            text = " ".join(sub)
+            m = starts(sub[0])
+            new = False
+            if m:
+                if expect_n in first_ch.values():
+                    book = [k for k, v in first_ch.items() if v == expect_n][0]
+                cur = f"{book}.{expect_n}"
+                chapters[cur] = {}
+                expect_n += 1
+                text = text[m.end():]
+                new = True
+            if cur is None:
+                continue
+            out = ""
+            for w in text.split(" "):
+                if out.endswith("-") and re.search(r"[A-Za-z]-$", out):
+                    w1, w2 = re.search(r"([A-Za-z]+)-$", out).group(1), re.match(r"[A-Za-z]*", w).group(0)
+                    keep = (w1 + w2).lower() not in vocab and w1.lower() in vocab and w2.lower() in vocab
+                    out = out + w if keep else out[:-1] + w
+                else:
+                    out = (out + " " + w).strip()
+            vs = chapters[cur]
+            if vs and not new and (not re.search(r"[.!?:;\"”’']\W*$", vs[str(len(vs))]) or out[:1].islower()):
+                vs[str(len(vs))] += " " + out                         # (a paragraph run over a page)
+            else:
+                vs[str(len(vs) + 1)] = out
+    expect(expect_n == 94, f"Regimen: chapters found up to {expect_n - 1}")
+    base = []
+    for key, vs in chapters.items():
+        base += ["\x01" + key] + [w for v in vs.values() for w in v.split() + ["\x02"]]
+    out_ch, para = {}, []
+    for w in base:
+        if w.startswith("\x01"):
+            cur = w[1:]
+            out_ch[cur] = {}
+        elif w == "\x02":
+            s = " ".join(para)
+            para = []
+            if re.search(r"mm & ne ee|- Bisons ati", s):
+                continue                                              # (a smudge read as text)
+            for a_, b_ in (("stayed of the sentence. 4 After πυρὸς some authorities add Sritod aed: sooner", "stayed sooner"),
+                           ("in such See p. 292. 290 one a way", "in such a way"), ("receives the 1 2 8 > ~~ attacks", "receives the attacks"),
+                           ("into another ρας.", "into another …"), ("comes —_— knowledge", "comes knowledge"),
+                           ("a oe and these dry parts", "and these dry parts"), ("wha know", "who know"),
+                           ("should not be orn cooked", "should not be cooked"), ("by the aon r exercise", "by the exercise"),
+                           ("But € en Yi, rn when", "But when"), ("pre: decessors", "predecessors"),
+                           ("paleness POT en lon lea or @ fo 400 and", "paleness and"),
+                           ("reduce food + “ Agiles” Littré; “‘suo motu agitata.” Ermerins, as though evayéa came from ἄγω. by ἃ third",
+                            "reduce food by a third"), ("ἃ", "a"), ("preduce", "produce"), (" aad ", " and "),
+                           ("nourishinent", "nourishment"), ("musie", "music"), (" aman ", " a man "), ("shculd", "should"),
+                           (" toa ", " to a "), ("toanimals", "to animals"), ("byurine", "by urine"), ("seselz", "seseli"),
+                           ("cooied", "cooled"), (" ina ", " in a "), (" itis ", " it is "), ("briAg", "bring"),
+                           ("followingsymptoms", "following symptoms"), ("torces", "forces"), ("propor- tioned", "proportioned"),
+                           ("propor tioned", "proportioned"), (" isa ", " is a "), ("<finest water and rarest fire)", "(finest water and rarest fire)")):
+                s = s.replace(a_, b_)
+            s = re.sub(r"([A-Za-z]+)- ([a-z]+)", lambda m_: m_.group(1) + m_.group(2)
+                       if (m_.group(1) + m_.group(2)).lower() in vocab else m_.group(0), s)
+            s = re.sub(r"(?<=[A-Za-z.,;:!?'\"])\d{1,2}(?=[\s,.;:!?]|$)|(?<=[a-z,;]) \d(?= [a-z])", "", s)
+            s = re.sub(r"(?<=[A-Za-z.,;:])[!?](?=\s+[a-z])", "", s)          # (note marks read as "!" or "?")
+            s = s.replace("grow 6001.", "grow cool.").replace("barley cake.1", "barley cake.")
+            s = re.sub(r"\s+", " ", s)
+            for a_, b_ in ((r"But\s+\S+\s+en\s+Yi,\s+rn\s+when", "But when"), (r"\._", "."), (r"\(the humour\) ὅ thins", "(the humour) thins"),
+                           (r"τεῦ the patient", "let the patient"), (r"\bButif\b", "But if"), (r"by the oil and by the \S+ \S+ exercise", "by the oil and by the exercise"),
+                           (r"to a man the and violent corresponds.*?are “ ?violent\.” soul", "to a man the soul"),
+                           (r"was oe arranged", "was arranged"), (r"alike in ee sound", "alike in sound"), (r"ΤῸ remain", "To remain"),
+                           (r"{—7 and dry", "and dry"), (r"(?<=\w)[®#]", ""), (r"\bΑ salt", "A salt"), (r"cake\._", "cake."),
+                           (r"flatulent\.2", "flatulent.")):
+                s = re.sub(a_, b_, s)
+            s = re.sub(r"\s[_|~>*/\\]+(?=\s)|(?<=\w)[_*]|_(?=\w)|\|", "", s)
+            s = re.sub(r"\s+([,.;:!?])", r"\1", s)
+            s = re.sub(r"But \S+ en Yi, rn when", "But when", s)
+            s = re.sub(r"^Ir I thought", "If I thought", s)
+            s = re.sub(r"^Tue way", "The way", s).replace("Surfeitshows", "Surfeit shows")
+            s = re.sub(r"\._", ".", s).replace("moist+;", "moist;").replace("long 2,", "long,").replace("salt 1;", "salt;")
+            s = s.replace("sauces.!_", "sauces.").replace("vinegar.1", "vinegar.").replace("<equal>?", "equal").replace("another 2 3 4 5 gradual", "another gradual")
+            out_ch[cur][str(len(out_ch[cur]) + 1)] = re.sub(r"\s+", " ", s).strip()
+        else:
+            para.append(w)
+    save("classical/hippocrates_regimen.json", "trans. W. H. S. Jones (1931)", {"Regimen": out_ch})
+
+
+def res_gestae() -> None:
+    """The Res Gestae Divi Augusti, trans. F. W. Shipley (Loeb, 1924), from LacusCurtius, where it stands beside the
+    Latin and Greek in three columns: only the English column read. Chapters 1-35 as the Loeb numbers them, the
+    heading (the preamble) chapter 0; a paragraph a verse. Note marks and page numbers left out."""
+    from build_latin import _lacus_text, TAG
+    from fetch_lacus import fetch
+    chapters, cur = {}, "0"
+    for n in range(1, 7):
+        t = fetch(f"E/Roman/Texts/Augustus/Res_Gestae/{n}*.html")
+        t = t[:t.find('<HR CLASS="endnotes"')] if '<HR CLASS="endnotes"' in t else t
+        for cell in re.findall(r'(?s)<TD CLASS="English">(.*?)</TD>', t):
+            cell = re.sub(rf'(?is)<A CLASS="(?:ref|correction)"{TAG}>.*?</A>|<SPAN CLASS="pagenum">.*?</SPAN>', "", cell)
+            cell = cell.replace("&#8288;", "").replace("&shy;", "")
+            parts = re.split(r'<A CLASS="chapter" NAME="(\d+)">[^<]*</A>', cell)
+            for k in range(0, len(parts), 2):
+                if k:
+                    cur = parts[k - 1]
+                    if cur == "1" and "0" not in chapters:              # (the heading, under chapter 1's mark)
+                        cur = "0"
+                body = re.sub(r'<A CLASS="sec"[^>]*>[^<]*</A>', "", parts[k])
+                body = _lacus_text(body)
+                for p in [x for x in body.split("\n") if x.strip()]:
+                    chapters.setdefault(cur, {})
+                    chapters[cur][str(len(chapters[cur]) + 1)] = p.replace("•", "").replace("\u2011", "-")
+                if k and parts[k - 1] == "1" and cur == "0":
+                    cur = "1"                                         # (chapter 1 itself begins in the next row)
+    expect(list(chapters) == [str(i) for i in range(0, 36)], f"Res Gestae: chapters {list(chapters)}")
+    # the appendix (in the Greek only: what Augustus spent, in the third person), its four sections: chapter 36
+    app = [v for k, v in chapters["35"].items() if re.match(r"\d\s", v)]
+    expect([v[0] for v in app] == ["1", "2", "3", "4"], f"Res Gestae: appendix {[v[:5] for v in app]}")
+    chapters["35"] = {k: v for k, v in chapters["35"].items() if v not in app}
+    chapters["36"] = {v[0]: v[2:] for v in app}
+    save("classical/res_gestae.json", "trans. Frederick W. Shipley (1924)", {"Res Gestae Divi Augusti": chapters})
+
+
 def demetrius_style() -> None:
     """Demetrius, On Style, trans. W. Rhys Roberts (1902), from attalus.org's copy (old/demetr1-5.html, once at
     classicpersuasion.org), which numbers the sections 1-304: chapter = section, a paragraph a verse. Attalus's links to
@@ -2112,7 +2292,7 @@ def history_of_the_virgin() -> None:
                                                  for p, vs in sorted(pages.items())}})
 
 
-STEPS = {"horapollo": horapollo, "propertius": propertius, "socrates": god_of_socrates, "style": demetrius_style, "senses": theophrastus_senses, "silvae": statius_silvae, "justin": justin_epitome, "testament": testament_of_our_lord, "gelasian": gelasian_decree, "procopius": procopius, "apollonius": apollonius, "virgin": history_of_the_virgin, "longinus": longinus, "pionius": pionius, "patriarchs": patriarchs, "nicomachus": nicomachus, "censorinus": censorinus, "singer": singer, "stobaeus": stobaean_hermetica, "rp": records_of_the_past, "edessa": edessa, "cicero_finibus": cicero_finibus, "porphyry": porphyry, "barlaam": barlaam, "callimachus": callimachus, "egeria": egeria, "cory": cory, "praeparatio": praeparatio, "zachariah": zachariah, "onomasticon": onomasticon, "cicero": cicero, "theocritus": theocritus,
+STEPS = {"horapollo": horapollo, "propertius": propertius, "resgestae": res_gestae, "regimen": hippocrates_regimen, "socrates": god_of_socrates, "style": demetrius_style, "senses": theophrastus_senses, "silvae": statius_silvae, "justin": justin_epitome, "testament": testament_of_our_lord, "gelasian": gelasian_decree, "procopius": procopius, "apollonius": apollonius, "virgin": history_of_the_virgin, "longinus": longinus, "pionius": pionius, "patriarchs": patriarchs, "nicomachus": nicomachus, "censorinus": censorinus, "singer": singer, "stobaeus": stobaean_hermetica, "rp": records_of_the_past, "edessa": edessa, "cicero_finibus": cicero_finibus, "porphyry": porphyry, "barlaam": barlaam, "callimachus": callimachus, "egeria": egeria, "cory": cory, "praeparatio": praeparatio, "zachariah": zachariah, "onomasticon": onomasticon, "cicero": cicero, "theocritus": theocritus,
          "aristophanes": aristophanes, "romances": romances, "ptahhotep": ptahhotep}
 
 if __name__ == "__main__":

@@ -2344,6 +2344,8 @@ ALIASES: dict[str, str] = {
     "on the senses": "On the Senses", "de sensibus": "On the Senses", "theophrastus de sensibus": "On the Senses",
     "hieroglyphics": "Hieroglyphics", "horapollo": "Hieroglyphics", "hieroglyphica": "Hieroglyphics",
     "horapollo hieroglyphics": "Hieroglyphics", "hieroglyphics of horapollo": "Hieroglyphics", "horap": "Hieroglyphics",
+    "res gestae divi augusti": "Res Gestae Divi Augusti", "res gestae": "Res Gestae Divi Augusti", "monumentum ancyranum": "Res Gestae Divi Augusti", "rgda": "Res Gestae Divi Augusti", "res gestae augusti": "Res Gestae Divi Augusti", "deeds of augustus": "Res Gestae Divi Augusti",
+    "regimen": "Regimen", "on regimen": "Regimen", "de victu": "Regimen", "de diaeta": "Regimen", "hippocrates regimen": "Regimen", "hippocrates on regimen": "Regimen", "vict": "Regimen",
     "elegies of propertius": "Elegies of Propertius", "propertius": "Elegies of Propertius", "prop": "Elegies of Propertius",
     "propertius elegies": "Elegies of Propertius", "elegiae": "Elegies of Propertius", "cynthia": "Elegies of Propertius",
     "on style": "On Style", "demetrius on style": "On Style", "de elocutione": "On Style", "demetr eloc": "On Style",
@@ -2857,7 +2859,7 @@ class ScriptureLookup:
                 "cory_ancient_fragments.json",   # Cory, 1832 (scripts/build_cited.py)
                 "callimachus.json",              # Mair's Loeb, 1921 (scripts/build_cited.py; line-chunked)
                 "apollonius_argonautica.json",   # Seaton's Loeb, 1912 (scripts/build_cited.py; line-chunked)
-                "procopius_wars.json", "justin_epitome.json", "statius_silvae.json", "theophrastus_senses.json", "demetrius_on_style.json", "apuleius_god_of_socrates.json", "horapollo.json", "propertius.json",           # Dewing's Loeb, 1914-1919 (scripts/build_cited.py)
+                "procopius_wars.json", "justin_epitome.json", "statius_silvae.json", "theophrastus_senses.json", "demetrius_on_style.json", "apuleius_god_of_socrates.json", "horapollo.json", "propertius.json", "res_gestae.json", "hippocrates_regimen.json",           # Dewing's Loeb, 1914-1919 (scripts/build_cited.py)
             ],
             "jewish": [
                 "singer_prayer_book.json",       # Singer, 1915 (scripts/build_cited.py)
