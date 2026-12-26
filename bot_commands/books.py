@@ -771,6 +771,7 @@ BOOKS_TREE = [
             ("Virgil", ["Aeneid"]),
             ("Ovid", ["Fasti"]),                              # (beside the rest of him, from Perseus)
             ("Statius", ["Thebaid", "Achilleid", "Silvae"]),
+            ("Propertius", ["Elegies of Propertius"]),
             ("Valerius Flaccus", ["Argonautica"]),
         ]),
         ("Drama", [

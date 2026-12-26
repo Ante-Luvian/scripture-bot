@@ -1597,6 +1597,199 @@ def horapollo() -> None:
     save("classical/horapollo.json", "trans. Alexander Turner Cory (1840)", {"Hieroglyphics": chapters})
 
 
+def propertius() -> None:
+    """Propertius, Elegies, trans. H. E. Butler (Loeb, 1912), from the OCR of the Toronto scan (IA
+    propertiuswithen00propuoft), its misreadings corrected against two other scans (propertiu00prop, and the 1916
+    printing propertiuswitha00butlgoog). Only the English pages (headed "THE ELEGIES OF PROPERTIUS BOOK n") are read;
+    the Latin pages, footnotes and Butler's line numbers at paragraph openings left out. Chapter = book.elegy as Butler
+    numbers them (Books I-IV, the usual numbering); a paragraph is a verse."""
+    vocab = _english_vocab()
+    t = _ia("propertiuswithen00propuoft")
+    eng_head = re.compile(r"^\W*T\w*\s+EL\w+\s+OF\s+P\w+\s+[BE]\w\w\w?K\b.*$")
+    lat_head = re.compile(r"SEXT|ELEGIAR|LI\s?BE\s?[RP]")
+    roman_re = re.compile(r"^\W?([IVXl]{1,7}|W)([ab])?\W?$")
+    blocks = [[re.sub(r"\s+", " ", ln).strip() for ln in b.split("\n") if ln.strip()] for b in re.split(r"\n\s*\n", t)]
+    blocks = [b for b in blocks if b]
+    start = next(i for i, b in enumerate(blocks) if eng_head.match(b[0]) and re.search(r"BOOK\s+I\s*$", b[0]))
+    start = max(i for i in range(start) if any(re.fullmatch(r"THE\s+FIRST\s+BOOK", x) for x in blocks[i])) + 1     # (the book's first page has no running head)
+    book, page, raw = 1, [], []                  # (book, blocks of one page), English and Latin alike
+    for b in blocks[start:]:
+        first = b[0]
+        if re.fullmatch(r"INDEX\W*", first):
+            break
+        m = re.fullmatch(r"BOOK\s+(II|III|IV)", first)
+        letters = re.findall(r"[A-Za-z]", first)
+        is_head = eng_head.match(first) or lat_head.search(first) or (
+            len(letters) > 15 and sum(c.isupper() for c in letters) / len(letters) > 0.7 and re.search(r"PR\w*P|EL\w*G", first))
+        if m or is_head:
+            if page:
+                raw.append((book, page))
+            page = []
+            if m:
+                book = {"II": 2, "III": 3, "IV": 4}[m.group(1)]
+            continue
+        page.append(b)
+    if page:
+        raw.append((book, page))
+    # which pages are English: by the share of common English words (the running heads are often misread)
+    eng_words = {"the", "and", "of", "thy", "to", "my", "that", "thou", "is", "with", "in", "her", "me", "a"}
+    lat_words = {"et", "non", "est", "in", "nec", "quae", "tibi", "mihi", "ad", "sed", "cum", "ut", "si", "te"}
+    pages = []
+    for bk, pg in raw:
+        ws = [w.lower() for b in pg for ln in b for w in re.findall(r"[A-Za-z]+", ln)]
+        e, l_ = sum(w in eng_words for w in ws), sum(w in lat_words and w != "in" for w in ws)
+        if e > 2 * l_ and e >= 3:
+            pages.append((bk, pg))
+    cur, count, paras_of = None, {}, {}
+    starts = {1: {5: "Envious, hush now"}, 2: {5: "Is this"}, 3: {3: "Methought I lay", 4: "Caesar our god"},
+              4: {5: "May the", 9: "What time Amphitryon"}}                                       # (elegies whose numeral the OCR lost)
+    for bk, pg in pages:
+        while pg and len(pg[-1]) == 1 and re.fullmatch(r"[\divxlIVXL.,' ]{1,6}|[A-Z]", pg[-1][0]):
+            pg = pg[:-1]                                                   # (page number, signature)
+        import statistics
+        while len(pg) > 1:                                                 # (footnotes, set smaller: longer lines)
+            b0 = pg[-1]
+            med = statistics.median(len(x) for x in b0)
+            if re.match(r"^(?:[1-4](?!\d)|[*†]|\^(?!\^)|\d\s*/)\s*\S", b0[0]) and (len(b0) <= 3 or med > 58) or re.match(r"^[Il]\s", b0[0]) and (len(b0) == 1 or med > 58) \
+                    or len(b0) == 1 and not re.search(r"[a-z]{3}", b0[0]) and not roman_re.fullmatch(b0[0].replace(" ", "")):
+                pg = pg[:-1]
+            else:
+                break
+        keep_, in_fn = [], False                  # (notes: lines over 55 characters, against 47-53 for the text;
+        for b in pg:                              #  Latin: lines under 40, or words mostly not English)
+            ws_ = [w.lower() for ln in b for w in re.findall(r"[A-Za-z]{2,}", ln)]
+            med = statistics.median(len(x) for x in b[:-1]) if len(b) > 1 else len(b[0])
+            if len(b) > 1 and med > 55 and keep_:
+                in_fn = True
+            latin = ws_ and sum(w in vocab for w in ws_) / len(ws_) < 0.6 or len(b) > 2 and med < 40
+            if not in_fn and not (latin and not roman_re.fullmatch(b[0].replace(" ", ""))):
+                keep_.append(b)
+        pg = keep_
+        first_on_page = True
+        for b in pg:
+            rm = roman_re.fullmatch(b[0].replace(" ", "")) if len(b) == 1 else None
+            if rm:
+                n = 15 if rm.group(1) == "W" else roman(rm.group(1).replace("l", "I"))
+                if not rm.group(2):                                    # (Butler's "a", "b" parts stay in the elegy)
+                    expect(n == count.get(bk, 0) + 1 or n == 1,f"Propertius: {bk}.{n} after {bk}.{count.get(bk, 0)}")
+                    count[bk] = n
+                    cur = f"{bk}.{n}"
+                    paras_of[cur] = []
+                first_on_page = False
+                continue
+            if cur is None or not cur.startswith(f"{bk}."):
+                cur = f"{bk}.1"                                        # (each book's first elegy has no numeral)
+                count[bk] = 1
+                paras_of[cur] = []
+            for n_, words in starts.get(bk, {}).items():
+                if b[0].startswith(words) and count[bk] == n_ - 1:
+                    count[bk] = n_
+                    cur = f"{bk}.{n_}"
+                    paras_of[cur] = []
+            numbered = bool(re.match(r"^(?:\d{1,3}|\^+|[\d\^]{2,3})\s+\S", b[0]))
+            text = ""
+            for ln in b:
+                if text.endswith("-") and re.search(r"[A-Za-z]-$", text):
+                    w1, w2 = re.search(r"([A-Za-z]+)-$", text).group(1), re.match(r"[A-Za-z]*", ln).group(0)
+                    keep = (w1 + w2).lower() not in vocab and w1.lower() in vocab and w2.lower() in vocab
+                    text = text + ln if keep else text[:-1] + ln
+                else:
+                    text = (text + " " + ln).strip()
+            text = re.sub(r"^(?:\d{1,3}|\^+|[\d\^]{2,3})\s+(?=\S)", "", text)
+            ps = paras_of[cur]
+            if ps and first_on_page and not numbered:
+                ps[-1] += " " + text                                       # (a paragraph run over a page)
+            else:
+                ps.append(text)
+            first_on_page = False
+    expect([count.get(k) for k in (1, 2, 3, 4)] == [22, 34, 25, 11], f"Propertius: elegies per book {count}")
+    # correct the OCR against the other scans, the whole text at once
+    base = []
+    for key, ps in paras_of.items():
+        base += ["\x01" + key] + [w for p in ps for w in p.split() + ["\x02"]]
+    for ident in ("propertiu00prop", "propertiuswitha00butlgoog"):
+        o = re.sub(r"-\s*\n\s*", "", _ia(ident)).split()
+        base = _ocr_vote(base, [o], vocab)
+    chapters, para = {}, []
+    for w in base:
+        if w.startswith("\x01"):
+            cur = w[1:]
+            chapters[cur] = {}
+        elif w == "\x02":
+            s = " ".join(para)
+            ws_ = [w.lower() for w in re.findall(r"[A-Za-z]+", s)]
+            para = []
+            if not re.search(r"[a-z]{3}", s) or sum(w in lat_words for w in ws_) > sum(w in eng_words for w in ws_):
+                continue                                               # (a stray Latin line, a page number)
+            s = re.sub(r"^(?=\S*[\d^*®»])[\d^*®»\-'\"’i]{1,4}\s+", "", s)  # (Butler's line number, misread)
+            s = re.sub(r"\b(Ah|Oh|alas|Alas|O) 1(?=\s|$)", r"\1!", s)
+            s = re.sub(r"(?<=[a-z]) 1(?=\s+[A-Z]|$)", "!", s)
+            s = re.sub(r"(?<=\s)1(?=\s+[a-z])|^1(?=\s)", "I", s)
+            s = re.sub(r" [>}](?= [A-Z])", "?", s)
+            s = re.sub(r"(?<=[A-Za-z ])\}'?(?=[a-z])", "y", s)
+            s = re.sub(r"[>■_\\•«»®]|\^+'?|(?<=[A-Za-z.,;:!?'\"])\*+|\s\*+(?=\s)", "", s)
+            s = re.sub(r"^([A-Z])([a-zA-Z]*[A-Z][a-zA-Z]*)j?\b", lambda m_: m_.group(1) + m_.group(2).lower(), s)
+            s = re.sub(r"^([A-Z][a-z]+)j\b", r"\1,", s)
+            s = re.sub(r"^([A-Z]) ([A-Z]{2,})\b", lambda m_: m_.group(1) + " " + m_.group(2).lower(), s)
+            s = re.sub(r"(?<=[A-Za-z.,;:!?'\"])[\^*]+|\s[\^*]+(?=\s)", "", s)
+            s = re.sub(r"(?<=[a-z,;:.!?'\"])\^?\d(?=[\s,.;:!?]|$)", "", s)
+            for a_, b_ in (("harff~couch", "hard couch"), ("fresh 111 lias", "fresh Illyrias"), ("0111611", "omen"),
+                           ("A quotation from I. ll. 1, 2. barred", "barred"), ("T-8' ", ""),
+                           ("by J., favour of Hercules the ivory ne'er grows yellow.-' 1 Ad write",
+                            "by favour of Hercules the ivory ne'er grows yellow. And write"),
+                           ("here golden cynthi. p.S IN THE fields OF TIBUR. ANIO,",
+                            "HERE LIES GOLDEN CYNTHIA IN THE FIELDS OF TIBUR. ANIO,"),
+                           ("The elegies of propeutius book iv wouldst", "wouldst"), ("bittei- ness", "bitterness"),
+                           ("ffiileth", "faileth"), ("thedaughter", "the daughter"), ("thoulingerest", "thou lingerest"),
+                           ("luipassionately", "unpassionately"), ("Illyria P", "Illyria?"), ("suppliajit", "suppliant"),
+                           ("depire", "desire"), ("anotlier", "another"), ("thafturn", "that turn"), ("thineeyes", "thine eyes"),
+                           ("rockbotind", "rockbound"), ("thy_joarents", "thy parents"), ("thyjoarents", "thy parents"),
+                           ("tohis", "to his"), ("sheepj", "sheep,"), ("lolcus", "Iolcus"), ("i-ose-leaves", "rose-leaves"),
+                           ("fi iend", "friend"), ("foult", "fault"), ("hei's", "hers"), ("cUmbed", "climbed"),
+                           ("liatest", "hatest"), ("thoumy", "thou, my"), ("of j me", "of me"), ("lovei", "lover"),
+                           ("mayestthou", "mayest thou"), ("With you is lope,", "With you is Antiope,"),
+                           ("deei-drawn", "deep-drawn"), ("tliy", "thy"), ("chfise", "chase"), ("niy", "my"),
+                           ("n-gil,", "Virgil,"), ("nowmakest", "now makest"), ("unsulHed", "unsullied"), ("may est", "mayest"),
+                           ("to your por no", "to your poet; no"), ("tliat", "that"), ("aweaiy", "aweary"),
+                           ("offspiing", "offspring"), ("w ith", "with"), ("wi-etch", "wretch"), ("dooin", "doom"),
+                           ("giantest", "grantest"), ("sunhglit", "sunlight"), ("jiolcd", "poled"), ("I.,iburnian", "Liburnian"),
+                           ("Chary bdis", "Charybdis"), ("spreadinopools", "spreading pools"), ("fanffs", "fangs"),
+                           ("Dai-dan", "Dardan"), ("lulus", "Iulus"), ("})rophetess", "prophetess"), ("rophetess", "prophetess"),
+                           ("towers of A sis", "towers of Assisi"), ("w'e", "we"), ("lacchus", "Iacchus"),
+                           ("theLycomedian", "the Lycomedian"), ("majjle", "maple"), ("city of my!ove", "city of my love"),
+                           ("jiool", "pool"), ("nui'slings", "nurslings"), ("ivymantled", "ivy-mantled"), ("bawdj", "bawd,"),
+                           ("lole", "Iole"), ("my nam.e", "my name"), ("apple-laring", "apple-bearing"), ("ane.w", "anew"),
+                           ("gloiy", "glory"), ("weaiest", "wearest"), ("thankoffering", "thank-offering"),
+                           ("uncle's well-earned rule 2 and", "uncle's well-earned rule and"), ("quafFest", "quaffest"),
+                           ("words.through", "words through"), ("forum } \"", "forum?\""), ("[A7id", "[And"),
+                           ("Ju|)iter", "Jupiter"), ("° lie it mine", "Be it mine"), ("})erfumed", "perfumed"),
+                           ("[/ call", "[I call"), ("Minyae. -— —", "Minyae."),
+                           ("liowsoe'er", "howsoe'er"), ("hai'dstricken", "hard-stricken"), ("on/4he I'ocks", "on the rocks"),
+                           ("M'ould", "Would"), ("Tai-peia's", "Tarpeia's"), ("Ponipey's", "Pompey's"),
+                           ("Phx'ygia's", "Phrygia's"), ("I'hermodon's", "Thermodon's"), ("C'apene", "Capene"),
+                           ("Eui'opeand", "Europe and"), ("Not by old nor", "Not by gold nor"),
+                           ("lower my. glance", "lower my glance"), ("doff's his", "doffs his")):
+                s = s.replace(a_, b_)
+            s = re.sub(r"(?<=[a-z])(?:\]\)|\}\)|\]:\))", "p", s)
+            s = re.sub(r"(?<=[A-Za-z])\}'?", "y", s)
+            s = re.sub(r"(?<=[A-Za-z])3'(?=[a-z])", "y", s)
+            s = re.sub(r"(?<=[A-Za-z])i'(?=[a-z])", "r", s)
+            s = re.sub(r"(?<=[a-z])/(?=')", ",", s)
+            s = re.sub(r"(?<=[a-z])/(?=\s)", ",", s)
+            s = re.sub(r"\s\d{3}(?=\s|$)|(?<=[.!?;:'\"]) [*^]?\d?['’]? (?=[\"A-Z])|\s[*^][\d']*(?=\s)", " ", s)
+            s = re.sub(r"\s+([,.;:!?])", r"\1", s)
+            s = re.sub(r"\s+", " ", s).strip()
+            if chapters[cur] and s[:1].islower():
+                last = str(len(chapters[cur]))
+                chapters[cur][last] += " " + s                         # (a paragraph run over a page)
+                continue
+            chapters[cur][str(len(chapters[cur]) + 1)] = s
+            para = []
+        else:
+            para.append(w)
+    save("classical/propertius.json", "trans. H. E. Butler (1912)", {"Elegies of Propertius": chapters})
+
+
 def demetrius_style() -> None:
     """Demetrius, On Style, trans. W. Rhys Roberts (1902), from attalus.org's copy (old/demetr1-5.html, once at
     classicpersuasion.org), which numbers the sections 1-304: chapter = section, a paragraph a verse. Attalus's links to
@@ -1919,7 +2112,7 @@ def history_of_the_virgin() -> None:
                                                  for p, vs in sorted(pages.items())}})
 
 
-STEPS = {"horapollo": horapollo, "socrates": god_of_socrates, "style": demetrius_style, "senses": theophrastus_senses, "silvae": statius_silvae, "justin": justin_epitome, "testament": testament_of_our_lord, "gelasian": gelasian_decree, "procopius": procopius, "apollonius": apollonius, "virgin": history_of_the_virgin, "longinus": longinus, "pionius": pionius, "patriarchs": patriarchs, "nicomachus": nicomachus, "censorinus": censorinus, "singer": singer, "stobaeus": stobaean_hermetica, "rp": records_of_the_past, "edessa": edessa, "cicero_finibus": cicero_finibus, "porphyry": porphyry, "barlaam": barlaam, "callimachus": callimachus, "egeria": egeria, "cory": cory, "praeparatio": praeparatio, "zachariah": zachariah, "onomasticon": onomasticon, "cicero": cicero, "theocritus": theocritus,
+STEPS = {"horapollo": horapollo, "propertius": propertius, "socrates": god_of_socrates, "style": demetrius_style, "senses": theophrastus_senses, "silvae": statius_silvae, "justin": justin_epitome, "testament": testament_of_our_lord, "gelasian": gelasian_decree, "procopius": procopius, "apollonius": apollonius, "virgin": history_of_the_virgin, "longinus": longinus, "pionius": pionius, "patriarchs": patriarchs, "nicomachus": nicomachus, "censorinus": censorinus, "singer": singer, "stobaeus": stobaean_hermetica, "rp": records_of_the_past, "edessa": edessa, "cicero_finibus": cicero_finibus, "porphyry": porphyry, "barlaam": barlaam, "callimachus": callimachus, "egeria": egeria, "cory": cory, "praeparatio": praeparatio, "zachariah": zachariah, "onomasticon": onomasticon, "cicero": cicero, "theocritus": theocritus,
          "aristophanes": aristophanes, "romances": romances, "ptahhotep": ptahhotep}
 
 if __name__ == "__main__":

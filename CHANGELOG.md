@@ -4,6 +4,9 @@ What's new, newest first. When the bot starts after an update, she posts any
 entries a server hasn't seen yet to that server's changelog channel
 (`!changelogsetup #channel`); anyone can read recent ones with `!changelog`.
 
+## 2026-12-25 · The Elegies of Propertius
+- 🏛️ **New: the *Elegies* of Propertius.** Love poems by a Roman poet of Augustus' day (1st century BC), most of them to or about his mistress Cynthia, with later poems on the legends of Rome. They include Hylas carried off by the water-nymphs, and Cynthia's ghost coming back to scold him. Butler's prose translation (1912), cited book.elegy in the usual four-book numbering, a paragraph a verse: `!verse Propertius 1.20` for Hylas, `!verse Propertius 4.7` for the ghost.
+
 ## 2026-12-25 · Justin, Statius' Silvae, Horapollo and three more
 - 🏛️ **New: Justin's *Epitome of Pompeius Trogus*.** A Roman's short version (2nd-4th century) of a lost 44-book world history: Assyria, Persia, Greece, Alexander and his successors, Carthage, Parthia, Spain. Much of it survives nowhere else. Watson's translation (1853), cited book.chapter with Justin's sections as verses: `!verse Justin Epitome 13.1` for the death of Alexander, `!verse Trogus 44.5`.
 - 🏛️ **New: Statius' *Silvae*.** Short occasional poems by the poet of the *Thebaid* (1st century): a villa on the Bay of Naples, a birthday poem for the dead Lucan, a lament for a lost father, a famous prayer to Sleep. Slater's prose translation (1908), cited book.poem; verse 1 is each poem's summary, then its paragraphs: `!verse Silvae 5.4` for the prayer to Sleep, `!verse Statius Silvae 2.7` for Lucan.

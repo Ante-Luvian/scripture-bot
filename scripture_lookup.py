@@ -2344,6 +2344,8 @@ ALIASES: dict[str, str] = {
     "on the senses": "On the Senses", "de sensibus": "On the Senses", "theophrastus de sensibus": "On the Senses",
     "hieroglyphics": "Hieroglyphics", "horapollo": "Hieroglyphics", "hieroglyphica": "Hieroglyphics",
     "horapollo hieroglyphics": "Hieroglyphics", "hieroglyphics of horapollo": "Hieroglyphics", "horap": "Hieroglyphics",
+    "elegies of propertius": "Elegies of Propertius", "propertius": "Elegies of Propertius", "prop": "Elegies of Propertius",
+    "propertius elegies": "Elegies of Propertius", "elegiae": "Elegies of Propertius", "cynthia": "Elegies of Propertius",
     "on style": "On Style", "demetrius on style": "On Style", "de elocutione": "On Style", "demetr eloc": "On Style",
     "demetrius": "On Style", "peri hermeneias demetrius": "On Style", "eloc": "On Style",
     "on the god of socrates": "On the God of Socrates", "god of socrates": "On the God of Socrates",
@@ -2855,7 +2857,7 @@ class ScriptureLookup:
                 "cory_ancient_fragments.json",   # Cory, 1832 (scripts/build_cited.py)
                 "callimachus.json",              # Mair's Loeb, 1921 (scripts/build_cited.py; line-chunked)
                 "apollonius_argonautica.json",   # Seaton's Loeb, 1912 (scripts/build_cited.py; line-chunked)
-                "procopius_wars.json", "justin_epitome.json", "statius_silvae.json", "theophrastus_senses.json", "demetrius_on_style.json", "apuleius_god_of_socrates.json", "horapollo.json",           # Dewing's Loeb, 1914-1919 (scripts/build_cited.py)
+                "procopius_wars.json", "justin_epitome.json", "statius_silvae.json", "theophrastus_senses.json", "demetrius_on_style.json", "apuleius_god_of_socrates.json", "horapollo.json", "propertius.json",           # Dewing's Loeb, 1914-1919 (scripts/build_cited.py)
             ],
             "jewish": [
                 "singer_prayer_book.json",       # Singer, 1915 (scripts/build_cited.py)
