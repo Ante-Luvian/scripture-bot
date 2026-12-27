@@ -4,6 +4,11 @@ What's new, newest first. When the bot starts after an update, she posts any
 entries a server hasn't seen yet to that server's changelog channel
 (`!changelogsetup #channel`); anyone can read recent ones with `!changelog`.
 
+## 2026-12-27 · Cicero's On the Laws, On Fate and Paradoxes
+- 🏛️ **New: Cicero's *On the Laws*.** The companion to his *Republic*: a dialogue with his brother Quintus and his friend Atticus, walking by the river at his country home. It covers where law comes from (nature and right reason, not votes), then the laws of religion and of the magistrates he would give his ideal state. Books 1-3, all that survives. Yonge's translation (1853), cited book.chapter: `!verse De Legibus 1.6`, `!verse On the Laws 2.8`.
+- 🏛️ **New: Cicero's *On Fate*.** What is left of his short treatise on fate and free will, arguing against the Stoic Chrysippus that not everything is fixed in advance. Yonge's translation, by chapter: `!verse De Fato 17`. *De Fato* now opens Cicero's. Plutarch's essay of the same name is still `!verse Of Fate 1`.
+- 🏛️ **New: Cicero's *Paradoxes of the Stoics*.** Six short speeches defending Stoic sayings that sound absurd, such as "virtue is the only good", "every fool is a madman" and "only the wise man is free". Edmonds's translation (1860). The chapter is the paradox, and chapter 0 is the dedication to Brutus: `!verse Paradoxa Stoicorum 5`.
+
 ## 2026-12-27 · Dionysius' Roman Antiquities, Dio Chrysostom, the Alexiad and more
 - 🏛️ **New: Dionysius of Halicarnassus' *Roman Antiquities*.** A Greek history of Rome from its legendary beginnings to the first war with Carthage, written under Augustus: Aeneas, Romulus, the kings, the early republic. Books 1-11 complete, 12-20 in the excerpts that survive. Cary's translation (1937-50), cited book.chapter:section: `!verse Dion. Hal. Ant. Rom. 1.89.1`, `!verse Roman Antiquities 2.7`.
 - 🏛️ **New: Dio Chrysostom's *Discourses*.** Eighty speeches and essays by a Greek orator and philosopher of the 1st-2nd century: on kingship for the emperor Trajan, the hunters of Euboea, Pheidias' statue of Zeus at Olympia. Cohoon and Crosby's translation, cited discourse:section: `!verse Dio Chrysostom 12:27`, `!verse Dio Chrys. Or. 7.1`.

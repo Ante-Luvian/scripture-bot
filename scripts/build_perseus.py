@@ -50,8 +50,8 @@ SKIP_WORKS = {("Plato", "Alcibiades 1"), ("Plato", "Alcibiades 2"), ("Plato", "L
               # author, so the check below took these for other authors' works and added "Virgil: Aeneid" beside them
               ("P. Vergilius Maro (Virgil)", "Aeneid"), ("Plutarch", "De Iside et Osiride")}
 # titles the bot already reads as another book's alias (De Officiis is Ambrose's On the Duties of the Clergy, Hippolytus
-# the Church Father, Epitome the Formula of Concord's): these keep their author in their name, or they can't be opened
-ALIAS_TAKEN = {"de officiis", "hippolytus", "epitome"}
+# the Church Father, Epitome the Formula of Concord's, De Fato Cicero's): these keep their author in their name, or they can't be opened
+ALIAS_TAKEN = {"de officiis", "hippolytus", "epitome", "de fato"}
 # translations on disk that their work's __cts__.xml doesn't list (so the catalogue never saw them): Yonge's Cicero,
 # the speeches of 57-45 BC, Pro Sestio, Pro Caelio, Pro Milone and the rest (each file's own header names Yonge)
 UNCATALOGUED = {f"phi0474.phi{n:03d}.perseus-eng1": "Yonge, Charles Duke, translator." for n in range(20, 35)}

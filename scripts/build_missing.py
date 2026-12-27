@@ -14,6 +14,8 @@ public-domain or freely licensed English exists. One step a work:
   dionysius    Dionysius of Halicarnassus, Roman Antiquities (Cary; LacusCurtius)
                                                                   -> classical/dionysius_roman_antiquities.json
   aelian       Aelian, Various History (Stanley, 1665; penelope.uchicago.edu/aelian) -> classical/aelian_various_history.json
+  laws         Cicero, On the Laws and On Fate (Yonge, 1853; two archive.org scans) -> classical/cicero_laws_fate.json
+  paradoxes    Cicero, Paradoxes (Edmonds, 1860; archive.org scans)          -> classical/cicero_paradoxes.json
   horace       Horace, Epistles (Conington, 1870; Gutenberg 5419)              -> classical/horace_epistles.json
   lucian       Lucian, Hermotimus and Apology (Fowler, 1905; Gutenberg 6585); Plutarch, On the Pythian Oracles
                (Goodwin, 1870; Gutenberg 78851)                  -> classical/lucian_fowler.json, plutarch_morals_more.json
@@ -752,8 +754,358 @@ def hippocrates_jones() -> None:
          {"Nature of Man": _verses(works[0]), "Regimen in Health": _verses(works[1])})
 
 
+# ── shared: archive.org OCR, two or three copies read against each other ─────
+#
+# The Toronto scans' OCR is good but not clean: it drops the hyphen of a word broken over a line, misreads a letter
+# here and there (veiy, }rour, Scsevola for Scaevola), and runs the footnotes into the text. So: the running heads and
+# the notes are taken out (from the plain text, or for a book whose notes fill half its pages, from the _djvu.xml by
+# the notes' smaller type); broken words are joined where the library's own English knows the whole word; and where a
+# word of one copy is one that English doesn't know, another scan of the same printing is read at that place.
+
+_VOCAB = None
+
+
+def _vocab():
+    """word counts of the library's classical shelf, which is English enough to judge an OCR reading by"""
+    global _VOCAB
+    if _VOCAB is None:
+        import json
+        from collections import Counter
+        c = Counter()
+
+        def walk(o):
+            if isinstance(o, str):
+                c.update(re.findall(r"[a-z]+", o.lower()))
+            elif isinstance(o, dict):
+                for v in o.values():
+                    walk(v)
+        for p in sorted((ROOT / "data" / "classical").rglob("*.json")):
+            if p.name not in ("index.json", "aliases.json", "originals.json"):
+                walk(json.loads(p.read_text(encoding="utf-8")).get("books", {}))
+        _VOCAB = c
+    return _VOCAB
+
+
+def _ocr_body(t: str, heads: str) -> str:
+    """the running text of a stretch of plain OCR: running heads (heads: a regex for their words) with their page
+    numbers, printer's signatures, and each page's footnotes (from a line opening with a note mark, or the run of long
+    lines a note's smaller type makes, to the page's foot) removed"""
+    import statistics
+    t = re.sub(r"(?m)^[^\S\n]*DE\s+[NXK]AT\.?\s+ETC.*$|^[^\S\n]*[A-Z]{1,2}[^\S\n]*\d?[^\S\n]*$|^[^\S\n]*\d{1,3}[^\S\n]*$", "", t)
+    head = re.compile(r"(?m)^[^\S\n]*(?:[\dA-Za-z^]{1,5}[.:]?[^\S\n]+){0,3}(?:" + heads
+                      + r")\W{0,3}(?:[^\S\n]+[\dA-Za-z]{1,5}\.?){0,3}[^\S\n]*$")
+    med = statistics.median(len(l.rstrip()) for l in t.split("\n") if l.strip())
+    pages = []
+    for pg in head.split(t):
+        ls = pg.split("\n")
+        idx = [i for i, l in enumerate(ls) if l.strip()]
+        for k, i in enumerate(idx[2:], 2):
+            l, nxt = ls[i], ls[idx[k + 1]] if k + 1 < len(idx) else ""
+            if (re.match(r"[^\S\n]*(?:[1-9]|[*†‡§^])[^\S\n]{1,3}(?=[\"“‘'(A-Za-z])", l)
+                    and not re.match(r"[^\S\n]*\d[^\S\n]+[A-Z]{2,}\b", l)) or \
+                    (len(l.rstrip()) > med * 1.22 and len(nxt.rstrip()) > med * 1.22
+                     and all(len(ls[j].rstrip()) > med * 1.1 or j == idx[-1] for j in idx[k:])):
+                ls = ls[:i]
+                break
+        pages.append("\n".join(ls).strip("\n"))
+    return _rejoin_pages(pages)
+
+
+def _rejoin_pages(pages: list) -> str:
+    """pages run together, a paragraph carried over a page joined up again"""
+    text = ""
+    for pg in pages:
+        if not pg.strip():
+            continue
+        if text and (re.match(r"\s*[a-z]", pg) or not re.search(r"[.!?:\"”’\]]\s*$", text)) \
+                and not re.match(r"\s*(?:[IVXLC]+\.\s|[A-Z\s.,]{8,}\n)", pg):
+            text = text.rstrip() + "\n" + pg.lstrip()
+        else:
+            text += "\n\n" + pg
+    return text
+
+
+def _djvu_body(ident: str, heads: str) -> str:
+    """a book's text from its archive.org _djvu.xml, the body type only: on each page the running head dropped, and
+    everything from where the notes' smaller type starts to the page's foot; headings in capitals kept at any size"""
+    import statistics
+    import urllib.request
+    path = ROOT / "scripts" / ".cache" / "ia" / f"{ident}_djvu.xml"
+    if not path.exists():
+        path.write_bytes(urllib.request.urlopen(urllib.request.Request(
+            f"https://archive.org/download/{ident}/{ident}_djvu.xml",
+            headers={"User-Agent": "ScriptureBotCorpusBuilder/1.0"}), timeout=300).read())
+    word = re.compile(r'coords="(\d+),(\d+),(\d+),(\d+)[^"]*"[^>]*>([^<]*)</WORD>')
+    pages = []
+    for pg in re.split(r"<OBJECT ", path.read_text(encoding="utf-8", errors="replace"))[1:]:
+        lines = []
+        for par in re.findall(r"<PARAGRAPH>(.*?)</PARAGRAPH>", pg, re.S):
+            for k, line in enumerate(re.findall(r"<LINE>(.*?)</LINE>", par, re.S)):
+                ws = word.findall(line)
+                if ws:
+                    hs = sorted(int(w[1]) - int(w[3]) for w in ws)
+                    lines.append((hs[len(hs) // 2], " ".join(html.unescape(w[4]).strip() for w in ws), k == 0))
+        pages.append(lines)
+    small = statistics.median(h for p in pages for h, t, _ in p if len(t) > 40) * 0.93
+    out = []
+    for lines in pages:
+        if lines and (re.search(heads, lines[0][1]) or re.fullmatch(r"[\divxlcIVXLC.\s]{1,8}", lines[0][1])):
+            lines = lines[1:]
+        keep = []
+        for i, (h, t, first) in enumerate(lines):
+            heading = sum(c.isupper() for c in t) > 0.6 * sum(c.isalpha() for c in t) and len(t) < 140
+            nxt = lines[i + 1] if i + 1 < len(lines) else None
+            if not heading and h < small and keep and (nxt is None or nxt[0] < small or re.match(r"[1-9i*†]\s", t)
+                                                       or sum(l[0] < small for l in lines[i:i + 4]) >= 3):
+                break
+            keep.append(("\n" if first and keep else "") + t)
+        out.append("\n".join(keep))
+    return _rejoin_pages(out)
+
+
+def _unbreak(t: str) -> str:
+    """a word broken over a line end, with its hyphen or (as the Toronto OCR has it) without, made whole where the
+    library's English knows the whole word better than its halves"""
+    V = _vocab()
+
+    def join(m):
+        a, hy, b = m.group(1), m.group(2), m.group(3)
+        fa, fb, fj = V[a.lower()], V[b.lower()], V[(a + b).lower()]
+        if hy:
+            return a + b if fj or not (fa and fb) else f"{a}-{b}"
+        return a + b if fj and (not fa or not fb or fj * 20 >= min(fa, fb)) else f"{a} {b}"
+    return re.sub(r"([A-Za-z]+)(-?)[^\S\n]*\n[^\S\n]*([A-Za-z]+)", join, t)
+
+
+def _notemarks(t: str) -> str:
+    t = re.sub(r"(?<=[A-Za-z.,;:!?’”'\")\]])(?:[1-9]|[*†‡^])(?=[\s.,;:]|$)", "", t)
+    t = re.sub(r"(?<=[?.!;,:])[^\S\n]+[*^†](?=\s)", "", t)                         # (a note mark standing alone)
+    t = re.sub(r"(?<=[a-z])[^\S\n]+[12](?:[^\S\n]+[JI*^])?(?=\s+[A-Z])", "?", t)   # (a question mark read as 1 or 2)
+    return re.sub(r"(?<=\s)0(?= [A-Z])", "O", t)
+
+
+_TOK = re.compile(r"[A-Za-z]+|\d+|[^\w\s]")
+
+
+def _vote(base: str, alts: list) -> str:
+    """the base copy, where a word of it isn't English the library knows and another copy's reading at that place
+    is, given that reading; a damaged stretch (a third of its words unknown) given the other copy's whole"""
+    import difflib
+    V = _vocab()
+
+    def good(tok):
+        return (tok.isalpha() and V[tok.lower()] > 0) or tok in ".,;:!?'\"()[]—-‘’“”"
+    btoks = list(_TOK.finditer(base))
+    bw = [m.group(0) for m in btoks]
+    edits = {}
+    for alt in alts:
+        aw = _TOK.findall(alt)
+        ops = difflib.SequenceMatcher(None, [w.lower() for w in bw], [w.lower() for w in aw], autojunk=False).get_opcodes()
+        merged = []                         # (differences with no more than two words agreeing between them, as one)
+        for op in ops:
+            if merged and merged[-1][0] != "equal" and (op[0] != "equal" or op[2] - op[1] <= 2):
+                m = merged.pop()
+                merged.append(("replace", m[1], op[2], m[3], op[4]))
+            else:
+                merged.append(op)
+        for op, i1, i2, j1, j2 in merged:
+            seg, rep = bw[i1:i2], aw[j1:j2]
+            if op == "replace" and 3 < len(seg) <= 40 and rep and len(rep) <= 40 and \
+                    sum(not good(w) for w in seg) * 3 >= len(seg) and sum(good(w) for w in rep) >= 0.9 * len(rep) \
+                    and 0.4 <= len(rep) / len(seg) <= 2.5 and not any(k[0] < i2 and k[1] > i1 for k in edits):
+                edits[(i1, i2)] = [w for w in rep if good(w)]
+        for op, i1, i2, j1, j2 in ops:
+            if op == "equal" or any(k[0] < i2 and k[1] > i1 for k in edits):
+                continue
+            seg, rep = bw[i1:i2], aw[j1:j2]
+            if op == "replace" and len(seg) <= 3 and 0 < len(rep) <= 3 and not all(map(good, seg)) and all(map(good, rep)):
+                edits[(i1, i2)] = rep
+            elif op == "delete" and len(seg) <= 2 and not any(map(good, seg)):
+                edits[(i1, i2)] = []
+    out, pos = [], 0
+    for (i1, i2), rep in sorted(edits.items()):
+        s, e = btoks[i1].start(), btoks[i2 - 1].end()
+        if s < pos:
+            continue
+        txt = ""
+        for w in rep:
+            txt += w if not txt or re.fullmatch(r"[.,;:!?’”)\]]", w) or txt.endswith(("(", "[", "‘", "“")) else " " + w
+        out.append(base[pos:s] + txt)
+        pos = e
+    out.append(base[pos:])
+    return "".join(out)
+
+
+_RESPELL = [("sse", "ae"), ("se", "ae"), ("ce", "ae"), ("oe", "ae"), ("ae", "oe"), ("rn", "m"), ("ii", "u"), ("iu", "in"),
+            ("x", "u"), ("h", "b"), ("b", "h"), ("c", "e"), ("e", "c"), ("i", "l"), ("l", "i"), ("u", "n"), ("n", "u"),
+            ("tt", "u"), ("v", "y"), ("y", "v"), ("j", "y"), ("ri", "n"), ("in", "m"), ("o", "e"), ("e", "o"), ("a", "e"),
+            ("s", "a")]
+
+
+def _respell(t: str) -> str:
+    """a word the library's English doesn't know made one it knows by undoing one common misreading (ae read as se,
+    m as rn, b as h...)"""
+    V = _vocab()
+
+    def fix(m):
+        w = m.group(0)
+        if V[w.lower()] or len(w) < 3:
+            return w
+        for a, b in _RESPELL:
+            for k in [i for i in range(len(w)) if w.lower().startswith(a, i)]:
+                c = w[:k] + (b.upper() if w[k:k + len(a)].isupper() else b) + w[k + len(a):]
+                if V[c.lower()] >= 3:
+                    return c
+        return w
+
+    def r_for(m):                                                 # (r read as i')
+        c = m.group(0).replace("i'", "r")
+        return c if V[c.lower()] else m.group(0)
+    t = re.sub(r"\b[A-Za-z]+i'[a-z]+\b", r_for, t)
+    return re.sub(r"[A-Za-z]+", fix, t)
+
+
+def _ocr_paras(t: str) -> list:
+    """paragraphs; one opening in lower case (after a verse quoted, or a line of a law) joined to the one before"""
+    from collections import Counter
+    forms = Counter(re.findall(r"\b[A-Za-z][a-z]+\b", t))
+
+    def sentence_case(m):                      # (a name stays capitalised, as the rest of the text has it)
+        words = m.group(2).split(" ")
+        words = [w if i == 0 and len(w) == 1 else
+                 (w[0] + w[1:].lower() if i == 0 or forms[w[0] + w[1:].lower()] >= forms[w.lower()] else w.lower())
+                 for i, w in enumerate(words)]
+        return m.group(1) + " ".join(words)
+    out = []
+    for p in re.split(r"\n\s*\n", t):
+        p = re.sub(r"\s+([,;:.!?])", r"\1", re.sub(r"\s+", " ", p).strip())
+        p = re.sub(r"\*(?:\s*\*)+", "…", p).replace("*", "")         # (asterisks marking a gap: one mark; a stray one)
+        if not re.search(r"[A-Za-z]{3}", p):
+            continue
+        p = re.sub(r"^((?:[IVXLC]+\. )?[*…\s]*)((?:[A-Z]+ )*[A-Z]{2,})(?=[,;]? [a-z])", sentence_case, p)   # (opening words in capitals)
+        if out and re.match(r"[a-z]", p):
+            out[-1] += "\n" + p
+        else:
+            out.append(p)
+    return out
+
+
+def _ocr_copies(idents: list, start: str, end: str, heads: str, djvu=False) -> list:
+    """the paragraphs of a stretch (start, end: regexes) of a book scanned more than once, the first copy read
+    against the rest"""
+    texts = []
+    for ident in idents:
+        t = _djvu_body(ident, heads) if djvu else _ia(ident)
+        if djvu:
+            t = re.sub(r"[^\S\n]*(?:\d{1,3}[^\S\n]+)?(?:PA[RE]\.?\s*\S{1,4}\.?\s+)?(?:" + heads
+                       + r")\.?(?:\s+PA[RE]\.?\s*\S{1,4}\.?)?(?:[^\S\n]+\d{1,3})?", " ", t)
+        a = re.search(start, t)
+        b = re.search(end, t[a.end():]) if a else None
+        if not b:
+            print(f"  ({ident}: the stretch not found, left out)")
+            continue
+        seg = t[a.end():a.end() + b.start()]
+        texts.append(_unbreak(_notemarks(seg if djvu else _ocr_body(seg, heads))))
+    expect(len(texts) >= 2, f"{idents[0]}: {len(texts)} copies")
+    return _ocr_paras(_respell(_vote(texts[0], texts[1:])))
+
+
+def _fixes(paras: list, fixes: list) -> list:
+    """the few readings no copy has right, each of which must be found"""
+    text = "\n\n".join(paras)
+    for a, b in fixes:
+        if not (a in text if isinstance(a, str) else re.search(a, text)):
+            print(f"  (fix not needed: {a})")
+        text = text.replace(a, b) if isinstance(a, str) else re.sub(a, b, text)
+    return text.split("\n\n")
+
+
+def _ocr_chapters(paras: list, what: str, gap=3) -> dict:
+    """{chapter: [paragraphs]} where a paragraph opens with the next chapter's numeral ("IV. ..."); what comes before
+    the first, in italics, at the head of chapter 1"""
+    out, cur, lead = {}, 0, []
+    for p in paras:
+        m = re.match(r"([IVXLC]+)\. (?=\S)", p)
+        if m and cur < roman(m.group(1)) <= cur + gap:
+            cur = roman(m.group(1))
+            out[str(cur)] = lead + [p[m.end():]]
+            lead = []
+        elif cur == 0:
+            lead.append(p if p.startswith("[") else f"*{p.replace('*', '')}*")
+        else:
+            out[str(cur)].append(p)
+    return out
+
+
+# ── Cicero, On the Laws and On Fate (Yonge); the Paradoxes (Edmonds) ──────────
+
+def cicero_laws_fate() -> None:
+    """Yonge's revision of Barham (Bohn, 1853), from the Toronto copy of the 1878 reprint (treatisesofcicer00ciceuoft)
+    read against the 1853 (treatisescicero00ciceuoft): On the Laws, books I-III by book.chapter, and what survives of
+    On Fate by chapter. The introductions to the books and the translator's preface in italics at the head of the
+    first chapter; the notes and the fragments of the lost books of the Laws left out."""
+    copies = ["treatisesofcicer00ciceuoft", "treatisescicero00ciceuoft"]
+    fate = _ocr_copies(copies, r"\n\s*ON\s+FATE\.\s*\n", r"ON\s+THE\s+COMMONWEALTH", r"[O0][NXP]\s+[FP]ATE")
+    fate = _fixes(fate, [("Op all", "Of all"), ("}rour", "your"), ("apyos Aoyos", "ἀργὸς λόγος"), ("CEdipus", "Œdipus"),
+                         ("Pos'do-nius", "Posidonius"), (re.compile(r" \([^()\s]*[\^/][^()\s]*\)"), ""),
+                         ("is lost.] I. … THAT", "is lost.]\n\nI. … That")])
+    fate_ch = _ocr_chapters([p for p in fate if p != "PREFACE BY THE ORIGINAL TRANSLATOR."], "On Fate")
+    laws = _ocr_copies(copies, r"\n\s*ON\s+THE\s+LAWS\.\s*\n(?=\s*BOOK)", r"\n\s*FRAGMENTS\.", r"[O0][NX]\s+TH[EB]\s+LAWS")
+    laws = _fixes(laws, [("Ti'fi/3o£", "τύμβος"), ("Lacedecmon", "Lacedaemon"),
+                         ("xmderstanding", "understanding"), ("eveiy", "every"), (" iu this", " in this"), ("suchas", "such as"),
+                         ("vivd voce", "vivâ voce"), ("ncenice", "næniæ"), ("^Elius", "Ælius"),
+                         ("(vo/xos)", "(νόμος)"), ("ve/u.w", "νέμω"), ("MCIVTIKT)", "μαντική"),
+                         ("vop.o<j>v\\.a.Kes", "νομοφύλακες")])
+    books, cur = {}, None
+    for p in laws:
+        m = re.fullmatch(r"\*?BOOK\s+(\S+?)\.?\*?", p)
+        if m:
+            cur = {"L": 1, "I": 1, "II": 2, "IIJ": 3, "III": 3}.get(m.group(1).replace("*", ""), (cur or 0) + 1)
+            books[cur] = []
+            continue
+        if cur and not re.fullmatch(r"\*?INTRODUCTION\s+TO\s+THE\s+\w+\s+BOOK[.,]?\*?", p):
+            books[cur].append(p)
+    expect(sorted(books) == [1, 2, 3], f"Laws: books {sorted(books)}")
+    laws_ch = {}
+    for b, ps in books.items():
+        ch = _ocr_chapters(ps, f"Laws {b}")
+        expect(len(ch) > 15, f"Laws {b}: {len(ch)} chapters")
+        laws_ch.update({f"{b}.{c}": v for c, v in ch.items()})
+    expect(len(fate_ch) == 20, f"On Fate: {len(fate_ch)} chapters")
+    save("classical/cicero_laws_fate.json", "trans. C. D. Yonge (1853)",
+         {"Cicero: On the Laws": _verses(laws_ch), "Cicero: On Fate": _verses(fate_ch)})
+
+
+def cicero_paradoxes() -> None:
+    """Edmonds's translation (New York, 1860), from the Toronto copy (cicerosthreebook00ciceuoft) read against the
+    1871 reprint (threebooksofoffi00cice); its notes, long quotations from Johnson, South and Bacon that fill half of
+    most pages, taken out by their smaller type. Chapter = paradox, the address to Brutus chapter 0; verse = a
+    paragraph, the paradox's thesis in italics at its head."""
+    paras = _ocr_copies(["cicerosthreebook00ciceuoft", "cicerosthreeboo00cice", "threebooksofoffi00cice"],
+                        r"ADDRESSED\s+TO\s+M\S*\s+\S+\.?\s*\n", r"\n\s*(?:THE\s*\n\s*)?VISION\s+OF\s+SCIPIO",
+                        r"C\S{3,5}O.S\s+PA\S{5,7}S", djvu=True)
+    paras = _fixes(paras, [(re.compile(r"middling, in yours next to nothing, and in mine sufficient — T speak .*?Lucius Paulus"),
+                            "middling, in yours next to nothing, and in mine sufficient — I shall speak to the subject. Now "
+                            "if facts are to be weighed and estimated by us, whether are we more to esteem — the money of "
+                            "Pyrrhus which he sent to Fabricius, or the continency of Fabricius for refusing that money? — "
+                            "the gold of the Samnites, or the answer of Manius Curius? — the inheritance of Lucius Paulus")])
+    out, cur = {"0": []}, "0"
+    for p in paras:
+        m = re.fullmatch(r"PARADOX\s+([IVX]+)\.?", p)
+        if m:
+            cur = str(roman(m.group(1)))
+            out[cur] = []
+        elif cur != "0" and not out[cur] and p.upper() == p:
+            out[cur].append(f"*{p[0] + p[1:].lower()}*")
+        else:
+            out[cur].append(p)
+    expect(list(out) == ["0", "1", "2", "3", "4", "5", "6"] and all(len(v) > 1 for v in out.values()),
+           f"Paradoxes: {[(k, len(v)) for k, v in out.items()]}")
+    save("classical/cicero_paradoxes.json", "trans. Cyrus R. Edmonds (1860)", {"Cicero: Paradoxes": _verses(out)})
+
+
 STEPS = {"hippocrates": hippocrates_jones, "imagines": imagines, "summa": summa, "lucian": lucian_plutarch, "malmesbury": malmesbury, "cassiodorus": cassiodorus, "apostolic": apostolic_tradition, "rhetoric": cicero_rhetoric, "berkeley": berkeley,
-         "horace": horace_epistles, "beowulf": beowulf, "republic": cicero_republic, "cleanthes": cleanthes, "alexiad": alexiad, "rutilius": rutilius, "oppian": oppian, "dio": dio_chrysostom, "dionysius": dionysius_ra, "aelian": aelian}
+         "horace": horace_epistles, "beowulf": beowulf, "republic": cicero_republic, "cleanthes": cleanthes, "alexiad": alexiad, "rutilius": rutilius, "oppian": oppian, "dio": dio_chrysostom, "dionysius": dionysius_ra, "aelian": aelian, "laws": cicero_laws_fate, "paradoxes": cicero_paradoxes}
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or list(STEPS):

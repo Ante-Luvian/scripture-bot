@@ -808,7 +808,7 @@ BOOKS_TREE = [
         ]),
         ("Philosophy", [
             ("Cicero", ["On Old Age", "Scipio's Dream", "Tusculan Disputations", "On the Nature of the Gods",
-                        "On the Chief Good and Evil", "Academic Questions", "Cicero: On the Republic", "Cicero: On Invention", "Cicero: Orator",
+                        "On the Chief Good and Evil", "Academic Questions", "Cicero: On the Republic", "Cicero: On the Laws", "Cicero: On Fate", "Cicero: Paradoxes", "Cicero: On Invention", "Cicero: Orator",
                         "Cicero: Topics", "Cicero: Oratorical Partitions", "Cicero: On the Best Style of Orators"]),
             ("Seneca", [
                 "Moral Letters to Lucilius", "On Providence", "On the Firmness of the Wise Man", "On Anger",
