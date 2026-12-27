@@ -16,6 +16,9 @@ public-domain or freely licensed English exists. One step a work:
   aelian       Aelian, Various History (Stanley, 1665; penelope.uchicago.edu/aelian) -> classical/aelian_various_history.json
   laws         Cicero, On the Laws and On Fate (Yonge, 1853; two archive.org scans) -> classical/cicero_laws_fate.json
   paradoxes    Cicero, Paradoxes (Edmonds, 1860; archive.org scans)          -> classical/cicero_paradoxes.json
+  proclus      Proclus on Euclid I, with Taylor's Dissertation and History (Taylor, 1788-89; Gutenberg 74253, 79455)
+                                                                  -> classical/proclus_euclid.json
+  mysteries    Taylor, The Eleusinian and Bacchic Mysteries (1791; ed. Wilder 1891; Wikisource) -> classical/taylor_mysteries.json
   horace       Horace, Epistles (Conington, 1870; Gutenberg 5419)              -> classical/horace_epistles.json
   lucian       Lucian, Hermotimus and Apology (Fowler, 1905; Gutenberg 6585); Plutarch, On the Pythian Oracles
                (Goodwin, 1870; Gutenberg 78851)                  -> classical/lucian_fowler.json, plutarch_morals_more.json
@@ -1104,8 +1107,180 @@ def cicero_paradoxes() -> None:
     save("classical/cicero_paradoxes.json", "trans. Cyrus R. Edmonds (1860)", {"Cicero: Paradoxes": _verses(out)})
 
 
+# ── Proclus, Commentary on the First Book of Euclid (Taylor) ─────────────────
+
+def _heads(t: str, pat: str) -> list:
+    """the centred headings matching pat, as (start, end, heading)"""
+    return [(m.start(), m.end(), m.group(1).strip()) for m in re.finditer(r"(?m)^ {4,}(" + pat + r")\s*$", t)]
+
+
+def _chaptered(t: str, heads: list, end: int, number=None, enunciate=False) -> dict:
+    """{key: [paragraphs]} for the stretches between headings; a heading's italic title (Gutenberg's _title_ on its
+    own line) kept in italics; with enunciate, the first paragraph (Euclid's words) in italics"""
+    out = {}
+    for n, (s, e, h) in enumerate(heads):
+        block = t[e:heads[n + 1][0] if n + 1 < len(heads) else end]
+        paras = _paras(block)
+        if enunciate and paras:
+            paras[0] = f"*{paras[0].replace('*', '')}*"
+        out[number(h, n) if number else str(n + 1)] = paras
+    return out
+
+
+def proclus_euclid() -> None:
+    """Thomas Taylor's translation (1788-89; Gutenberg 74253 and 79455) of Proclus' Commentary on the First Book of
+    Euclid's Elements, as four books after Proclus' own parts:
+      Prologue: Taylor's books I and II (Proclus' two prologues), book.chapter
+      Definitions, Postulates and Axioms (1 the postulates, 2 the axioms), Propositions: by Euclid's number, the
+      propositions numbered in order (Taylor misprints some: a second XXIV for XXI, XV for XXVI, LXVIII for XLVIII);
+      Euclid's words in italics at the head of each; Book IV's opening lines at the head of proposition 27.
+    And Taylor's own essays from the two volumes: the Dissertation on the Platonic Doctrine of Ideas (by section, his
+    preface to the work as section 0) and the History of the Restoration of the Platonic Theology by the Latter
+    Platonists (by section). His preface to the second volume in italics at the head of Postulates 1. His notes left out; Marinus' Life of
+    Proclus and the Elements of Theology, also in the volumes, are in the library in other translations."""
+    v1 = gutenberg(74253)
+    v1 = v1[:v1.index("END OF THE FIRST VOLUME.")]
+    v2 = gutenberg(79455)
+    v2 = v2[:v2.index("ELEMENTS\n")] if "ELEMENTS\n" in v2 else v2
+    rn = lambda h, n: str(roman(re.search(r"([IVXLC]+)\.", h).group(1)))     # noqa: E731
+
+    # Taylor's Dissertation, with his preface
+    pre = _heads(v1, r"PREFACE\.")[0]
+    diss = _heads(v1, r"DISSERTATION")[0]
+    life = _heads(v1, r"LIFE OF PROCLUS,")[0]
+    secs = _heads(v1[:life[0]], r"SECTION [IVX]+\.(?:\[\d+\])?")
+    expect(len(secs) == 4, f"Dissertation: {len(secs)} sections")
+    dissertation = {"0": _paras(v1[pre[1]:diss[0]])}
+    dissertation.update(_chaptered(v1, secs, life[0] - 200, rn))
+    for k in dissertation:
+        dissertation[k] = [p for p in dissertation[k] if not re.fullmatch(r"[A-Z]+|COMMENTARIES OF|OF PROCLUS\.?", p)]
+
+    # the Prologue: Taylor's books I and II
+    b1 = [h for h in _heads(v1, r"BOOK I\.") if h[0] > life[0]][0]
+    b2 = _heads(v1, r"BOOK II\.")[0]
+    defs = _heads(v1, r"DEFINITIONS\.")[0]
+    prologue = {}
+    for b, (a, z) in ((1, (b1[1], b2[0])), (2, (b2[1], defs[0]))):
+        chs = [h for h in _heads(v1, r"CHAP\. [IVX]+\.") if a <= h[0] < z]
+        prologue.update({f"{b}.{k}": v for k, v in _chaptered(v1, chs, z, rn).items()})
+    expect(len(prologue) == 24, f"Prologue: {len(prologue)} chapters")
+
+    # Definitions (Taylor's numbering, which passes over XIX)
+    dh = [h for h in _heads(v1, r"DEFINITION [IVXL]+\.") if h[0] > defs[0]]
+    definitions = _chaptered(v1, dh, len(v1), rn)
+    for k, v in definitions.items():
+        definitions[k] = [p for p in v if not re.fullmatch(r"[A-Z ]{3,}\.?", p)]   # (a centred line of the definition's capitals)
+    expect(len(definitions) >= 34, f"Definitions: {len(definitions)}")
+
+    # Postulates and Axioms: Book III, his preface to the second volume at its head
+    vpre = _heads(v2, r"PREFACE\.")[0]
+    b3 = _heads(v2, r"BOOK III\.")[0]
+    ax = _heads(v2, r"AXIOMS\.")[0]
+    props = _heads(v2, r"PROPOSITION [IVXL]+\.[^\n]*")
+    endc = v2.index("END OF THE COMMENTARIES.")
+    pa = {"1": [f"*{p.replace('*', '')}*" for p in _paras(v2[vpre[1]:v2.index("COMMENTARIES\n", vpre[1])])]
+          + _paras(v2[b3[1]:ax[0]]),
+          "2": _paras(v2[ax[1]:props[0][0]])}
+    pa["2"] = [p for p in pa["2"] if not re.fullmatch(r"[IVX]+\.", p)]
+    b4 = _heads(v2, r"BOOK IV\.")[0]
+    propositions = _chaptered(v2, [h for h in props if h[0] < endc], endc, None, enunciate=True)
+    for k, v in propositions.items():
+        propositions[k] = [p for p in v if p != "BOOK IV."]
+    first4 = next(k for k, (s, e, h) in zip(propositions, [h for h in props if h[0] < endc]) if s > b4[0])
+    lead = _paras(v2[b4[1]:[h for h in props if h[0] > b4[0]][0][0]])
+    prev = str(int(first4) - 1)
+    propositions[prev] = propositions[prev][:len(propositions[prev]) - len(lead)] \
+        if propositions[prev][-len(lead):] == lead else propositions[prev]
+    propositions[first4] = lead + propositions[first4]
+    expect(len(propositions) == 48, f"Propositions: {len(propositions)}")
+
+    # the History of the Restoration of the Platonic Theology
+    hist = _heads(v2, r"RESTORATION OF THE PLATONIC THEOLOGY\.")[0]
+    hs = [h for h in _heads(v2, r"SECT(?:ION)?\.? [IVX]+\.") if h[0] > hist[0]]
+    history = _chaptered(v2, hs, len(v2), rn)
+    history["1"] = [p for p in history["1"] if not p.startswith("By the latter")]
+    expect(len(history) == 3, f"History: {len(history)} sections")
+
+    save("classical/proclus_euclid.json", "trans. Thomas Taylor (1788-89)",
+         {"Proclus on Euclid: Prologue": _verses(prologue), "Proclus on Euclid: Definitions": _verses(definitions),
+          "Proclus on Euclid: Postulates and Axioms": _verses(pa),
+          "Proclus on Euclid: Propositions": _verses(propositions),
+          "Taylor: Dissertation on the Platonic Doctrine of Ideas": _verses(dissertation),
+          "Taylor: History of the Restoration of the Platonic Theology": _verses(history)},
+         {"Taylor: Dissertation on the Platonic Doctrine of Ideas": "Thomas Taylor (1788)",
+          "Taylor: History of the Restoration of the Platonic Theology": "Thomas Taylor (1789)"})
+
+
+# ── Taylor, The Eleusinian and Bacchic Mysteries ─────────────────────────────
+
+def taylor_mysteries() -> None:
+    """Thomas Taylor's Dissertation on the Eleusinian and Bacchic Mysteries (1791), in the fourth edition (ed.
+    Alexander Wilder, New York, 1891) as Wikisource has it typed, all 258 pages. Chapter: 0 Taylor's advertisement,
+    1 and 2 his two sections, 3 his Hymn to Minerva, 4 the Appendix (Psellus on the Mysteries), 5 and 6 the Orphic
+    verses and the Hymn of Cleanthes; verse = a paragraph, a verse quotation one verse. Wilder's introduction and
+    glossary, the notes, the Greek of the hymn and the illustrations left out."""
+    import json
+    import urllib.request
+    path = ROOT / "scripts" / ".cache" / "wikisource" / "mysteries_text.json"
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(urllib.request.urlopen(urllib.request.Request(
+            "https://en.wikisource.org/w/api.php?action=parse&page=A_Dissertation_on_the_Eleusinian_and_Bacchic_Mysteries"
+            "&prop=text&format=json", headers={"User-Agent": "ScriptureBotCorpusBuilder/1.0"}), timeout=120).read())
+    h = json.loads(path.read_text(encoding="utf-8"))["parse"]["text"]["*"]
+    h = re.sub(r'<sup[^>]*class="plainlinks wst-ref"[^>]*>.*?</sup>|<link [^>]*/>', "", h, flags=re.S)
+    h = re.sub(r'<div style="width:50%;[^"]*"><span [^>]*id="page&#95;\d+">Page \d+</span></div>', "\x00", h)
+    h = re.sub(r"<i>\s*(.*?)(\s*)</i>", r"*\1*\2", h, flags=re.S)
+    parts = re.split(r'<div class="mw-heading mw-heading\d"><h\d id="[^"]*">(.*?)</h\d>', h)
+    want = {"ADVERTISEMENT TO THE AUTHOR’S EDITION.": "0", "❦ SECTION I. ❦": "1", "VIRGIL NOT A PLATONIST.": "1",
+            "❦ SECTION II. ❦": "2", "TO MINERVA.": "3", "APPENDIX.": "4", "ORPHIC HYMNS.": "5", "HYMN OF CLEANTHES.": "6"}
+    out = {}
+    for k in range(1, len(parts), 2):
+        head = html.unescape(re.sub(r"<[^>]+>", "", parts[k])).strip()
+        if head not in want:
+            continue
+        ch = want[head]
+        paras = out.setdefault(ch, [])
+        if head == "VIRGIL NOT A PLATONIST.":
+            paras.append("*Virgil not a Platonist.*")
+        body = parts[k + 1]
+        for m in re.finditer(r"(<blockquote.*?</blockquote>)|<p>(.*?)</p>|(\x00)", body, re.S):
+            if m.group(3):
+                if paras:
+                    paras[-1] += "\x00"
+                continue
+            raw = m.group(1) or m.group(2)
+            verse = bool(m.group(1)) or "<br" in raw
+            txt = re.sub(r"<br\s*/?>", "\n", raw)
+            txt = html.unescape(re.sub(r"<[^>]+>", "", txt))
+            txt = "\n".join(re.sub(r"[ \t]+", " ", l).strip() for l in txt.split("\n")).strip()
+            if not txt or txt.startswith("[Illustration"):
+                continue
+            if not verse:
+                txt = txt.replace("\n", " ")
+            txt = re.sub(r"^([A-Z])([A-Z]+)\b", lambda x: x.group(1) + x.group(2).lower(), txt)   # (the drop initial)
+            if paras and paras[-1].endswith("\x00") and re.match(r"[a-z]", txt) and not verse:
+                paras[-1] = paras[-1][:-1] + " " + txt          # (a paragraph carried over a page)
+            elif paras and paras[-1].endswith("\x00") and verse and re.match(r"[a-z]", txt):
+                paras[-1] = paras[-1][:-1] + "\n" + txt
+            else:
+                if paras:
+                    paras[-1] = paras[-1].rstrip("\x00")
+                paras.append(txt)
+        if paras:
+            paras[-1] = paras[-1].rstrip("\x00")
+    def tidy(p):                     # (italics Wikisource opens in one paragraph and closes in another: dropped)
+        p = p.replace("\x00", "")
+        return p.replace("*", "") if p.count("*") % 2 else p
+    out = {c: [tidy(p) for p in v] for c, v in sorted(out.items())}
+    expect(list(out) == ["0", "1", "2", "3", "4", "5", "6"] and len(out["1"]) > 60,
+           f"Mysteries: {[(c, len(v)) for c, v in out.items()]}")
+    save("classical/taylor_mysteries.json", "Thomas Taylor (1791; ed. Wilder, 1891)",
+         {"Taylor: The Eleusinian and Bacchic Mysteries": _verses(out)})
+
+
 STEPS = {"hippocrates": hippocrates_jones, "imagines": imagines, "summa": summa, "lucian": lucian_plutarch, "malmesbury": malmesbury, "cassiodorus": cassiodorus, "apostolic": apostolic_tradition, "rhetoric": cicero_rhetoric, "berkeley": berkeley,
-         "horace": horace_epistles, "beowulf": beowulf, "republic": cicero_republic, "cleanthes": cleanthes, "alexiad": alexiad, "rutilius": rutilius, "oppian": oppian, "dio": dio_chrysostom, "dionysius": dionysius_ra, "aelian": aelian, "laws": cicero_laws_fate, "paradoxes": cicero_paradoxes}
+         "horace": horace_epistles, "beowulf": beowulf, "republic": cicero_republic, "cleanthes": cleanthes, "alexiad": alexiad, "rutilius": rutilius, "oppian": oppian, "dio": dio_chrysostom, "dionysius": dionysius_ra, "aelian": aelian, "laws": cicero_laws_fate, "paradoxes": cicero_paradoxes, "proclus": proclus_euclid, "mysteries": taylor_mysteries}
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or list(STEPS):

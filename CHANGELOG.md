@@ -4,6 +4,17 @@ What's new, newest first. When the bot starts after an update, she posts any
 entries a server hasn't seen yet to that server's changelog channel
 (`!changelogsetup #channel`); anyone can read recent ones with `!changelog`.
 
+## 2026-12-27 · Proclus on Euclid and Thomas Taylor
+- 🏛️ **New: Proclus' *Commentary on the First Book of Euclid's Elements*.** The Neoplatonist philosopher on what mathematics is and why it leads the soul upward, then Euclid's book one line by line: each definition, postulate and proposition (Pythagoras' theorem is 47), with the history of geometry along the way. Thomas Taylor's translation (1788-89), as four books:
+  - `!verse Proclus on Euclid 1.4`: the Prologue, book.chapter.
+  - `!verse Proclus on Euclid: Definitions 1`: the commentary on Euclid's definitions.
+  - `!verse Proclus on Euclid: Postulates and Axioms 2`: the postulates (1) and axioms (2).
+  - `!verse Proclus on Euclid: Propositions 47`: the propositions, by Euclid's number.
+- 🏛️ **New: three works by Thomas Taylor**, the English Platonist who first translated Plato, Plotinus and Proclus into English:
+  - His *Dissertation on the Platonic Doctrine of Ideas* (1788), by section: `!verse Taylor: Dissertation on the Platonic Doctrine of Ideas 1`.
+  - His *History of the Restoration of the Platonic Theology* (1789), on Plotinus, Porphyry and Iamblichus: `!verse History of the Restoration of the Platonic Theology 2`.
+  - *The Eleusinian and Bacchic Mysteries* (1791), his famous reading of the ancient mystery rites as a drama of the soul's descent and return. Chapters 1 and 2 are the two Mysteries: `!verse Eleusinian and Bacchic Mysteries 1:1`.
+
 ## 2026-12-27 · Cicero's On the Laws, On Fate and Paradoxes
 - 🏛️ **New: Cicero's *On the Laws*.** The companion to his *Republic*: a dialogue with his brother Quintus and his friend Atticus, walking by the river at his country home. It covers where law comes from (nature and right reason, not votes), then the laws of religion and of the magistrates he would give his ideal state. Books 1-3, all that survives. Yonge's translation (1853), cited book.chapter: `!verse De Legibus 1.6`, `!verse On the Laws 2.8`.
 - 🏛️ **New: Cicero's *On Fate*.** What is left of his short treatise on fate and free will, arguing against the Stoic Chrysippus that not everything is fixed in advance. Yonge's translation, by chapter: `!verse De Fato 17`. *De Fato* now opens Cicero's. Plutarch's essay of the same name is still `!verse Of Fate 1`.
