@@ -2284,6 +2284,61 @@
   "lang": "lat",
   "match": 1.0
  },
+ "Address to the Priests": {
+  "file": "canonical-latinLit/data/phi0474/phi020/phi0474.phi020.perseus-lat2.xml",
+  "lang": "lat",
+  "match": 1.0
+ },
+ "Respecting the Answers of the Soothsayers": {
+  "file": "canonical-latinLit/data/phi0474/phi021/phi0474.phi021.perseus-lat2.xml",
+  "lang": "lat",
+  "match": 1.0
+ },
+ "In Defense of Publius Sestius": {
+  "file": "canonical-latinLit/data/phi0474/phi022/phi0474.phi022.perseus-lat2.xml",
+  "lang": "lat",
+  "match": 1.0
+ },
+ "Against Publius Vatinius": {
+  "file": "canonical-latinLit/data/phi0474/phi023/phi0474.phi023.perseus-lat2.xml",
+  "lang": "lat",
+  "match": 1.0
+ },
+ "On the Subject of the Consular Provinces": {
+  "file": "canonical-latinLit/data/phi0474/phi025/phi0474.phi025.perseus-lat2.xml",
+  "lang": "lat",
+  "match": 1.0
+ },
+ "In Defense of Lucius Cornelius Balbus": {
+  "file": "canonical-latinLit/data/phi0474/phi026/phi0474.phi026.perseus-lat2.xml",
+  "lang": "lat",
+  "match": 1.0
+ },
+ "In Defense of Cnaeus Plancius": {
+  "file": "canonical-latinLit/data/phi0474/phi028/phi0474.phi028.perseus-lat2.xml",
+  "lang": "lat",
+  "match": 1.0
+ },
+ "In Defense of Caius Rabirius Postumus": {
+  "file": "canonical-latinLit/data/phi0474/phi030/phi0474.phi030.perseus-lat2.xml",
+  "lang": "lat",
+  "match": 1.0
+ },
+ "In Defense of Titus Annius Milo": {
+  "file": "canonical-latinLit/data/phi0474/phi031/phi0474.phi031.perseus-lat2.xml",
+  "lang": "lat",
+  "match": 1.0
+ },
+ "In Defense of Quintus Ligarius": {
+  "file": "canonical-latinLit/data/phi0474/phi033/phi0474.phi033.perseus-lat2.xml",
+  "lang": "lat",
+  "match": 1.0
+ },
+ "On Behalf of King Deiotarus": {
+  "file": "canonical-latinLit/data/phi0474/phi034/phi0474.phi034.perseus-lat2.xml",
+  "lang": "lat",
+  "match": 1.0
+ },
  "Laelius on Friendship": {
   "file": "canonical-latinLit/data/phi0474/phi052/phi0474.phi052.perseus-lat2.xml",
   "lang": "lat",

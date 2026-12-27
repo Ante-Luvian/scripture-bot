@@ -702,11 +702,13 @@ BOOKS_TREE = [
         ("Literary Criticism", [
             ("Longinus", ["On the Sublime"]),
             ("Demetrius", ["On Style"]),
+            ("Dio Chrysostom", ["Dio Chrysostom: Discourses"]),
             ("Philostratus", ["Philostratus: Imagines"]),     # (paintings described: Fairbanks, 1931)
             ("Callistratus", ["Callistratus: Descriptions"]),
         ]),
         ("Stoics", [
             ("Epictetus", ["Enchiridion of Epictetus"]),
+            ("Cleanthes", ["Cleanthes: Hymn to Zeus"]),
             ("Marcus Aurelius", ["Meditations"]),
         ]),
         ("Platonists", [
@@ -752,15 +754,18 @@ BOOKS_TREE = [
             ("Manetho", ["Manetho", "Pseudo-Manetho", "Eratosthenes' List of Theban Kings", "The Old Chronicle",
                          "The Book of Sothis"]),
             ("Diodorus Siculus", ["Library of History"]),
+            ("Dionysius of Halicarnassus", ["Dionysius of Halicarnassus: Roman Antiquities"]),
             ("Arrian", ["Anabasis of Alexander"]),
             ("Cassius Dio", ["Roman History (Dio)"]),
             ("Zosimus", ["New History"]),
+            ("Aelian", ["Aelian: Various History"]),
             ("Hanno", ["The Periplus of Hanno"]),
             ("Horapollo", ["Hieroglyphics"]),
             ("Philostratus", ["Life of Apollonius of Tyana"]),
         ]),
         ("Science & Astrology", [
             ("Aratus", ["Phaenomena"]),
+            ("Oppian", ["Oppian: Halieutica"]),
             ("Nicomachus", ["Introduction to Arithmetic"]),
             ("Theophrastus", ["On the Senses"]),
             ("Hippocrates", ["Regimen", "Nature of Man", "Regimen in Health"]),
@@ -803,7 +808,7 @@ BOOKS_TREE = [
         ]),
         ("Philosophy", [
             ("Cicero", ["On Old Age", "Scipio's Dream", "Tusculan Disputations", "On the Nature of the Gods",
-                        "On the Chief Good and Evil", "Academic Questions", "Cicero: On Invention", "Cicero: Orator",
+                        "On the Chief Good and Evil", "Academic Questions", "Cicero: On the Republic", "Cicero: On Invention", "Cicero: Orator",
                         "Cicero: Topics", "Cicero: Oratorical Partitions", "Cicero: On the Best Style of Orators"]),
             ("Seneca", [
                 "Moral Letters to Lucilius", "On Providence", "On the Firmness of the Wise Man", "On Anger",
@@ -819,6 +824,7 @@ BOOKS_TREE = [
         ]),
         ("Poetry", [
             ("Horace", ["Horace: Epistles"]),                 # (Conington's verse; his Odes and Satires join from Perseus)
+            ("Rutilius Namatianus", ["Rutilius Namatianus: On His Return"]),
         ]),
         ("Novels & Satire", [
             ("Apuleius", ["The Golden Ass", "Apologia of Apuleius", "Florida", "On the God of Socrates"]),
@@ -1512,19 +1518,23 @@ BOOKS_TREE = [
         ("Byzantine", [
             ("Cosmas Indicopleustes", ["The Christian Topography"]),
             ("Photius of Constantinople", ["Bibliotheca (Codices 1-165)", "Bibliotheca, Codex 232 (Stephen Gobar)"]),
+            ("Anna Comnena", ["The Alexiad"]),
         ]),
         ("Latin West", [
             ("Gregory of Tours", ["History of the Franks"]),
             ("Bede the Venerable", ["Ecclesiastical History of the English People"]),
+            ("William of Malmesbury", ["Gesta Regum Anglorum", "Historia Novella"]),
             ("Jacobus de Voragine", ["The Golden Legend"]),
             "Physiologus",
         ]),
+        ("Old English", ["Beowulf"]),
         ("Theologians", [
             ("Anselm of Canterbury", ["Proslogium", "Monologium", "In Behalf of the Fool", "Anselm's Apologetic",
                                       "Cur Deus Homo"]),
             ("Bonaventure", ["The Mind's Road to God"]),
-            ("Thomas Aquinas", ["Catena Aurea on Matthew", "Catena Aurea on Mark", "Catena Aurea on Luke",
-                                "Catena Aurea on John"]),
+            ("Thomas Aquinas", ["Summa Theologica I", "Summa Theologica I-II", "Summa Theologica II-II",
+                                "Summa Theologica III", "Catena Aurea on Matthew", "Catena Aurea on Mark",
+                                "Catena Aurea on Luke", "Catena Aurea on John"]),
         ]),
         ("Franciscans", [
             ("Francis of Assisi", ["Writings of St. Francis"]),
@@ -1571,6 +1581,7 @@ BOOKS_TREE = [
             ("John Donne", ["Donne's LXXX Sermons", "Donne's Fifty Sermons", "Donne's XXVI Sermons", "Holy Sonnets"]),
             ("Lancelot Andrewes", ["Private Devotions of Lancelot Andrewes"]),
             ("Jeremy Taylor", ["Holy Living", "Holy Dying"]),
+            ("George Berkeley", ["Three Dialogues between Hylas and Philonous"]),
             ("William Law", ["A Serious Call to a Devout and Holy Life"]),
             ("John Wesley", ["Sermons of John Wesley", "A Plain Account of Christian Perfection", "The Journal of John Wesley"]),
         ]),
@@ -1944,26 +1955,33 @@ def _complete_tree(tree, lookup) -> int:
             section = home[corpus].most_common(1)[0][0]
             missing[section][_author(lookup._book_file.get((corpus, book), corpus))].append(book)
     # an author the tree already has ("Augustine" -> "Augustine of Hippo") gets them in his own list
-    authors = {}
+    # (in the book's own section first: "Chrysostom" is John's in the Fathers, not Dio's on the Greek shelf)
+    authors, in_section = {}, collections.defaultdict(dict)
 
-    def index(node):
+    def index(node, section):
         for item in node:
             if isinstance(item, tuple):
                 if item[1]:
                     authors.setdefault(item[0].lower(), item[1])
-                index(item[1])
-    index(tree)
+                    in_section[section].setdefault(item[0].lower(), item[1])
+                index(item[1], section)
+    for section, contents in tree:
+        index(contents, section)
 
-    def own_list(author):
+    def own_list(author, section):
         a = author.lower()
-        return authors.get(a) or next((books for label, books in authors.items()
-                                       if label.startswith(a + " ") or a.startswith(label + " ") or label.endswith(" " + a)), None)
+        for pool in (in_section[section], authors):
+            found = pool.get(a) or next((books for label, books in pool.items()
+                                         if label.startswith(a + " ") or a.startswith(label + " ") or label.endswith(" " + a)), None)
+            if found is not None:
+                return found
+        return None
     sections = dict(tree)
     for section, by_author in missing.items():
         others = []
         for author, books in sorted(by_author.items()):
             books = sorted(books, key=str.lower)
-            existing = own_list(author)
+            existing = own_list(author, section)
             if existing is not None:
                 existing.extend(books)
             else:

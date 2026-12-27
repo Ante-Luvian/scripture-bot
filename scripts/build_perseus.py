@@ -52,6 +52,9 @@ SKIP_WORKS = {("Plato", "Alcibiades 1"), ("Plato", "Alcibiades 2"), ("Plato", "L
 # titles the bot already reads as another book's alias (De Officiis is Ambrose's On the Duties of the Clergy, Hippolytus
 # the Church Father, Epitome the Formula of Concord's): these keep their author in their name, or they can't be opened
 ALIAS_TAKEN = {"de officiis", "hippolytus", "epitome"}
+# translations on disk that their work's __cts__.xml doesn't list (so the catalogue never saw them): Yonge's Cicero,
+# the speeches of 57-45 BC, Pro Sestio, Pro Caelio, Pro Milone and the rest (each file's own header names Yonge)
+UNCATALOGUED = {f"phi0474.phi{n:03d}.perseus-eng1": "Yonge, Charles Duke, translator." for n in range(20, 35)}
 SKIP_LABELS = {"The Martydom of St. Polycarp",     # the Martyrdom of Polycarp is with the Apostolic Fathers
                'The "Art" of Rhetoric'}             # Aristotle's Rhetoric is in aristotle_perseus.json
 
@@ -108,6 +111,12 @@ def catalogue() -> list:
                     if path.exists():
                         options.append((("perseus" not in path.name), -path.stat().st_size, path,
                                         text_of(t, "label"), text_of(t, "description")))
+                for path in sorted(work_meta.parent.glob("*eng*.xml")):     # (on disk, not in the catalogue)
+                    if path.stem in UNCATALOGUED and not any(o[2] == path for o in options):
+                        head = path.read_text(encoding="utf-8", errors="replace")[:4000]
+                        found = re.search(r"<title[^>]*>([^<]+)</title>", head)
+                        options.append((("perseus" not in path.name), -path.stat().st_size, path,
+                                        found.group(1).strip() if found else title, UNCATALOGUED[path.stem]))
                 if options:
                     want = PREFER_TRANSLATOR.get((author, title))
                     if want:            # the owner's choice of translation, over the largest
@@ -267,7 +276,7 @@ def main(only=None):
         # an alias only where it means one book, and isn't already some book's name
         all_names = set(existing) | {n.lower() for g in by_group.values() for n in g["books"]}
         aliases = {a: next(iter(books)) for a, books in sorted(alias_votes.items())
-                   if len(books) == 1 and a not in all_names and not re.search(r"\d$", a)}
+                   if len(books) == 1 and a not in all_names and a not in ALIAS_TAKEN and not re.search(r"\d$", a)}
         (OUT / "aliases.json").write_text(json.dumps(aliases, ensure_ascii=False, indent=1), encoding="utf-8")
         (OUT / "originals.json").write_text(json.dumps(originals, ensure_ascii=False, indent=1), encoding="utf-8")
     total = sum(len(g["books"]) for g in by_group.values())

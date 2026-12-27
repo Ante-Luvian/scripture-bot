@@ -2359,6 +2359,15 @@ ALIASES: dict[str, str] = {
     "cicero de inventione": "Cicero: On Invention", "de inventione": "Cicero: On Invention", "cicero inv": "Cicero: On Invention",
     "cicero orator": "Cicero: Orator", "cicero topica": "Cicero: Topics", "topica": "Cicero: Topics", "cicero topics": "Cicero: Topics",
     "partitiones oratoriae": "Cicero: Oratorical Partitions", "de optimo genere oratorum": "Cicero: On the Best Style of Orators",
+    "de re publica": "Cicero: On the Republic", "de republica": "Cicero: On the Republic", "cicero republic": "Cicero: On the Republic", "cicero rep": "Cicero: On the Republic", "cic. rep.": "Cicero: On the Republic", "cic rep": "Cicero: On the Republic", "cicero de re publica": "Cicero: On the Republic",
+    "rutilius": "Rutilius Namatianus: On His Return", "rutilius namatianus": "Rutilius Namatianus: On His Return", "de reditu suo": "Rutilius Namatianus: On His Return", "de reditu": "Rutilius Namatianus: On His Return", "rut. nam.": "Rutilius Namatianus: On His Return",
+    "halieutica": "Oppian: Halieutica", "oppian": "Oppian: Halieutica", "oppian halieutica": "Oppian: Halieutica", "hal.": "Oppian: Halieutica", "opp. hal.": "Oppian: Halieutica", "opp hal": "Oppian: Halieutica",
+    "dio chrysostom": "Dio Chrysostom: Discourses", "dio chrys": "Dio Chrysostom: Discourses", "dio chrys.": "Dio Chrysostom: Discourses", "dio chrys. or.": "Dio Chrysostom: Discourses", "dio chrys or": "Dio Chrysostom: Discourses", "dio chrysostom orations": "Dio Chrysostom: Discourses", "dio chrysostom discourses": "Dio Chrysostom: Discourses", "dio of prusa": "Dio Chrysostom: Discourses", "dio chrysostom or.": "Dio Chrysostom: Discourses",
+    "dionysius of halicarnassus": "Dionysius of Halicarnassus: Roman Antiquities", "dion. hal.": "Dionysius of Halicarnassus: Roman Antiquities", "dion hal": "Dionysius of Halicarnassus: Roman Antiquities", "dion. hal. ant. rom.": "Dionysius of Halicarnassus: Roman Antiquities", "dion. hal. ant.": "Dionysius of Halicarnassus: Roman Antiquities", "ant. rom.": "Dionysius of Halicarnassus: Roman Antiquities", "ant rom": "Dionysius of Halicarnassus: Roman Antiquities", "roman antiquities": "Dionysius of Halicarnassus: Roman Antiquities", "dionysius roman antiquities": "Dionysius of Halicarnassus: Roman Antiquities", "dionysius ant. rom.": "Dionysius of Halicarnassus: Roman Antiquities", "dh ant. rom.": "Dionysius of Halicarnassus: Roman Antiquities",
+    "varia historia": "Aelian: Various History", "various history": "Aelian: Various History", "var. hist.": "Aelian: Various History", "v.h.": "Aelian: Various History", "aelian vh": "Aelian: Various History", "aelian var. hist.": "Aelian: Various History", "aelian, var. hist.": "Aelian: Various History", "aelian varia historia": "Aelian: Various History", "aelian various history": "Aelian: Various History", "aelian": "Aelian: Various History", "varied history": "Aelian: Various History", "historical miscellany": "Aelian: Various History",
+    "pro sestio": "In Defense of Publius Sestius", "pro sest.": "In Defense of Publius Sestius", "pro milone": "In Defense of Titus Annius Milo", "pro mil.": "In Defense of Titus Annius Milo", "pro caelio": "In Defense of Marcus Caelius", "pro cael.": "In Defense of Marcus Caelius", "pro marcello": "On Behalf of Marcus Claudius Marcellus", "pro ligario": "In Defense of Quintus Ligarius", "pro balbo": "In Defense of Lucius Cornelius Balbus", "pro plancio": "In Defense of Cnaeus Plancius", "pro scauro": "In Defense of Marcus Aemilius Scaurus", "pro rabirio postumo": "In Defense of Caius Rabirius Postumus", "in vatinium": "Against Publius Vatinius", "in pisonem": "Against Lucius Calpurnius Piso", "in pis.": "Against Lucius Calpurnius Piso", "de domo sua": "Address to the Priests", "de haruspicum responso": "Respecting the Answers of the Soothsayers", "de har. resp.": "Respecting the Answers of the Soothsayers", "pro deiotaro": "On Behalf of King Deiotarus", "pro rege deiotaro": "On Behalf of King Deiotarus", "de prov. cons.": "On the Subject of the Consular Provinces",
+    "alexiad": "The Alexiad", "anna comnena": "The Alexiad", "anna komnene": "The Alexiad", "anna comnena alexiad": "The Alexiad",
+    "cleanthes": "Cleanthes: Hymn to Zeus", "kleanthes": "Cleanthes: Hymn to Zeus", "hymn of cleanthes": "Cleanthes: Hymn to Zeus", "cleanthes hymn": "Cleanthes: Hymn to Zeus", "cleanthes hymn to zeus": "Cleanthes: Hymn to Zeus", "kleanthes hymn to zeus": "Cleanthes: Hymn to Zeus",
     "horace epistles": "Horace: Epistles", "hor ep": "Horace: Epistles",
     "hermotimus": "Lucian: Hermotimus", "lucian hermotimus": "Lucian: Hermotimus",
     "lucian apology": "Lucian: Apology for The Dependent Scholar", "lucian apol": "Lucian: Apology for The Dependent Scholar",
@@ -2905,7 +2914,7 @@ class ScriptureLookup:
                 "callimachus.json",              # Mair's Loeb, 1921 (scripts/build_cited.py; line-chunked)
                 "apollonius_argonautica.json",   # Seaton's Loeb, 1912 (scripts/build_cited.py; line-chunked)
                 "procopius_wars.json", "justin_epitome.json", "statius_silvae.json", "theophrastus_senses.json", "demetrius_on_style.json", "apuleius_god_of_socrates.json", "horapollo.json", "propertius.json", "res_gestae.json", "hippocrates_regimen.json", "notitia_dignitatum.json", "justinian.json", "memnon.json",           # Dewing's Loeb, 1914-1919 (scripts/build_cited.py)
-                "cicero_rhetoric.json", "horace_epistles.json", "lucian_fowler.json", "plutarch_morals_more.json",
+                "cicero_rhetoric.json", "cicero_republic.json", "cleanthes_hymn.json", "rutilius_namatianus.json", "oppian_halieutica.json", "dio_chrysostom.json", "dionysius_roman_antiquities.json", "aelian_various_history.json", "horace_epistles.json", "lucian_fowler.json", "plutarch_morals_more.json",
                 "imagines.json", "hippocrates_jones.json",   # (scripts/build_missing.py)
             ],
             "jewish": [
@@ -3250,7 +3259,7 @@ class ScriptureLookup:
                 "pilgrims_progress.json",
                 "medieval_writers.json",         # Anselm to Catherine (scripts/build_catholic_classics.py)
                 "gregory_of_tours.json",         # Brehaut, 1916 (scripts/build_religious_more.py)
-                "beowulf.json", "william_of_malmesbury.json", "summa_theologica.json",   # (scripts/build_missing.py)
+                "beowulf.json", "william_of_malmesbury.json", "alexiad.json", "summa_theologica.json",   # (scripts/build_missing.py)
             ],
             # the Reformation and its heirs (scripts/build_reformation.py)
             "reformation": [

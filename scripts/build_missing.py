@@ -5,6 +5,15 @@ public-domain or freely licensed English exists. One step a work:
   apostolic    The Apostolic Tradition of Hippolytus (Easton, 1934; Gutenberg 61614)  -> patristics/apostolic_tradition.json
   cassiodorus  Cassiodorus, Variae (Hodgkin, 1886; Gutenberg 18590)            -> patristics/cassiodorus_variae.json
   rhetoric     Cicero's rhetorical works (Yonge, 1903; Gutenberg 11080)        -> classical/cicero_rhetoric.json
+  republic     Cicero, On the Republic I-V (Featherstonhaugh, 1829; Gutenberg 54161) -> classical/cicero_republic.json
+  cleanthes    Cleanthes, Hymn to Zeus (Crossley, 1903; Gutenberg 871)        -> classical/cleanthes_hymn.json
+  alexiad      Anna Comnena, Alexiad (Dawes, 1928; Internet Medieval Sourcebook) -> medieval/alexiad.json
+  rutilius     Rutilius Namatianus, On His Return (Duff, 1934; LacusCurtius)   -> classical/rutilius_namatianus.json
+  oppian       Oppian, Halieutica (Mair, 1928; LacusCurtius)                    -> classical/oppian_halieutica.json
+  dio          Dio Chrysostom, Discourses (Cohoon and Crosby; LacusCurtius)     -> classical/dio_chrysostom.json
+  dionysius    Dionysius of Halicarnassus, Roman Antiquities (Cary; LacusCurtius)
+                                                                  -> classical/dionysius_roman_antiquities.json
+  aelian       Aelian, Various History (Stanley, 1665; penelope.uchicago.edu/aelian) -> classical/aelian_various_history.json
   horace       Horace, Epistles (Conington, 1870; Gutenberg 5419)              -> classical/horace_epistles.json
   lucian       Lucian, Hermotimus and Apology (Fowler, 1905; Gutenberg 6585); Plutarch, On the Pythian Oracles
                (Goodwin, 1870; Gutenberg 78851)                  -> classical/lucian_fowler.json, plutarch_morals_more.json
@@ -120,7 +129,7 @@ def _paras(block: str) -> list:
     return out
 
 
-def _roman_chapters(block: str, what: str, lead_italic=True, gap=2) -> dict:
+def _roman_chapters(block: str, what: str, lead_italic=True, gap=2, least=4) -> dict:
     """{chapter: [paragraphs]} for a block whose chapters open "IV. ..." (a numeral one or two above the last)"""
     out, cur, lead = {}, 0, []
     for p in _paras(block):
@@ -134,7 +143,7 @@ def _roman_chapters(block: str, what: str, lead_italic=True, gap=2) -> dict:
                 lead.append(p if re.fullmatch(r"\*[^*]+\*", p) else f"*{p.replace('*', '')}*")
         else:
             out[str(cur)].append(p)
-    expect(len(out) > 3, f"{what}: {len(out)} chapters")
+    expect(len(out) >= least, f"{what}: {len(out)} chapters")
     return out
 
 
@@ -164,6 +173,202 @@ def cicero_rhetoric() -> None:
     expect(sum(k.startswith("1.") for k in inv) > 35 and sum(k.startswith("2.") for k in inv) > 35,
            f"On Invention: {len(inv)} chapters")
     save("classical/cicero_rhetoric.json", "trans. C. D. Yonge (1903)", {k: _verses(v) for k, v in books.items()})
+
+
+def cicero_republic() -> None:
+    """Featherstonhaugh's translation of the palimpsest Mai found (1829; Gutenberg 54161): books I-V, book.chapter by
+    Mai's chapter numbers (Scipio's Dream, all that is left of book VI, is in the library already). The notes of pages
+    wanting and the footnotes left out; the asterisks that mark the gaps kept."""
+    t = gutenberg(54161)
+    t = t[:t.index("TRANSCRIBER’S NOTES")]
+    t = re.sub(r"(?m)^Footnote \d+:\n(?:\n|  .*\n)*", "", t)
+    t = re.sub(r"(?m)^ *\[[^\]\n]*wanting\.?\]\s*$", "", t)
+    t = re.sub(r"(?m)^ *CICERO’S REPUBLIC\.\s*$|^-{5,}\s*$", "", t)
+    t = re.sub(r"\*(?:\s+\*)+", "…", t)                           # (a gap: one mark)
+    t = re.sub(r"(?m)^L\. ", "L\u200b. ", t)                     # (Laelius speaking, not a chapter L)
+    heads = list(re.finditer(r"(?m)^ +BOOK ([IVX]+)\.\s*$", t))
+    expect(len(heads) == 5, f"Republic: {len(heads)} books")
+    out = {}
+    for n, h in enumerate(heads):
+        block = t[h.end():heads[n + 1].start() if n + 1 < len(heads) else len(t)]
+        chapters = _roman_chapters(block, f"Republic {h.group(1)}", lead_italic=False, gap=12, least=2)
+        out.update({f"{roman(h.group(1))}.{c}": [p.replace("\u200b", "") for p in v] for c, v in chapters.items()})
+    expect(len(out) > 110, f"Republic: {len(out)} chapters")
+    save("classical/cicero_republic.json", "trans. G. W. Featherstonhaugh (1829)", {"Cicero: On the Republic": _verses(out)})
+
+
+def cleanthes() -> None:
+    """Cleanthes' Hymn to Zeus in hexameters (appendix B to Crossley's Golden Sayings of Epictetus, 1903;
+    Gutenberg 871): chapter 1, verse = line. 36 lines to the Greek's 39, line for line near enough that "we are thine
+    offspring" (Acts 17:28) falls on line 4 as in the Greek."""
+    t = gutenberg(871)
+    i = t.index("The Hymn of Cleanthes\n\nChiefest")
+    lines = [l.strip() for l in t[t.index("\n", i):].strip().splitlines() if l.strip()]
+    end = next(n for n, l in enumerate(lines) if l.startswith("Than without stint"))
+    lines = lines[:end + 1]
+    expect(len(lines) == 36 and lines[3].startswith("For that we are Thine offspring"), f"Cleanthes: {len(lines)} lines")
+    save("classical/cleanthes_hymn.json", "trans. Hastings Crossley (1903)",
+         {"Cleanthes: Hymn to Zeus": {"1": {str(n): l for n, l in enumerate(lines, 1)}}})
+
+
+def alexiad() -> None:
+    """Anna Comnena's Alexiad in Dawes's translation (1928), from the Internet Medieval Sourcebook's etext:
+    book.chapter, verse = paragraph; book 0 is Anna's prologue (its chapters I-IV). A chapter starts at a paragraph
+    opening with the next numeral (Anna's "I" is not one). Each book's summary leads its first chapter in italics.
+    Left out: page numbers [57] and the etext's bracketed notes [#...]; its glosses [*Otranto] kept, as [Otranto]."""
+    out = {}
+    for b in range(0, 16):
+        page = "AnnaComnena-Alexiad-intro.asp" if b == 0 else f"AnnaComnena-Alexiad{b:02d}.asp"
+        t = _get("https://sourcebooks.fordham.edu/basis/" + page, "fordham")
+        body = t[t.find("THE ALEXIAD OF ANNA COMNENA"):]
+        paras = [re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", p))).strip()
+                 for p in re.findall(r"(?is)<p\b[^>]*>(.*?)</p>", body)]
+        cur, lead = 0, []
+        for p in paras:
+            if p.startswith(("Complete Text |", "Source.", "Unless otherwise indicated")):
+                break
+            p = re.sub(r"\s*\[#[^\]]*\]|\s*\[\d+\]\s*", " ", p).replace("[* ", "[").replace("*", "")   # (glosses kept; stray asterisks)
+            p = re.sub(r"\s+([,.;:!?])", r"\1", re.sub(r"\s+", " ", p)).strip()
+            p = re.sub(r'^" ', '"', re.sub(r"\s+\.", ".", p))
+            if not p or p == "END" or p.startswith(("THE ALEXIAD", "BOOK ")):
+                continue
+            m = re.match(r"([\"“]?)([IVXL]+)\.? (?=[\"“A-Z])", p)
+            if m and roman(m.group(2)) == cur + 1 and not (m.group(2) == "I" and cur and not m.group(1)):
+                cur += 1
+                out[f"{b}.{cur}"] = lead + [re.sub(r'^" ', '"', m.group(1) + p[m.end():])]
+                lead = []
+            elif cur == 0:
+                lead.append(f"*{p}*")
+            else:
+                out[f"{b}.{cur}"].append(p)
+        expect(cur >= (4 if b == 0 else 8), f"Alexiad {b}: {cur} chapters")
+    expect(len(out) == 169, f"Alexiad: {len(out)} chapters")
+    save("medieval/alexiad.json", "trans. Elizabeth A. S. Dawes (1928)", {"The Alexiad": _verses(out)})
+
+
+def _lacus_anchored(page: str) -> list:
+    """[(anchor, text)] of a LacusCurtius page whose paragraphs open with a link to the Latin or Greek beside them,
+    <A NAME="1.47" HREF="L/...">, and with an empty <A NAME="1.20"></A> inside them where a later line starts: the\n    anchor is the original's book.line (or section) where the text starts.
+    Left out, as in build_latin.lacus: note numbers, page numbers, Thayer's pop-ups, headings and the notes."""
+    from build_latin import TAG, _lacus_text
+    from fetch_lacus import fetch
+    t = fetch(page)
+    ends = [i for i in (t.find('<HR CLASS="endnotes"'), t.find('<TABLE CLASS="footer"')) if i > 0]
+    t = t[:min(ends)] if ends else t
+    t = re.sub(r"(?s)<!--.*?-->", "", t)
+    t = re.sub(rf'(?is)<A CLASS="(?:ref|parallel|conversion)"{TAG}>.*?</A>|<SPAN CLASS="pagenum">.*?</SPAN>', "", t)
+    t = re.sub(rf"(?is)<(H[1-4])\b{TAG}>.*?</\1>", "", t)
+    t = t.replace("&shy;", "").replace("&#8288;", "").replace("­", "")
+    marks = list(re.finditer(rf'(?is)<A NAME="([^"]+)" HREF="\s*[LGH]/[^"]*"{TAG}>\s*<IMG{TAG}>\s*</A>|<A NAME="(\d[^"]*)">\s*</A>', t))
+    out = []
+    for n, m in enumerate(marks):
+        body = t[m.end():marks[n + 1].start() if n + 1 < len(marks) else len(t)]
+        text = re.sub(r"\s*\n\s*", " ", _lacus_text(body)).strip()
+        if text:
+            out.append((m.group(1) or m.group(2), text))
+    return out
+
+
+def rutilius() -> None:
+    """Rutilius Namatianus, On His Return (De reditu suo), in Duff's Loeb (Minor Latin Poets, 1934), from
+    LacusCurtius: chapter = book, verse = the Latin line a paragraph of the prose translation starts at (with gaps:
+    "Rutilius 1:47" is the hymn to Rome)."""
+    out = {}
+    for anchor, text in _lacus_anchored("E/Roman/Texts/Rutilius_Namatianus/text*.html"):
+        b, _, line = anchor.partition(".")
+        out.setdefault(b, {})[line] = text
+    expect(set(out) == {"1", "2"} and len(out["1"]) + len(out["2"]) == 54, f"Rutilius: {[(b, len(v)) for b, v in out.items()]}")
+    save("classical/rutilius_namatianus.json", "trans. J. Wight Duff and Arnold M. Duff (1934)",
+         {"Rutilius Namatianus: On His Return": out})
+
+
+def oppian() -> None:
+    """Oppian's Halieutica (On Fishing), in Mair's Loeb (1928), from LacusCurtius: chapter = book, verse = the Greek
+    line a paragraph of the prose translation starts at (with gaps). The Cynegetica, by the other Oppian, isn't cited."""
+    out = {}
+    for b in range(1, 6):
+        out[str(b)] = {a: text for a, text in _lacus_anchored(f"E/Roman/Texts/Oppian/Halieutica/{b}*.html")}
+        expect(len(out[str(b)]) > 12 and all(a.isdigit() for a in out[str(b)]), f"Halieutica {b}: {len(out[str(b)])}")
+    save("classical/oppian_halieutica.json", "trans. A. W. Mair (1928)", {"Oppian: Halieutica": out})
+
+
+def dio_chrysostom() -> None:
+    """Dio Chrysostom's eighty Discourses, in Cohoon and Crosby's Loeb (1932-51), from LacusCurtius: chapter =
+    discourse, verse = the Loeb's section. The Loeb's Discourse 77/78 (On Envy) is chapter 77."""
+    from build_latin import lacus
+    out = {}
+    for n in [*range(1, 77), "77_and_78", 79, 80]:
+        secs = {}
+        for chapter in lacus([f"E/Roman/Texts/Dio_Chrysostom/Discourses/{n}*.html"]).values():
+            for s, text in chapter.items():
+                secs[s] = (secs[s] + " " + text) if s in secs else text
+        key = "77" if n == "77_and_78" else str(n)
+        if "1" not in secs:                       # (section 1 unmarked, after the discourse's title: 27)
+            from build_latin import _lacus_text
+            from fetch_lacus import fetch
+            t = fetch(f"E/Roman/Texts/Dio_Chrysostom/Discourses/{n}*.html")
+            t = t[:t.index('<A CLASS="sec"')]
+            t = re.sub(r'(?is)<A CLASS="(?:ref|parallel|conversion)"(?:[^>"]|"[^"]*")*>.*?</A>|<SPAN CLASS="pagenum">.*?</SPAN>',
+                       "", t).replace("&#8288;", "").replace("\u2060", "")
+            first = _lacus_text(t[max(t.rfind("</H3>"), t.rfind("</H4>")) + 5:])
+            secs = {"1": re.sub(r"\s*\n\s*", " ", first), **secs}
+        expect(len(secs) >= 2 and "1" in secs, f"Dio Chrysostom {key}: {list(secs)[:5]}")
+        out[key] = dict(sorted(secs.items(), key=lambda kv: int(re.sub(r"\D.*", "", kv[0]) or 0)))
+    save("classical/dio_chrysostom.json", "trans. J. W. Cohoon and H. Lamar Crosby (1932-1951)",
+         {"Dio Chrysostom: Discourses": out})
+
+
+def dionysius_ra() -> None:
+    """Dionysius of Halicarnassus, Roman Antiquities, in Cary's Loeb (1937-50), from LacusCurtius: book.chapter,
+    verse = section, as the Loeb numbers them; books 12-20 survive only in excerpts, numbered the same way."""
+    from build_latin import lacus
+    pages = {b: [f"{b}{x}*.html" for x in parts] for b, parts in
+             {1: "ABCD", 2: "ABC", 3: "ABCD", 4: "ABCD", 5: "ABCD", 6: "ABCD", 7: "ABC", 8: "ABCD", 9: "ABC",
+              10: "ABCD", 11: "ABC"}.items()}
+    pages.update({b: [f"{b}*.html"] for b in (12, 13, 14, 15, 16, 19, 20)})
+    pages[17] = ["17-18*.html"]
+    out = {}
+    for b, names in pages.items():
+        chapters = lacus([f"E/Roman/Texts/Dionysius_of_Halicarnassus/{p}" for p in names], prefix=f"{b}.")
+        out.update({c: v for c, v in chapters.items() if v})
+    save("classical/dionysius_roman_antiquities.json", "trans. Earnest Cary (1937-1950)",
+         {"Dionysius of Halicarnassus: Roman Antiquities": out})
+
+
+def aelian() -> None:
+    """Aelian's Various History in Thomas Stanley's translation (1665), from the transcription at
+    penelope.uchicago.edu/aelian/: book.chapter, verse 1 the chapter's title in italics with its first paragraph.
+    Stanley's spelling kept; his note marks and the notes left out."""
+    out = {}
+    for b in range(1, 15):
+        t = _get(f"http://penelope.uchicago.edu/aelian/varhist{b}.xhtml", "aelian")
+        t = t[t.index("<hr />", t.index('class="chapters"')):]
+        t = t[:t.index('<p class="center">Notes</p>')] if '<p class="center">Notes</p>' in t else t
+        t = re.sub(r'(?s)<a href="#note\d+"[^>]*>\s*<sup>.*?</sup>\s*</a>\s*', "", t)
+        cur, n = None, 0
+        for cls, body in re.findall(r'(?s)<p class="([^"]*)"[^>]*>(.*?)</p>', t):
+            body = re.sub(r"\*(?:\s*\*)+", "…", body).replace("*", "")      # (Stanley's gaps and note stars)
+            text = re.sub(r"(?s)<i>\s*(.*?)\s*</i>", r"*\1*", body)
+            text = html.unescape(re.sub(r"<[^>]+>", "", text))
+            text = re.sub(r"\s+", " ", text).strip()
+            text = re.sub(r"\s+([;:?!])", r"\1", text).replace("**", "").replace("ß", "ss").replace("[ ", "[")   # (the long-s ligature)
+            if cls == "chapter1":
+                m = re.search(r"([IVXLC]+)\.?$", text)
+                n = roman(m.group(1))
+                cur = out.setdefault(f"{b}.{n}", [])
+            elif cur is None or not text or text in ("The End.", "THE END"):
+                continue
+            elif cls == "chapter2":
+                cur.append(f"*{text.replace('*', '')}*")
+            else:
+                if cur and len(cur) == 1 and cur[0].startswith("*") and cur[0].endswith("*") and "\n" not in cur[0]:
+                    cur[0] += "\n" + text
+                else:
+                    cur.append(text)
+        expect(n > 10, f"Aelian book {b}: {n} chapters")
+    expect(len(out) > 300, f"Aelian: {len(out)} chapters")
+    save("classical/aelian_various_history.json", "trans. Thomas Stanley (1665)",
+         {"Aelian: Various History": _verses(out)})
 
 
 # ── Berkeley, Three Dialogues ────────────────────────────────────────────────
@@ -548,7 +753,7 @@ def hippocrates_jones() -> None:
 
 
 STEPS = {"hippocrates": hippocrates_jones, "imagines": imagines, "summa": summa, "lucian": lucian_plutarch, "malmesbury": malmesbury, "cassiodorus": cassiodorus, "apostolic": apostolic_tradition, "rhetoric": cicero_rhetoric, "berkeley": berkeley,
-         "horace": horace_epistles, "beowulf": beowulf}
+         "horace": horace_epistles, "beowulf": beowulf, "republic": cicero_republic, "cleanthes": cleanthes, "alexiad": alexiad, "rutilius": rutilius, "oppian": oppian, "dio": dio_chrysostom, "dionysius": dionysius_ra, "aelian": aelian}
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or list(STEPS):
