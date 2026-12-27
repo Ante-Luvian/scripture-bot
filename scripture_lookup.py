@@ -2350,6 +2350,8 @@ ALIASES: dict[str, str] = {
     "middle assyrian laws b": "Middle Assyrian Laws B", "mal b": "Middle Assyrian Laws B", "assyrian laws b": "Middle Assyrian Laws B",
     "papyrus salt 124": "Papyrus Salt 124", "p. salt 124": "Papyrus Salt 124", "salt 124": "Papyrus Salt 124", "p salt 124": "Papyrus Salt 124",
     "piraeus inscription": "Piraeus Inscription", "kai 60": "Piraeus Inscription", "cis i 118": "Piraeus Inscription", "piraeus decree": "Piraeus Inscription",
+    "memnon": "History of Heraclea", "memnon of heraclea": "History of Heraclea", "history of heraclea": "History of Heraclea",
+    "memnon history of heraclea": "History of Heraclea", "photius codex 224": "History of Heraclea", "bibliotheca codex 224": "History of Heraclea",
     "notitia dignitatum": "Notitia Dignitatum (East)", "notitia dignitatum east": "Notitia Dignitatum (East)", "notitia east": "Notitia Dignitatum (East)",
     "not. dig. or.": "Notitia Dignitatum (East)", "not dig or": "Notitia Dignitatum (East)", "notitia dignitatum oriens": "Notitia Dignitatum (East)",
     "notitia dignitatum west": "Notitia Dignitatum (West)", "notitia west": "Notitia Dignitatum (West)", "not. dig. occ.": "Notitia Dignitatum (West)",
@@ -2877,7 +2879,7 @@ class ScriptureLookup:
                 "cory_ancient_fragments.json",   # Cory, 1832 (scripts/build_cited.py)
                 "callimachus.json",              # Mair's Loeb, 1921 (scripts/build_cited.py; line-chunked)
                 "apollonius_argonautica.json",   # Seaton's Loeb, 1912 (scripts/build_cited.py; line-chunked)
-                "procopius_wars.json", "justin_epitome.json", "statius_silvae.json", "theophrastus_senses.json", "demetrius_on_style.json", "apuleius_god_of_socrates.json", "horapollo.json", "propertius.json", "res_gestae.json", "hippocrates_regimen.json", "notitia_dignitatum.json", "justinian.json",           # Dewing's Loeb, 1914-1919 (scripts/build_cited.py)
+                "procopius_wars.json", "justin_epitome.json", "statius_silvae.json", "theophrastus_senses.json", "demetrius_on_style.json", "apuleius_god_of_socrates.json", "horapollo.json", "propertius.json", "res_gestae.json", "hippocrates_regimen.json", "notitia_dignitatum.json", "justinian.json", "memnon.json",           # Dewing's Loeb, 1914-1919 (scripts/build_cited.py)
             ],
             "jewish": [
                 "singer_prayer_book.json",       # Singer, 1915 (scripts/build_cited.py)

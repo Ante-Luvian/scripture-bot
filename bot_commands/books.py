@@ -746,6 +746,7 @@ BOOKS_TREE = [
         ("Historians", [
             ("Cory's Ancient Fragments", ["Ancient Fragments (Cory)"]),   # (Berossus, Sanchoniatho and others, 1832)
             ("Procopius", ["History of the Wars"]),
+            ("Memnon of Heraclea", ["History of Heraclea"]),
             ("Manetho", ["Manetho", "Pseudo-Manetho", "Eratosthenes' List of Theban Kings", "The Old Chronicle",
                          "The Book of Sothis"]),
             ("Diodorus Siculus", ["Library of History"]),

@@ -2485,6 +2485,155 @@ a Persian ... a Persian ...
 """
 
 
+def _join_broken(paras: list[str]) -> list[str]:
+    """Paragraphs the transcription split at its page breaks joined again (one ends without a stop, the next begins
+    in lower case)."""
+    out = []
+    for p in paras:
+        if out and (not re.search(r"[.!?:;\"”’)\]]$", out[-1]) or re.match(r"[a-z]", p)):
+            out[-1] = out[-1] + " " + p
+        else:
+            out.append(p)
+    return out
+
+
+def evagrius() -> None:
+    """Evagrius Scholasticus, Ecclesiastical History, trans. E. Walford (Bohn, 1846), from tertullian.org (Roger Pearse):
+    all six books, "book.chapter" as it is cited (Evagr. HE 2.4 is 2.4), each chapter's heading leading its first verse,
+    a paragraph a verse. Replaces the library's earlier copy, which had only books 1 and 6, unnumbered."""
+    chapters = {}
+    for b in range(1, 7):
+        blocks = _blocks(_tert_clean(_tertullian(f"evagrius_{b}_book{b}.htm")))
+        cur, title, paras = None, None, []
+        def flush() -> None:
+            if cur and paras:
+                ps = _join_broken(paras)
+                if title:
+                    ps[0] = f"*{title}* " + ps[0]
+                chapters[f"{b}.{cur}"] = {str(i): p for i, p in enumerate(ps, 1)}
+        for kind, s in blocks:
+            m = re.fullmatch(r"CHAPTER ([IVXLC]+)\.?", s)
+            if m:
+                flush()
+                cur, title, paras = str(roman(m.group(1))), None, []
+                continue
+            if cur is None or re.match(r"(This text was transcribed|Early Church Fathers|Evagrius Scholasticus, Ecclesiastical)", s):
+                continue
+            if re.match(r"(THE )?END OF THE \w+ BOOK|THE END\b|1\. ?[*\[]", s):
+                break
+            if title is None and not paras and _caps(s):
+                title = heading_case(s.strip(" ."))
+                continue
+            paras.append(re.sub(r"\s*\|p?\d+\s*", " ", s).strip())
+        flush()
+    expect(len(chapters) > 150, f"Evagrius: {len(chapters)} chapters")
+    save("patristics/evagrius_scholasticus.json", "trans. E. Walford (1846)", {"Ecclesiastical History": chapters})
+
+
+def philostorgius() -> None:
+    """Philostorgius, Ecclesiastical History, in Photius' epitome, trans. E. Walford (Bohn, 1855), from tertullian.org:
+    the twelve books, "book.chapter" as Photius' extracts are cited (Philost. HE 7.3 is 7.3), a chapter a verse. The
+    fragments preserved in the Suda and elsewhere, which Walford adds after the epitome, are left out. Replaces the
+    library's earlier copy, one undivided run of paragraphs."""
+    t = _tert_clean(_tertullian("philostorgius.htm"))
+    s = " ".join(x for _, x in _blocks(t))
+    s = re.sub(r"\s*\|p?\d+\s*", " ", s)
+    s = s[s.index("EPITOME OF BOOK I."):s.index("END OF THE EXTRACTS")].replace("CHAP. 1.2. --", "CHAP. 12.--").replace("CHAP. l.--", "CHAP. 1.--")
+    chapters = {}
+    for bm in re.finditer(r"EPITOME OF BOOK ([IVXL]+)\.(.*?)(?=EPITOME OF BOOK [IVXL]+\.|$)", s, re.S):
+        b = roman(bm.group(1))
+        for cm in re.finditer(r"CHAP\. ?(\d+|I)\.\s*--\s*(.*?)(?=CHAP\. ?(?:\d+|I)\.\s*--|$)", bm.group(2), re.S):
+            n = 1 if cm.group(1) == "I" else int(cm.group(1))
+            v = re.sub(r"\s+", " ", cm.group(2)).strip()
+            v = re.sub(r"\s+([,.;:])", r"\1", v).replace(" tile ", " the ")
+            key = f"{b}.{n}"
+            chapters[key] = {"1": (chapters[key]["1"] + " " + v) if key in chapters else v}
+    expect(len(chapters) > 150, f"Philostorgius: {len(chapters)} chapters")
+    save("patristics/philostorgius.json", "trans. E. Walford (1855)", {"Ecclesiastical History (Epitome)": chapters})
+
+
+def photius() -> None:
+    """Photius, Bibliotheca, codices 1-165, trans. J. H. Freese (SPCK, 1920), from tertullian.org: chapter = codex (as
+    cited: Bibl. cod. 94 is chapter 94), verse = paragraph, the codex's subject (the electronic edition's bracketed
+    title) in italics before the first; Freese's notes, the chapter 0 preface's included, left out. Replaces the
+    library's earlier copy, one undivided run of paragraphs. (Codices 166-280 have no public-domain English but
+    Memnon's History of Heraclea, codex 224, which Andrew Smith placed in the public domain: see memnon.)"""
+    t = _tertullian("photius_03bibliotheca.htm")
+    t = re.sub(r"(?is)<blockquote>.*?</blockquote>", " ", t)
+    t = re.sub(r"(?is)<sup>.*?</sup>", "", t)
+    t = re.sub(r"(?is)<a name=\"\d+\"></a>", "", t)
+    t = re.sub(r"(?is)(?:</font>)?\s*\b(\d{1,3})(?:,\s*(\d{1,3}))?\s*\.?\s*(?=<font color=\"#0000FF\">\s*\[)",
+               lambda m: f"\n\n@@C{m.group(1)}{'+' + m.group(2) if m.group(2) else ''} ", t)
+    codices, cur = {}, None
+    for kind, s in _blocks(t):
+        m = re.match(r"@@C(\d+)(?:\+(\d+))? (.*)", s)
+        if m:
+            cur = m.group(1)
+            title = m.group(3).strip().strip("[]").strip()
+            codices[cur] = [f"*{title}*"] if title else []
+            if m.group(2):
+                codices[m.group(2)] = codices[cur]                  # (one entry for two codices, 112-113)
+            continue
+        if cur is None or re.match(r"(This text was transcribed|Early Church Fathers)", s):
+            continue
+        codices[cur].append(s)
+    out = {}
+    keys = sorted(codices, key=int)
+    for i, c in enumerate(keys):                        # (133-135 share one notice: each heading gets its text)
+        if len(codices[c]) <= 1:
+            nxt = next((codices[k] for k in keys[i + 1:] if len(codices[k]) > 1), [])
+            codices[c] = codices[c] + nxt[1:]
+    for c in keys:
+        ps = codices[c]
+        ps = _join_broken([p for p in ps if p])
+        if ps and ps[0].startswith("*") and ps[0].endswith("*") and len(ps) > 1:
+            ps = [ps[0] + " " + ps[1]] + ps[2:]
+        out[c] = {str(i): p for i, p in enumerate(ps, 1)}
+    expect(len(out) >= 160, f"Photius: {len(out)} codices")
+    save("patristics/photius.json", "trans. J. H. Freese (1920)", {"Bibliotheca (Codices 1-165)": out})
+
+
+def memnon() -> None:
+    """Memnon, History of Heraclea (books 9-16, as Photius summarised them in Bibliotheca codex 224), trans. Andrew
+    Smith from Jacoby's text (FGrH 434) and placed by him in the public domain; from tertullian.org. Chapter = Jacoby's
+    fragment number, as Memnon is cited (FGrH 434 F 1.4 is 1.4); verse = paragraph."""
+    t = _tertullian("photius_copyright/photius_06bibliotheca.htm")
+    expect("placed by him in the public" in re.sub(r"\s+", " ", t), "Memnon: the public-domain statement is gone")
+    blocks = [s for _, s in _blocks(_tert_clean(t))]
+    i0 = next(i for i, s in enumerate(blocks) if s.startswith("224."))
+    out, cur, sec = {"0": {}}, "0", None
+    for s in blocks[i0 + 1:]:
+        if re.match(r"(Translated by Andrew|\d{3}\. \[|This text|Early Church Fathers|Portions ©)", s):
+            break
+        m = re.match(r"\[(\d+)\]\s*(.*)", s)
+        if m:
+            cur, sec = m.group(1), "1"
+            out[cur] = {sec: m.group(2)}
+            continue
+        m = re.match(r"(\d+)\.\s+(.*)", s)
+        if m and cur != "0":
+            sec = m.group(1)
+            out[cur][sec] = m.group(2)
+            continue
+        if cur == "0":
+            out["0"][str(len(out["0"]) + 1)] = s                      # (Photius' introduction)
+        else:
+            out[cur][sec] += " " + s
+    for c, vs in out.items():                           # (Jacoby's sections, also those run into one paragraph)
+        if c == "0":
+            continue
+        text = " ".join((f"{k}. " if k != "1" else "") + v for k, v in vs.items())
+        new, n, pos = {}, 1, 0
+        for m in re.finditer(r"(?<=[.!?”\"'’)\]] )(\d{1,2})\. (?=[A-Z\[(])", text):
+            if int(m.group(1)) > n and int(m.group(1)) <= n + 3:
+                new[str(n)] = text[pos:m.start()].strip()
+                n, pos = int(m.group(1)), m.end()
+        new[str(n)] = text[pos:].strip()
+        out[c] = new
+    expect(len(out) >= 38, f"Memnon: {len(out)} fragments")
+    save("classical/memnon.json", "trans. Andrew Smith (2004)", {"History of Heraclea": out})
+
+
 def res_gestae() -> None:
     """The Res Gestae Divi Augusti, trans. F. W. Shipley (Loeb, 1924), from LacusCurtius, where it stands beside the
     Latin and Greek in three columns: only the English column read. Chapters 1-35 as the Loeb numbers them, the
@@ -2842,7 +2991,7 @@ def history_of_the_virgin() -> None:
                                                  for p, vs in sorted(pages.items())}})
 
 
-STEPS = {"horapollo": horapollo, "propertius": propertius, "resgestae": res_gestae, "regimen": hippocrates_regimen, "kai60": kai_60, "salt124": papyrus_salt_124, "mal": middle_assyrian_laws, "notitia": notitia_dignitatum, "justinian": justinian, "behistun": behistun, "socrates": god_of_socrates, "style": demetrius_style, "senses": theophrastus_senses, "silvae": statius_silvae, "justin": justin_epitome, "testament": testament_of_our_lord, "gelasian": gelasian_decree, "procopius": procopius, "apollonius": apollonius, "virgin": history_of_the_virgin, "longinus": longinus, "pionius": pionius, "patriarchs": patriarchs, "nicomachus": nicomachus, "censorinus": censorinus, "singer": singer, "stobaeus": stobaean_hermetica, "rp": records_of_the_past, "edessa": edessa, "cicero_finibus": cicero_finibus, "porphyry": porphyry, "barlaam": barlaam, "callimachus": callimachus, "egeria": egeria, "cory": cory, "praeparatio": praeparatio, "zachariah": zachariah, "onomasticon": onomasticon, "cicero": cicero, "theocritus": theocritus,
+STEPS = {"horapollo": horapollo, "propertius": propertius, "resgestae": res_gestae, "regimen": hippocrates_regimen, "kai60": kai_60, "salt124": papyrus_salt_124, "mal": middle_assyrian_laws, "notitia": notitia_dignitatum, "justinian": justinian, "behistun": behistun, "evagrius": evagrius, "philostorgius": philostorgius, "photius": photius, "memnon": memnon, "socrates": god_of_socrates, "style": demetrius_style, "senses": theophrastus_senses, "silvae": statius_silvae, "justin": justin_epitome, "testament": testament_of_our_lord, "gelasian": gelasian_decree, "procopius": procopius, "apollonius": apollonius, "virgin": history_of_the_virgin, "longinus": longinus, "pionius": pionius, "patriarchs": patriarchs, "nicomachus": nicomachus, "censorinus": censorinus, "singer": singer, "stobaeus": stobaean_hermetica, "rp": records_of_the_past, "edessa": edessa, "cicero_finibus": cicero_finibus, "porphyry": porphyry, "barlaam": barlaam, "callimachus": callimachus, "egeria": egeria, "cory": cory, "praeparatio": praeparatio, "zachariah": zachariah, "onomasticon": onomasticon, "cicero": cicero, "theocritus": theocritus,
          "aristophanes": aristophanes, "romances": romances, "ptahhotep": ptahhotep}
 
 if __name__ == "__main__":
