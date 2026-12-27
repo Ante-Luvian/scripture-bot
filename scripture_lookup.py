@@ -2351,6 +2351,31 @@ ALIASES: dict[str, str] = {
     "papyrus salt 124": "Papyrus Salt 124", "p. salt 124": "Papyrus Salt 124", "salt 124": "Papyrus Salt 124", "p salt 124": "Papyrus Salt 124",
     "piraeus inscription": "Piraeus Inscription", "kai 60": "Piraeus Inscription", "cis i 118": "Piraeus Inscription", "piraeus decree": "Piraeus Inscription",
     "memnon": "History of Heraclea", "memnon of heraclea": "History of Heraclea", "history of heraclea": "History of Heraclea",
+    "cicero de officiis": "Cicero: De Officiis", "on duties": "Cicero: De Officiis", "de off": "Cicero: De Officiis",
+    "euripides hippolytus": "Euripides: Hippolytus", "apollodorus epitome": "Apollodorus: Epitome",
+    "apostolic tradition": "The Apostolic Tradition", "hippolytus apostolic tradition": "The Apostolic Tradition",
+    "trad apost": "The Apostolic Tradition", "traditio apostolica": "The Apostolic Tradition",
+    "cassiodorus variae": "Variae", "cassiodorus": "Variae", "letters of cassiodorus": "Variae",
+    "cicero de inventione": "Cicero: On Invention", "de inventione": "Cicero: On Invention", "cicero inv": "Cicero: On Invention",
+    "cicero orator": "Cicero: Orator", "cicero topica": "Cicero: Topics", "topica": "Cicero: Topics", "cicero topics": "Cicero: Topics",
+    "partitiones oratoriae": "Cicero: Oratorical Partitions", "de optimo genere oratorum": "Cicero: On the Best Style of Orators",
+    "horace epistles": "Horace: Epistles", "hor ep": "Horace: Epistles",
+    "hermotimus": "Lucian: Hermotimus", "lucian hermotimus": "Lucian: Hermotimus",
+    "lucian apology": "Lucian: Apology for The Dependent Scholar", "lucian apol": "Lucian: Apology for The Dependent Scholar",
+    "de exilio": "Of Banishment, or Flying One's Country", "plutarch on exile": "Of Banishment, or Flying One's Country", "plutarch de exilio": "Of Banishment, or Flying One's Country",
+    "de pythiae oraculis": "On the Pythian Oracles", "pyth orac": "On the Pythian Oracles", "plutarch pythian oracles": "On the Pythian Oracles",
+    "summa theologica": "Summa Theologica I", "summa theologiae": "Summa Theologica I", "aquinas summa": "Summa Theologica I",
+    "st i": "Summa Theologica I", "st i-ii": "Summa Theologica I-II", "st ii-ii": "Summa Theologica II-II", "st iii": "Summa Theologica III",
+    "imagines": "Philostratus: Imagines", "philostratus imagines": "Philostratus: Imagines", "callistratus": "Callistratus: Descriptions",
+    "de natura hominis": "Nature of Man", "hippocrates nature of man": "Nature of Man", "nat hom": "Nature of Man",
+    "regimen sanitatis": "Regimen in Health", "de salubri diaeta": "Regimen in Health",
+    "william of malmesbury": "Gesta Regum Anglorum", "gesta regum": "Gesta Regum Anglorum", "malmesbury": "Gesta Regum Anglorum",
+    "berkeley three dialogues": "Three Dialogues between Hylas and Philonous", "hylas and philonous": "Three Dialogues between Hylas and Philonous",
+    "three dialogues": "Three Dialogues between Hylas and Philonous",
+    "trad. apost.": "The Apostolic Tradition", "hor. ep.": "Horace: Epistles", "lucian, apol.": "Lucian: Apology for The Dependent Scholar",
+    "lucian apol.": "Lucian: Apology for The Dependent Scholar", "de exil.": "Of Banishment, or Flying One's Country", "pyth. orac.": "On the Pythian Oracles",
+    "cic. inv.": "Cicero: On Invention", "cicero, inv.": "Cicero: On Invention", "cicero inv.": "Cicero: On Invention",
+    "st": "Summa Theologica I", "s.t.": "Summa Theologica I",
     "memnon history of heraclea": "History of Heraclea", "photius codex 224": "History of Heraclea", "bibliotheca codex 224": "History of Heraclea",
     "notitia dignitatum": "Notitia Dignitatum (East)", "notitia dignitatum east": "Notitia Dignitatum (East)", "notitia east": "Notitia Dignitatum (East)",
     "not. dig. or.": "Notitia Dignitatum (East)", "not dig or": "Notitia Dignitatum (East)", "notitia dignitatum oriens": "Notitia Dignitatum (East)",
@@ -2880,6 +2905,8 @@ class ScriptureLookup:
                 "callimachus.json",              # Mair's Loeb, 1921 (scripts/build_cited.py; line-chunked)
                 "apollonius_argonautica.json",   # Seaton's Loeb, 1912 (scripts/build_cited.py; line-chunked)
                 "procopius_wars.json", "justin_epitome.json", "statius_silvae.json", "theophrastus_senses.json", "demetrius_on_style.json", "apuleius_god_of_socrates.json", "horapollo.json", "propertius.json", "res_gestae.json", "hippocrates_regimen.json", "notitia_dignitatum.json", "justinian.json", "memnon.json",           # Dewing's Loeb, 1914-1919 (scripts/build_cited.py)
+                "cicero_rhetoric.json", "horace_epistles.json", "lucian_fowler.json", "plutarch_morals_more.json",
+                "imagines.json", "hippocrates_jones.json",   # (scripts/build_missing.py)
             ],
             "jewish": [
                 "singer_prayer_book.json",       # Singer, 1915 (scripts/build_cited.py)
@@ -3202,6 +3229,7 @@ class ScriptureLookup:
                 "anatolius_and_minor_writers.json",
                 "early_church_more.json",        # Muratorian Canon, prologues, Abercius, Scillitans (build_early_christian.py)
             "gelasian_decree.json",          # Pearse, 2000 (scripts/build_cited.py)
+                "apostolic_tradition.json", "cassiodorus_variae.json",   # Easton, 1934; Hodgkin, 1886 (scripts/build_missing.py)
                 # ── The Philokalia (scripts/build_philokalia.py) ──────────
                 "philokalia.json",
                 # ── Budge's Paradise of the Holy Fathers, from Wikisource (scripts/build_paradise.py)
@@ -3222,6 +3250,7 @@ class ScriptureLookup:
                 "pilgrims_progress.json",
                 "medieval_writers.json",         # Anselm to Catherine (scripts/build_catholic_classics.py)
                 "gregory_of_tours.json",         # Brehaut, 1916 (scripts/build_religious_more.py)
+                "beowulf.json", "william_of_malmesbury.json", "summa_theologica.json",   # (scripts/build_missing.py)
             ],
             # the Reformation and its heirs (scripts/build_reformation.py)
             "reformation": [
@@ -3234,6 +3263,7 @@ class ScriptureLookup:
                 "anglican_divines.json",
                 "wesley.json",
                 "catholic_reformation.json",     # Trent to Pascal (scripts/build_catholic_classics.py)
+                "berkeley_dialogues.json",       # Berkeley, 1713 (scripts/build_missing.py)
             ],
         }
         for corpus, filenames in corpus_dirs.items():

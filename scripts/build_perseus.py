@@ -49,7 +49,10 @@ SKIP_WORKS = {("Plato", "Alcibiades 1"), ("Plato", "Alcibiades 2"), ("Plato", "L
               # in their own files (data/classical/aeneid.json, isis_and_osiris.json), whose sources don't name the
               # author, so the check below took these for other authors' works and added "Virgil: Aeneid" beside them
               ("P. Vergilius Maro (Virgil)", "Aeneid"), ("Plutarch", "De Iside et Osiride")}
-SKIP_LABELS = {"The Martydom of St. Polycarp",      # the Martyrdom of Polycarp is with the Apostolic Fathers
+# titles the bot already reads as another book's alias (De Officiis is Ambrose's On the Duties of the Clergy, Hippolytus
+# the Church Father, Epitome the Formula of Concord's): these keep their author in their name, or they can't be opened
+ALIAS_TAKEN = {"de officiis", "hippolytus", "epitome"}
+SKIP_LABELS = {"The Martydom of St. Polycarp",     # the Martyrdom of Polycarp is with the Apostolic Fathers
                'The "Art" of Rhetoric'}             # Aristotle's Rhetoric is in aristotle_perseus.json
 
 
@@ -215,7 +218,7 @@ def main(only=None):
             if author.lower() in existing[name.lower()].lower():
                 continue
             name = f"{author}: {name}"
-        elif len(names[name.lower()]) > 1:
+        elif len(names[name.lower()]) > 1 or name.lower() in ALIAS_TAKEN:
             name = f"{author}: {name}"
         if name.lower() in existing:
             continue

@@ -29,7 +29,7 @@
   "lang": "grc",
   "match": 0.997
  },
- "Hippolytus": {
+ "Euripides: Hippolytus": {
   "file": "canonical-greekLit/data/tlg0006/tlg005/tlg0006.tlg005.perseus-grc2.xml",
   "lang": "grc",
   "match": 1.0
@@ -1914,7 +1914,7 @@
   "lang": "grc",
   "match": 0.995
  },
- "Epitome": {
+ "Apollodorus: Epitome": {
   "file": "canonical-greekLit/data/tlg0548/tlg002/tlg0548.tlg002.perseus-grc2.xml",
   "lang": "grc",
   "match": 1.0
@@ -2294,7 +2294,7 @@
   "lang": "lat",
   "match": 1.0
  },
- "De Officiis": {
+ "Cicero: De Officiis": {
   "file": "canonical-latinLit/data/phi0474/phi055/phi0474.phi055.perseus-lat1.xml",
   "lang": "lat",
   "match": 0.996

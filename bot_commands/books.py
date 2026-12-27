@@ -702,6 +702,8 @@ BOOKS_TREE = [
         ("Literary Criticism", [
             ("Longinus", ["On the Sublime"]),
             ("Demetrius", ["On Style"]),
+            ("Philostratus", ["Philostratus: Imagines"]),     # (paintings described: Fairbanks, 1931)
+            ("Callistratus", ["Callistratus: Descriptions"]),
         ]),
         ("Stoics", [
             ("Epictetus", ["Enchiridion of Epictetus"]),
@@ -761,7 +763,7 @@ BOOKS_TREE = [
             ("Aratus", ["Phaenomena"]),
             ("Nicomachus", ["Introduction to Arithmetic"]),
             ("Theophrastus", ["On the Senses"]),
-            ("Hippocrates", ["Regimen"]),
+            ("Hippocrates", ["Regimen", "Nature of Man", "Regimen in Health"]),
             ("Ptolemy", ["Tetrabiblos", "Centiloquy"]),
         ]),
         ("Fables", [
@@ -801,7 +803,8 @@ BOOKS_TREE = [
         ]),
         ("Philosophy", [
             ("Cicero", ["On Old Age", "Scipio's Dream", "Tusculan Disputations", "On the Nature of the Gods",
-                        "On the Chief Good and Evil", "Academic Questions"]),
+                        "On the Chief Good and Evil", "Academic Questions", "Cicero: On Invention", "Cicero: Orator",
+                        "Cicero: Topics", "Cicero: Oratorical Partitions", "Cicero: On the Best Style of Orators"]),
             ("Seneca", [
                 "Moral Letters to Lucilius", "On Providence", "On the Firmness of the Wise Man", "On Anger",
                 "To Marcia, On Consolation", "On the Happy Life", "On Leisure", "On Peace of Mind",
@@ -813,6 +816,9 @@ BOOKS_TREE = [
         ]),
         ("Letters & Essays", [
             ("Pliny the Younger", ["Letters of Pliny", "Correspondence with Trajan"]),
+        ]),
+        ("Poetry", [
+            ("Horace", ["Horace: Epistles"]),                 # (Conington's verse; his Odes and Satires join from Perseus)
         ]),
         ("Novels & Satire", [
             ("Apuleius", ["The Golden Ass", "Apologia of Apuleius", "Florida", "On the God of Socrates"]),
@@ -1701,6 +1707,7 @@ SUBGROUPS = {
             ]),
             ("Religion and the Gods", [
                 "Superstition", "Isis and Osiris", "The Ε at Delphi", "The Oracle at Delphi no Longer Given in Verse",
+                "On the Pythian Oracles",
                 "The Obsolesence of Oracles", "Concerning Such Whom God is Slow to Punish", "Of Fate",
                 "A Discourse Concerning Socrates's Daemon",
             ]),
@@ -1754,11 +1761,11 @@ SUBGROUPS = {
             "Nigrinus", "Demonax", "Philosophies for Sale", "The Dead Come to Life, or the Fisherman",
             "The Double Indictment", "The Carousal, or the Lapiths", "The Parasite Tychiades",
             "The Lover of Lies, or the Doubter Tychiades", "Alexander the False Prophet", "The Passing of Peregrinus",
-            "The Runaways", "The Eunuch", "Astrology",
+            "The Runaways", "The Eunuch", "Astrology", "Lucian: Hermotimus",
         ]),
         ("Letters, Learning and Society", [
             "Slander: on not Being Quick to Put Faith in it", "The Ignorant Book Collector",
-            "On Salaried Posts in Great Houses", "Anacharsis, or Athletics", "On Funerals",
+            "On Salaried Posts in Great Houses", "Lucian: Apology for The Dependent Scholar", "Anacharsis, or Athletics", "On Funerals",
             "A Professor of Public Speaking", "Essays in Portraiture", "Essays in Portraiture Defended",
             "Toxaris, or Friendship", "The Dance", "Lexiphanes", "The Mistaken Critic, or a Discourse on the Word",
             "How to write history", "The Purist Purized", "Dialogues of the Courtesans",
@@ -1805,7 +1812,9 @@ SUBGROUPS = {
     ],
 }
 # Plutarch's essays our copies have outside Perseus (once listed under Platonists, where they repeated the Moralia)
-PLUTARCH_ELSEWHERE = ["Isis and Osiris"]
+PLUTARCH_ELSEWHERE = ["Isis and Osiris", "On the Pythian Oracles"]
+# and Lucian's (the Fowlers' translation, scripts/build_missing.py)
+LUCIAN_ELSEWHERE = ["Lucian: Hermotimus", "Lucian: Apology for The Dependent Scholar"]
 
 
 def _arrange(works: list, plan: list) -> list:
@@ -1835,6 +1844,8 @@ def _place_perseus(authors: list) -> None:
     by_name = dict(authors)
     if by_name.get("Plutarch"):
         by_name["Plutarch"] = by_name["Plutarch"] + PLUTARCH_ELSEWHERE
+    if by_name.get("Lucian"):
+        by_name["Lucian"] = by_name["Lucian"] + LUCIAN_ELSEWHERE
     for author, plan in SUBGROUPS.items():
         if by_name.get(author):
             by_name[author] = _arrange(by_name[author], plan)
