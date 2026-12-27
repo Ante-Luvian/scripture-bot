@@ -2346,6 +2346,24 @@ ALIASES: dict[str, str] = {
     "horapollo hieroglyphics": "Hieroglyphics", "hieroglyphics of horapollo": "Hieroglyphics", "horap": "Hieroglyphics",
     "res gestae divi augusti": "Res Gestae Divi Augusti", "res gestae": "Res Gestae Divi Augusti", "monumentum ancyranum": "Res Gestae Divi Augusti", "rgda": "Res Gestae Divi Augusti", "res gestae augusti": "Res Gestae Divi Augusti", "deeds of augustus": "Res Gestae Divi Augusti",
     "regimen": "Regimen", "on regimen": "Regimen", "de victu": "Regimen", "de diaeta": "Regimen", "hippocrates regimen": "Regimen", "hippocrates on regimen": "Regimen", "vict": "Regimen",
+    "middle assyrian laws a": "Middle Assyrian Laws A", "mal a": "Middle Assyrian Laws A", "assyrian laws a": "Middle Assyrian Laws A", "middle assyrian laws": "Middle Assyrian Laws A", "assyrian laws": "Middle Assyrian Laws A",
+    "middle assyrian laws b": "Middle Assyrian Laws B", "mal b": "Middle Assyrian Laws B", "assyrian laws b": "Middle Assyrian Laws B",
+    "papyrus salt 124": "Papyrus Salt 124", "p. salt 124": "Papyrus Salt 124", "salt 124": "Papyrus Salt 124", "p salt 124": "Papyrus Salt 124",
+    "piraeus inscription": "Piraeus Inscription", "kai 60": "Piraeus Inscription", "cis i 118": "Piraeus Inscription", "piraeus decree": "Piraeus Inscription",
+    "notitia dignitatum": "Notitia Dignitatum (East)", "notitia dignitatum east": "Notitia Dignitatum (East)", "notitia east": "Notitia Dignitatum (East)",
+    "not. dig. or.": "Notitia Dignitatum (East)", "not dig or": "Notitia Dignitatum (East)", "notitia dignitatum oriens": "Notitia Dignitatum (East)",
+    "notitia dignitatum west": "Notitia Dignitatum (West)", "notitia west": "Notitia Dignitatum (West)", "not. dig. occ.": "Notitia Dignitatum (West)",
+    "not dig occ": "Notitia Dignitatum (West)", "notitia dignitatum occidens": "Notitia Dignitatum (West)",
+    "digest": "Digest of Justinian", "digest of justinian": "Digest of Justinian", "justinian digest": "Digest of Justinian", "dig.": "Digest of Justinian",
+    "dig": "Digest of Justinian", "digesta": "Digest of Justinian", "pandects": "Digest of Justinian",
+    "code of justinian": "Code of Justinian", "justinian code": "Code of Justinian", "codex iustinianus": "Code of Justinian", "codex justinianus": "Code of Justinian",
+    "cod. iust.": "Code of Justinian", "cod iust": "Code of Justinian", "cod. just.": "Code of Justinian", "cod just": "Code of Justinian", "cj": "Code of Justinian",
+    "novels of justinian": "Novels of Justinian", "novels": "Novels of Justinian", "novellae": "Novels of Justinian", "justinian novels": "Novels of Justinian",
+    "nov.": "Novels of Justinian", "nov": "Novels of Justinian", "novella": "Novels of Justinian", "novel": "Novels of Justinian",
+    "behistun inscription": "Behistun Inscription (Persian)", "behistun": "Behistun Inscription (Persian)", "bisitun": "Behistun Inscription (Persian)",
+    "behistun persian": "Behistun Inscription (Persian)", "db": "Behistun Inscription (Persian)", "bisitun persian": "Behistun Inscription (Persian)",
+    "behistun babylonian": "Behistun Inscription (Babylonian)", "behistun akkadian": "Behistun Inscription (Babylonian)", "bisitun babylonian": "Behistun Inscription (Babylonian)",
+    "bisitun akkadian": "Behistun Inscription (Babylonian)", "behistun aramaic": "Behistun Inscription (Aramaic)", "bisitun aramaic": "Behistun Inscription (Aramaic)",
     "elegies of propertius": "Elegies of Propertius", "propertius": "Elegies of Propertius", "prop": "Elegies of Propertius",
     "propertius elegies": "Elegies of Propertius", "elegiae": "Elegies of Propertius", "cynthia": "Elegies of Propertius",
     "on style": "On Style", "demetrius on style": "On Style", "de elocutione": "On Style", "demetr eloc": "On Style",
@@ -2859,7 +2877,7 @@ class ScriptureLookup:
                 "cory_ancient_fragments.json",   # Cory, 1832 (scripts/build_cited.py)
                 "callimachus.json",              # Mair's Loeb, 1921 (scripts/build_cited.py; line-chunked)
                 "apollonius_argonautica.json",   # Seaton's Loeb, 1912 (scripts/build_cited.py; line-chunked)
-                "procopius_wars.json", "justin_epitome.json", "statius_silvae.json", "theophrastus_senses.json", "demetrius_on_style.json", "apuleius_god_of_socrates.json", "horapollo.json", "propertius.json", "res_gestae.json", "hippocrates_regimen.json",           # Dewing's Loeb, 1914-1919 (scripts/build_cited.py)
+                "procopius_wars.json", "justin_epitome.json", "statius_silvae.json", "theophrastus_senses.json", "demetrius_on_style.json", "apuleius_god_of_socrates.json", "horapollo.json", "propertius.json", "res_gestae.json", "hippocrates_regimen.json", "notitia_dignitatum.json", "justinian.json",           # Dewing's Loeb, 1914-1919 (scripts/build_cited.py)
             ],
             "jewish": [
                 "singer_prayer_book.json",       # Singer, 1915 (scripts/build_cited.py)
@@ -3041,6 +3059,10 @@ class ScriptureLookup:
                 "book_of_two_ways.json",
                 "story_of_ahikar.json",
                 "records_of_the_past.json",      # Sayce, 2nd series, 1888-1890 (scripts/build_cited.py)
+                "middle_assyrian_laws.json",     # Jastrow, 1921 (scripts/build_cited.py)
+                "papyrus_salt_124.json",         # Cerny, 1929
+                "kai_60.json",                   # Cooke, 1903
+                "behistun.json",                 # King and Thompson, 1907; Cowley, 1923
             ],
             "dharmic": [
                 "rig_veda.json",

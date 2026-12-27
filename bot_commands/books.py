@@ -794,6 +794,10 @@ BOOKS_TREE = [
                 "The Two Gallieni", "The Thirty Pretenders", "The Deified Claudius", "Aurelian", "Tacitus", "Probus",
                 "Firmus, Saturninus, Proculus and Bonosus", "Carus, Carinus and Numerian")]),
         ]),
+        ("Law and Government", [
+            ("Justinian", ["Digest of Justinian", "Code of Justinian", "Novels of Justinian"]),
+            ("Notitia Dignitatum", ["Notitia Dignitatum (East)", "Notitia Dignitatum (West)"]),
+        ]),
         ("Philosophy", [
             ("Cicero", ["On Old Age", "Scipio's Dream", "Tusculan Disputations", "On the Nature of the Gods",
                         "On the Chief Good and Evil", "Academic Questions"]),
@@ -1143,6 +1147,12 @@ BOOKS_TREE = [
                 "Gilgamesh 11 — The Flood (1 sec.)",
                 "Gilgamesh 12 — Gilgamesh Enquires of the Dead (1 sec.)",
             ]),
+            "Middle Assyrian Laws A", "Middle Assyrian Laws B",
+        ]),
+        ("Persian", [
+            ("Behistun Inscription of Darius I", [
+                "Behistun Inscription (Persian)", "Behistun Inscription (Babylonian)", "Behistun Inscription (Aramaic)",
+            ]),
         ]),
         ("Canaanite", [
             ("The Baal Cycle", [
@@ -1150,6 +1160,7 @@ BOOKS_TREE = [
                 "Baal 2 — The Palace of Baal (10 sections)",
                 "Baal 3 — Baal and Mot (8 sections)",
             ]),
+            "Piraeus Inscription",
         ]),
         ("Egyptian", [
             "The Great Hymn to the Aten",
@@ -1158,6 +1169,7 @@ BOOKS_TREE = [
             "The Instruction of Amenemope",
             "The Instruction of Ptah-hotep", "The Instruction of Ke'gemni", "The Instruction of Amenemhe'et",
             "The Book of Two Ways",
+            "Papyrus Salt 124",
         ]),
         ("Aramaic / Syriac", [
             "The Story of Ahikar",

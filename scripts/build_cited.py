@@ -1935,6 +1935,556 @@ def hippocrates_regimen() -> None:
     save("classical/hippocrates_regimen.json", "trans. W. H. S. Jones (1931)", {"Regimen": out_ch})
 
 
+def _by_line_marks(text: str) -> dict:
+    """'(1) ... (2) ...' -> {"1": ..., "2": ...}."""
+    parts = re.split(r"\((\d+)\)\s*", text.strip())
+    return {parts[i]: re.sub(r"\s+", " ", parts[i + 1]).strip() for i in range(1, len(parts), 2)}
+
+
+def kai_60() -> None:
+    """The Phoenician decree of the Sidonians at the Piraeus (KAI 60; CIS i 118), 96 BC, in G. A. Cooke's translation,
+    A Text-Book of North-Semitic Inscriptions (1903), no. 33, pp. 94-5 (IA cu31924096083104). Verses are the
+    inscription's lines: Cooke prints the line numbers in his translation (raised, read by the OCR as stray marks;
+    placed here by the Phoenician lines and his notes on them, e.g. the 20 drachmae of the stele in l. 6). Line 8 is
+    the Greek line under the Phoenician. Transcribed by hand from the OCR."""
+    text = ("(1) On the 4th day of the Marzeah(?), in the 15th year of the people of Sidon, the community of the Sidonians "
+            "resolved in assembly:\u2014to crown (2) Shama'-ba'al, son of Magon, who (has been) president of the corporation "
+            "in charge of the temple and the building of the temple court, (3) with a golden crown of 20 drachmae "
+            "sterling, because he built the court of the temple and did all (4) the service(?) he was charged with:\u2014 "
+            "(5) that the men who are our presidents in charge of the temple write this (our) intention upon a golden "
+            "stele, and set it up in the portico of the temple before men's eyes:\u2014(6) that the corporation be "
+            "designated as surety (for it). For this stele let them bring 20 drachmae sterling of the money of the god "
+            "the Ba'al of Sidon: (7) thereby the Sidonians shall know that the corporation knows how to requite the men "
+            "who have done service before the corporation. (8) (Greek:) The community of the Sidonians (honours) "
+            "Diopeithes the Sidonian.")
+    save("ancient_near_east/kai_60.json", "trans. G. A. Cooke (1903)", {"Piraeus Inscription": {"1": _by_line_marks(text)}})
+
+
+def papyrus_salt_124() -> None:
+    """Papyrus Salt 124 (British Museum 10055), the workman Amennakht's charges against the chief-workman Paneb
+    (Peneb), c. 1200 BC, in Jaroslav Černý's translation, "Papyrus Salt 124 (Brit. Mus. 10055)", Journal of Egyptian
+    Archaeology 15 (1929), 243-58 (IA in.ernet.dli.2015.70988; published 1929, so in the US public domain since 2025).
+    Chapters are the four pages (1 = recto 1, 2 = recto 2, 3 = verso 1, 4 = verso 2), verses the papyrus's lines as
+    Černý numbers them. His italics read badly in the OCR ("coyiceryiing" for concerning), so the translation was
+    transcribed by hand; names follow his own list (p. 256-7). Where he left a word untranslated or the OCR cannot be
+    read, [...] stands for it: rt. 1.19 (the woman's name), vs. 1.11 (the kind of goose); "sdfy tr" (rt. 1.16) and
+    "hnw" (vs. 1.13) are his untranslated Egyptian."""
+    pages = {
+        "1": "(1) [The workman] Amennakht [says]: I am the son of the chief-workman Nebnufer. My father died (2) [and the "
+             "chief-workman] Neferhotep, my brother, [was put] in his place. And the enemy killed Neferhotep (3) [and "
+             "(although) I am (?)] his brother, Peneb gave five servants of my father to Preemhab who was then Vizier "
+             "(4) [and he put him in the place of] my father, although, indeed, it was not his place. And when the burial "
+             "of all the kings was made, (5) [I reported (?)] Peneb's theft of the things of King Sety Merenptah. The list "
+             "of them: (6) storehouses of the king Sety Merenptah, which were found in his possession after the burial. "
+             "(7) [...] and he took away the covering (?) of his chariot. They cut the hand of (8) the scribe, though (?) "
+             "he took it at the burial. (9) [... the five] of the doors. And they found the four (of them), but he took "
+             "away the one. It is in his possession. (10) [And he stole the] incense of the ennead of gods of the "
+             "Necropolis and he divided it between himself and his fellows. (11) [...] of inb-oil of Pharaoh and he took "
+             "away his wines and sat (12) [on the sarcophagus (?) of] Pharaoh, although he was buried. (13) [One] statue "
+             "of the Lord having upon it the name of Sety Merenptah and they took themselves and they were seen (14) in "
+             "(?) the temple of Hathor, and the scribe Kenherkhepeshef confirmed what he had committed in the temple of "
+             "Ptah, and Peneb (15) [chief-workman] Neferhotep. And he hacked up the ground which is sealed in the Place "
+             "which is hidden. (16) [And yet he took the oath] sdfy tr, saying, I did not upset a stone in the "
+             "neighbourhood of the Place of Pharaoh; so said he. (17) [Charge concerning going to three (?) tombs (?)] "
+             "and he stretched his legs, although they (?) were not his. He was with the workman Kenna. (18) [And] Peneb "
+             "gave something to the [scribe] Kenherkhepeshef and he took it out. (19) [Charge concerning his robbing (?)] "
+             "[...] of her garment and he threw her on the top of the wall and violated (?) her. (20) [Charge concerning] "
+             "his venting his spleen (??) upon the workman Nebnufer, son of Pennub, saying: Bring lamps (21) [...] going "
+             "with [...] fishermen (?). And he [...]",
+        "2": "(1) Charge concerning this: His son fled before him to the place of the door-keepers and took an oath by "
+             "the Lord, saying: I cannot bear with him, and he said: (2) Peneb debauched the citizeness Tuy, when she was "
+             "wife to the workman Kenna, he debauched the citizeness Hunro, when she was with Pendua, (3) he debauched "
+             "the citizeness Hunro, when she was with Hesysenebef; so said his son. And after he had debauched Hunro, he "
+             "(4) debauched Webkhet, her daughter, and ʿApahte, his son, also debauched Webkhet. (5) Charge concerning "
+             "his ordering to the workmen to cut stones on the top of the work of Sety Merenptah. They (6) took (them) "
+             "away to his tomb every day and he erected four columns in his tomb of these stones. (7) And he plundered "
+             "the Place of Pharaoh. The people who passed near by in the desert saw (8) the stone-cutters, when they were "
+             "standing working on the top of the work of Pharaoh, and they heard voices. And he (9) took away the "
+             "pick-axes of Pharaoh and the hoe for the work in his tomb. List (10) of the stone-cutters who worked for "
+             "him: ʿApahte, Kasa, Kasa, son of Ramose, Haremuia, Kenherkhepeshef, (11) Rome, Pashed, son of Hah, "
+             "Nebnakht, Nakhtmin, Nebsmen, Haremuia, son of Beky, (12) Khons, Nakhtmin, Piom, Wennufer, ʿAnakht, total "
+             "16. (13) Charge concerning his carrying off the large chisel of the work and breaking it in his tomb. "
+             "(14) Charge concerning his running after the chief-workman Neferhotep, my brother, although it was he who "
+             "reared him. And he closed his (15) doors before him and he took a stone and broke his doors. And they "
+             "caused (16) men to watch Neferhotep, because he said: I will kill him in the night, and he beat nine men in "
+             "that night. (17) And the chief-workman Neferhotep brought a plaint against him before the Vizier Amenmose "
+             "and he inflicted punishment upon him. And he brought a plaint against the Vizier (18) before Mose, and he "
+             "had him dismissed from the office of Vizier, saying: He has chastised me. (19) Charge concerning his "
+             "ordering to the workmen to work on the plaited bed of the deputy of the temple of Amun, while their wives "
+             "(20) wove clothes for him. And he made Nebnufer, son of Wazmose, feeder of his ox for two whole months. "
+             "(21) Charge concerning his saying to the chief-workman Hay: I will attack you on the desert and kill you. "
+             "(22) Charge concerning his [...] which was among them (?). [And he]",
+        "3": "(1) cursed a tomb on the west of the Royal Necropolis, which had a stele. (2) He went down into the tomb of "
+             "the workman Nakhtmin and stole the bed (3) which was under him. He carried off the objects which one gives "
+             "to a dead man and stole them. (4) Charge concerning his keeping on continually beating the workmen at a "
+             "night-party. (5) And he went on the top of the walls and threw bricks on the people. (6) Charge concerning "
+             "his taking an oath by the Lord, saying: If I cause the Vizier to hear my name again, he will be dismissed "
+             "(7) from his office, but I shall become (again) stone-cutter, so said he. His son did likewise, saying: He "
+             "(i.e., the Vizier) (8) steals and does not leave (anything) in the Royal Necropolis. And see, he would in "
+             "no way cease to utter his blusterings. (9) Charge concerning his taking away a large pick-axe for splitting "
+             "stones. And when they said: It is not there, and spent (10) one whole month by making search for it, he "
+             "brought it and left it behind a large stone. (11) Charge concerning his going to the burial of Henutmire "
+             "and taking away a [...]-goose. (12) And he took an oath by the Lord concerning it, saying: It is not in my "
+             "possession, but they found it in his house. (13) Charge concerning his causing me to swear that I should "
+             "be kept afar from the hnw of my mother and my father, (14) saying: I will not enter therein. And he "
+             "sent the workman Pashed and he began to cry (15) (in) the village, saying: Let no one look at anyone of the "
+             "family of the chief-workman Nebnufer, (16) when he goes to bring offerings to Amun, their god; so said he. "
+             "And when the people went to bring offerings (17) [on the] side they feared him and he began to throw "
+             "stones on the servants of the village.",
+        "4": "(1) Nay, but (such conduct) is indeed unworthy of this office. (2) Ah! he is keeping well (3) (though) he is "
+             "like a mad (?) man. (4) And (yet) it was he who killed those men (5) that they might not bring message to "
+             "Pharaoh. (6) Lo, I have caused the Vizier to know (7) about his manner (of life).",
+    }
+    save("ancient_near_east/papyrus_salt_124.json", "trans. Jaroslav Černý (1929)",
+         {"Papyrus Salt 124": {k: _by_line_marks(v) for k, v in pages.items()}})
+
+
+def middle_assyrian_laws() -> None:
+    """The Middle Assyrian Laws, tablets A and B, in Morris Jastrow Jr.'s translation, "An Assyrian Law Code", Journal
+    of the American Oriental Society 41 (1921), 1-59 (IA jstor-593702, JSTOR's free early content). Jastrow's Text
+    No. 1 is tablet A, his Text No. 2 tablet B. His paragraphs are renumbered to the standard numbering of A (Driver
+    and Miles, Roth) that the literature cites: he passes over two broken laws, A 11 (folded into his 10) and A 49
+    (the fragments he gives at the end of his 47), so his 11-47 are A 12-48 and his 48 onward A 50 onward; his 55, a
+    summary of the mutilated end, is put at A 57. (Checked by content: his 35 is the absent husband of A 36, his 36
+    divorce, A 37, his 44 the captured husband, A 45, his 53 the rape of a virgin, A 55.) Tablet B keeps his numbers,
+    which are the standard ones (B 8-9 the boundaries, B 18 rain-water). Two books, "Middle Assyrian Laws A" and
+    "... B", chapter = law; one verse each, the law's paragraphs joined. His footnotes and note numbers are left out."""
+    t = _ia("jstor-593702")
+    a = t.index("\n1 \n\n(Badly preserved")
+    b = t.index("This completes Text No. 1")
+    c = t.index("Text No. 2. 68 \n1 \n")
+    d = t.index("The balance of the sixth column")
+    def laws(seg: str, last: int) -> dict:
+        out, n, cur, in_fn = {}, 0, None, False
+        for blk in re.split(r"\n\s*\n", seg):
+            lines = [x.strip() for x in blk.split("\n") if x.strip()]
+            if not lines:
+                continue
+            if re.match(r"^(An Assyrian Law Code|\d+ Morris Jastrow|\d+ JAOS)", lines[0]) or \
+                    re.fullmatch(r"\d{1,2} Morris Jastrow, Jr\.|An Assyrian Law Code \d+", lines[0]):
+                in_fn = False
+                lines = lines[1:]
+                if not lines:
+                    continue
+            h = re.fullmatch(r"(\d{1,2})(?: \d{1,3})?", lines[0])
+            if h and int(h.group(1)) in (n + 1, n + 2) and int(h.group(1)) <= last:
+                if int(h.group(1)) == n + 2:
+                    print("  MAL: no heading for", n + 1)
+                n, in_fn = int(h.group(1)), False
+                cur = n
+                out[cur] = []
+                lines = lines[1:]
+                if not lines:
+                    continue
+            first = lines[0].split()[0]
+            blk_t = " ".join(lines)
+            if re.fullmatch(r"[\d*•\"'’,»«^]{1,3}|[\d*•\"'’,»«^]*\d[\d*•\"'’,»«^]*|[A-Z]|[a-z]{1,2}\W|M|K|tl|ti|fl|II|il", first) \
+                    and first not in ("A", "I") \
+                    or re.search(r"\b\w{1,4}-\w{1,4}-\w{1,4}\b|Schorr|Muss-Arnolt|Hammurabi Code|\bCf\.|\bcf\.|\bib\.|"
+                                 r"\bp\. \d|\bVol\. |Assyrian Dictionary|\bl\. e\.|\bI\. e\.", blk_t):
+                in_fn = True                                          # (the page's footnotes)
+            if in_fn or cur is None:
+                continue
+            out[cur].append(" ".join(lines))
+        return out
+    A, B = laws(t[a:b], 55), laws(t[c + len("Text No. 2. 68 \n"):d], 18)
+    for laws_, n, start in ((A, 5, "If a man's wife steals something from a man's house and through"),
+                            (A, 7, "If a woman stretch out her hands against a man"),
+                            (B, 2, "If one among the brothers of an undivided estate"),
+                            (B, 7, "(Only partially preserved. It deals with some wrong")):
+        s = " ".join(laws_.get(n - 1, []))                      # (a law whose number the OCR lost)
+        if n not in laws_ and start in s:
+            i = s.index(start)
+            laws_[n - 1], laws_[n] = [s[:i]], [s[i:]]
+    note = [0]
+    def clean(paras: list) -> str:
+        s = re.sub(r"(\w)- (\w)", r"\1\2", " ".join(paras))
+        s = re.sub(r"\"iUv-Sd=istisa, occurring again.*?independently, etc\. ", "", s)    # (footnotes run in)
+        s = re.sub(r"posed of 5<f and rls.*?unnecessary supposition\. ", "", s)
+        s = re.sub(r"ri A curious phrase, the meaning of which.*?technical import\. ", "", s)
+        for a_, b_ in (("• -hich", "which"), ("imposJ", "imposed"), ("xeared", "reared"), ("fatherin-law", "father-in-law"),
+                       ("faithfulto", "faithful to"), ("thig law", "this law"), (" ona ", " on a "),
+                       ("surrogated)", "surrogate"), ("50(?) 39 lashes", "50(?) lashes")):
+            s = s.replace(a_, b_)
+        s = re.sub(r"\s[*•»^]\s|(?<=\w)[*^](?=[\s),])|(?<=[,.])[*^]", " ", s)
+        out, ws = [], s.split()
+        for i, w in enumerate(ws):                             # (note numbers: Jastrow's run 1-100 and over again)
+            m = re.fullmatch(r"(.*?[^\W\d]|.*?[,.;:)\]'’?!]|)(\d{1,3})([,.;:)\]]*)", w)
+            nxt = ws[i + 1] if i + 1 < len(ws) else ""
+            prv = out[-1] if out else ""
+            if m and not re.search(r"\d$", m.group(1)) and not (not m.group(1) and re.match(
+                    r"(manas?|lashes|talents?|days?|months?|years?|shekels?|minas?|homers?|sutu|qa|ka)\b", nxt)) \
+                    and not re.search(r"(§|[Cc]ol\.|[IVX]+,|lines?|ll?\.|No\.,?|\d,)$", prv):
+                w = m.group(1) + m.group(3)
+                if not w:
+                    continue
+            out.append(w)
+        s = re.sub(r"\s+([,.;:])", r"\1", " ".join(out))
+        return re.sub(r"\s+", " ", s).strip()
+    def modern(n: int) -> int:
+        return n if n <= 10 else n + 1 if n <= 47 else n + 2
+    chA = {str(modern(n)): {"1": clean(p)} for n, p in sorted(A.items())}
+    chB = {str(n): {"1": clean(p)} for n, p in sorted(B.items())}
+    expect(len(A) >= 53 and len(B) >= 17, f"MAL: {len(A)} laws of A, {len(B)} of B")
+    save("ancient_near_east/middle_assyrian_laws.json", "trans. Morris Jastrow Jr. (1921)",
+         {"Middle Assyrian Laws A": {k: v for k, v in chA.items() if v["1"]},
+          "Middle Assyrian Laws B": {k: v for k, v in chB.items() if v["1"]}})
+
+
+def notitia_dignitatum() -> None:
+    """The Notitia Dignitatum, in William Fairley's translation of extracts, "Notitia Dignitatum or Register of
+    Dignitaries", Translations and Reprints from the Original Sources of European History VI.4 (Philadelphia, 1899)
+    (IA NotitiaDignitatum). Fairley gives some 25 of the eastern and 20 of the western chapters (each list of offices
+    whole, the many repeats of a staff list cut short as he notes), under the Notitia's own chapter numbers. Two books,
+    "Notitia Dignitatum (East)" and "(West)", chapter = the Notitia's chapter (Or. 31 is East 31), a verse for each
+    entry or paragraph. His introduction and bibliography are left out."""
+    t = _ia("NotitiaDignitatum")
+    lines = t.split("\n")
+    def val(tok: str) -> int | None:
+        tok = {"xuv": "xliv", "II": "II"}.get(tok.lower(), tok).upper().replace("U", "V")
+        return roman(tok) if re.fullmatch(r"[IVXL]+", tok) else None
+    books, side, cur, blk, in_fn = {"East": {}, "West": {}}, None, None, [], [False]
+    def flush() -> None:
+        nonlocal cur
+        h = re.fullmatch(r"([IVXL]{1,7})\.\W*\d?\W*", " ".join(blk)) if blk else None
+        if h and cur is not None and roman(h.group(1)) > cur:          # (a chapter number the OCR ran into text)
+            cur = roman(h.group(1))
+            books[side][cur] = {}
+            blk.clear()
+            return
+        if blk and re.match(r"^[*#]\s?Enumeration omitted", blk[0]):
+            blk[0] = "[Enumeration omitted.]"
+        elif blk and (re.match(r"^(\d{1,2}|x|X|\*\*?)\s+\S|^[*\\#]\S", blk[0])
+                      or re.search(r"See Gibbon|Bury's Gibbon|Bury’s Gibbon", " ".join(blk))):
+            in_fn[0] = True                                           # (Fairley's footnotes, to the page's end)
+        if blk and re.fullmatch(r"[\W\dA-Za-z^']{1,5}", " ".join(blk)) and not re.fullmatch(r"[A-Za-z]{3,5}", " ".join(blk)):
+            blk.clear()                                               # (smudges: "■ O", "Goo^'")
+        if blk and cur is not None and not in_fn[0]:
+            s = re.sub(r"(\w)- (\w)", r"\1\2", " ".join(blk))
+            s = re.sub(r"\s+([,.;:])", r"\1", re.sub(r"\s+", " ", s)).strip()
+            s = re.sub(r"(?<=[a-z,:;)]) [1-4](?= |$)|(?<=[a-z,\]])\s?\*(?=[\s,.\]]|$)|(?<=\.\]) \*$", "", s)  # (note marks)
+            s = re.sub(r"\b(?<=[A-Z]{2} )OP(?= [A-Z]{2})", "OF", s)
+            s = re.sub(r"\bof([A-Z])", r"of \1", s).replace("^Emilia", "Aemilia").replace(" »", "")
+            s = re.sub(r"^\\ |(?<=\.)\*$|(?<=\.) [1-4](?= [A-Z]|$)| /(?= )", "", s)
+            s = s.replace("{adiutor es)", "(adiutores)").replace("the ~j provinces", "the [...] provinces") \
+                 .replace("Augusta 9 in", "Augusta' in")
+            s = re.sub(r"REGISTER O[FP] DIGNITARIES\.? ?\d*|•? ?Digitized by \S+", "", s).strip()
+            if s and not re.fullmatch(r"[\W\d]+", s):
+                vs = books[side][cur]
+                vs[str(len(vs) + 1)] = s
+        blk.clear()
+    i0 = next(i for i, x in enumerate(lines) if x.strip() == "I." and "REGISTER OF THE DIGNITARIES" in lines[i + 2])
+    end = next(i for i, x in enumerate(lines) if x.strip().startswith("BIBLIOGRAPHICAL NOTE"))
+    for x in lines[i0:end]:
+        s = x.strip()
+        m = re.fullmatch(r"([IVXLivxlu]{1,7}) ?\.(?: \S)?", s)
+        v = val(m.group(1)) if m else None
+        if v is not None and (cur is None or v > cur and v - cur <= 20 or v == 1):
+            flush()
+            in_fn[0] = False
+            if v == 1:
+                side = "East" if side is None else "West"
+            cur = v
+            books[side][cur] = {}
+            continue
+        if re.fullmatch(r"REGISTER O[FP] DIGNITARIES\.?\s*\d*|TRANSLATIONS AND REPRINTS\.?", s):
+            flush()
+            in_fn[0] = False                                          # (a new page)
+            continue
+        if not s or re.fullmatch(r"\d{1,3}|•? ?Digitized by.*", s):
+            flush()
+            continue
+        blk.append(s)
+    flush()
+    out = {}
+    for side_, chs in books.items():
+        out[f"Notitia Dignitatum ({side_})"] = {str(k): v for k, v in chs.items() if v}
+    expect(len(out["Notitia Dignitatum (East)"]) >= 20 and len(out["Notitia Dignitatum (West)"]) >= 18,
+           f"Notitia: {len(out['Notitia Dignitatum (East)'])} eastern, {len(out['Notitia Dignitatum (West)'])} western chapters")
+    save("classical/notitia_dignitatum.json", "trans. William Fairley (1899)", out)
+
+
+def _scott_blocks(name: str) -> list[str]:
+    """A page of Scott's Civil Law (scripts/fetch_scott.py's cache) as its paragraphs of plain text."""
+    import html as _html
+    from fetch_scott import get
+    h = get(name)
+    h = re.sub(r"(?is)<(script|style|head)\b.*?</\1>", " ", h)
+    h = re.sub(r"(?i)<br\s*/?>", " ", h)
+    h = re.sub(r"(?i)</?(p|td|tr|div|li|h\d|table|hr|ul|ol)\b[^>]*>", "\n\n", h)
+    h = _html.unescape(re.sub(r"<[^>]+>", "", h)).replace("\xa0", " ")
+    for a_, b_ in (("pub«©", "public"), ("i±", "it"), ("a£t", "act"), ("La/w", "Law"), ("v/as", "was"), ("{7)", "(7)"),
+                   ("re*ason", "reason"), ("While«", "While"), ("work*rendering", "work rendering"), ("favor/of", "favor of"),
+                   ("of/the", "of the"), ("by/usucaption", "by usucaption"), ("<:an", "can"), ("this_ instance", "this instance"),
+                   ("certain _ that", "certain that"), ("(2}", "(2)"), ("collected>", "collected"), ("however(<and", "however, and"),
+                   ("v/ithout", "without"), ("peculium}", "peculium)")):
+        h = h.replace(a_, b_)
+    h = re.sub(r"(?<=\s)[•*\\>«]+(?=\s|\w)|(?<=\w)[*\\](?=\s)", "", h)            # (the site's own OCR specks)
+    return [re.sub(r"\s+", " ", b).strip() for b in re.split(r"\n\s*\n", h) if b.strip()]
+
+
+def _scott_titles(pages: list[tuple[int, str]], title_re: str, book_name: str) -> dict:
+    """The Digest or the Code: {"book.title": {fragment: text}}, the fragment's (or constitution's) heading (author,
+    work, book; or emperor and addressee) kept at the head of its text, its numbered paragraphs (1), (2)... after."""
+    out = {}
+    for book, page in pages:
+        title, frag, expect_n = None, None, 1
+        blocks = []
+        for b in _scott_blocks(page):                     # (a heading run into the paragraph before it, split off)
+            blocks += re.split(r"(?<=[.;:)\]\"”'’] )(?=\d{1,3}\. (?:The Same|The Emperors?|[A-Z][a-z]+(?: [A-Z][a-z]+)?, ))",
+                               b)
+        for b in blocks:
+            m = re.match(title_re, b)
+            if m:
+                title = int(m.group(1)) if m.group(1).isdigit() else roman(m.group(1))
+                frag, expect_n = None, 1
+                out[f"{book}.{title}"] = {}
+                continue
+            if title is None:
+                continue
+            m = re.search(r"Lacunas?\s*:\s*(\d+)(?:[,.]\s*\d+)?\s*[–-]\s*(\d+)", b)
+            if m:                                         # (the Grenoble copy lacks a passage: "Lacunas : 108, 15 – 112, 1")
+                frag, expect_n = int(m.group(2)), int(m.group(2)) + 1
+                vs = out[f"{book}.{title}"]
+                vs[str(frag)] = (vs.get(str(frag), "") + " [...]").strip()
+                if int(m.group(1)) != frag:
+                    vs[m.group(1)] = (vs.get(m.group(1), "") + " [...]").strip()
+                continue
+            m = re.match(r"^(\d{1,3})\.\s+(.*)$", b)
+            if m and int(m.group(1)) in (expect_n, expect_n + 1) and len(b) < 400:
+                frag, expect_n = int(m.group(1)), int(m.group(1)) + 1
+                out[f"{book}.{title}"][str(frag)] = m.group(2).strip()
+                continue
+            if frag is None or re.fullmatch(r"[\W\d]*|\(\.\.\.\)|Book [IVXL]+.*", b):
+                continue
+            vs = out[f"{book}.{title}"]
+            vs[str(frag)] = (vs[str(frag)] + " " + b).strip()
+    return {k: v for k, v in out.items() if v}
+
+
+def justinian() -> None:
+    """Justinian's Digest, Code and Novels, in S. P. Scott's translation, The Civil Law (Cincinnati, 1932, 17 vols.;
+    not renewed), from Yves Lassard's Roman Law Library at Grenoble (scripts/fetch_scott.py downloads it first).
+    Three books, numbered as they are cited:
+      Digest of Justinian   chapter "book.title", verse = fragment (D. 2.15.1 is Digest 2.15:1); the fragment's
+                            author and work at its head, its paragraphs (1), (2)... in the verse
+      Code of Justinian     chapter "book.title", verse = constitution (C. 6.30.22 is Code 6.30:22), its emperor and
+                            addressee at its head and its date at the end
+      Novels of Justinian   chapter = novel, verse = chapter of the novel (Nov. 73.7.1 is Novels 73:7, its section 1
+                            marked (1) within), verse 0 the address and preface (a novel without chapters is all
+                            verse 1); an epilogue is the last verse."""
+    from fetch_scott import pages as _pages
+    dig = [(int(re.match(r"D(\d+)_", p).group(1)), p) for p in _pages("digest_Scott.htm", r"D\d+_Scott[^\"]*")]
+    cod = [(int(re.match(r"CJ(\d+)_", p).group(1)), p) for p in _pages("codjust_Scott.htm", r"CJ\d+_Scott[^\"]*")]
+    digest = _scott_titles(dig, r"^Tit(?:le|\.)\s*(\d+|[IVXL]+)\.\s*", "Digest")
+    code = _scott_titles(cod, r"^Title\s*(\d+|[IVXL]+)\.\s*", "Code")
+    novels = {}
+    for p in _pages("Novellae_Scott.htm", r"N\d+_Scott[^\"]*"):
+        n = int(re.match(r"N(\d+)_", p).group(1))
+        vs, cur = {}, None
+        for b in _scott_blocks(p):
+            if re.match(r"^\(\s*S\. P\. Scott, The Civil Law", b):
+                cur = "0"                                             # (the address and preface follow the credit)
+                vs[cur] = ""
+                continue
+            m = re.match(r"^CHAPTER\s+([IVXLC]+)\.?\s*(.*)$", b)
+            if m:
+                cur = str(roman(m.group(1)))
+                vs[cur] = ""
+                continue
+            if re.match(r"^PREFACE\.?$", b):
+                cur = "0"
+                vs.setdefault(cur, "")
+                continue
+            if re.match(r"^EPILOGUE\.?$", b):
+                cur = str(max((int(k) for k in vs), default=0) + 1)
+                vs[cur] = "Epilogue."
+                continue
+            if cur is None or re.fullmatch(r"[\W\d]*", b) or b.isupper():
+                continue
+            vs[cur] = (vs[cur] + " " + b).strip()
+        vs = {k: v for k, v in vs.items() if v and v != "Epilogue."}
+        if list(vs) == ["0"]:
+            vs = {"1": vs["0"]}                                       # (a novel of one chapter)
+        if vs:
+            novels[str(n)] = vs
+    expect(len(digest) > 400 and len(code) > 700 and len(novels) > 150,
+           f"Justinian: {len(digest)} Digest titles, {len(code)} Code titles, {len(novels)} Novels")
+    save("classical/justinian.json", "trans. S. P. Scott (1932)",
+         {"Digest of Justinian": digest, "Code of Justinian": code, "Novels of Justinian": novels})
+
+
+_EN = set("""the and of to in i he was that saith king unto my by his they were which with a is this not me did from on who
+there said be have had it him them all as for then so an at are thou thy darius army battle people against auramazda day
+month went forth men man fought slew made province provinces grace lie lied after afterwards when what these those
+whosoever shall hath kingdom rebel rebelled sent great our upon behold up place name named""".split())
+
+
+def _english_blocks(lines: list[str]) -> str:
+    """The English of a page run that interleaves cuneiform, transliteration and footnotes: the blank-line blocks
+    whose words are mostly common English, footnotes (a mark, then a capital, to the next running head) left out."""
+    text, blk, in_fn = [], [], False
+    def flush() -> None:
+        if blk and not in_fn:
+            def junk(x: str) -> bool:                     # (a cuneiform or transliteration line inside an English block)
+                ws = re.findall(r"[A-Za-z]+", x)
+                en = sum(w.lower() in _EN for w in ws)
+                toks = [t for t in x.split() if not re.fullmatch(r"[.,:;()\[\]'\"“”’—§-]+|[\[(]?[IVXLC]+[.,:\])]*", t)]
+                good = sum(bool(re.fullmatch(r"[\[(\"“‘']*(I|a|[A-Za-z]?[a-z]+(-[A-Za-z]?[a-z]+)*)[\]),.;:!?'\"”’]*", t)) for t in toks)
+                return good < 0.6 * len(toks) or len(re.findall(r"[<^«»•■£¥$|]|\bT\?|\b\d+\.", x)) >= 2 and en <= 1 \
+                    or bool(re.search(r"\b(khs|thatiy|Darayava|Auramazd\w*\d|ma naiy|hamaranam)|\b\d{1,3}\. [a-z\[]|[a-z]\d{1,3}\.", x))
+            blk[:] = [x for x in blk if not junk(x)]
+            s = " ".join(blk)
+            ws = re.findall(r"[A-Za-z]+", s)
+            if ws and sum(w.lower() in _EN for w in ws) / len(ws) >= 0.2 \
+                    and not re.search(r"\((?:m|matu|amelu|pi|alu|ilu)\)|\w-\w\w?-\w", s):
+                text.append(s)
+        blk.clear()
+    for x in lines:
+        s = re.sub(r"\s+", " ", x).strip()
+        if re.fullmatch(r"COL(UMN)?[.;,]? [IV]+[.,;].*", s) or re.fullmatch(r"(\S{1,4} )?[A-Z0-9 ,.;:'-]+( \S{1,4})?", s) \
+                and (len(re.findall(r"\b(?=[A-Z]*[AEIOU])[A-Z]{3,}\b", s)) >= 2 or re.search(r"\b(?=[A-Z]*[AEIOU])[A-Z]{6,}\b", s)):
+            flush()
+            in_fn = False
+            continue
+        if not s:
+            flush()
+            continue
+        if re.match(r"^[\d!*†'•] {0,2}'?[A-Z](['a-z]| [a-z])|^[\d!*•] {1,2}'1'", s):
+            flush()
+            in_fn = True
+        blk.append(s)
+    flush()
+    return " ".join(text)
+
+
+def behistun() -> None:
+    """Darius I's inscription at Behistun (Bisitun): the Old Persian and the Babylonian (Akkadian) versions in L. W. King
+    and R. C. Thompson's translation, The Sculptures and Inscription of Darius the Great on the Rock of Behistûn
+    (British Museum, 1907; IA sculpturesinscri00brituoft), and the Aramaic version from Elephantine (TAD C2.1) in
+    A. Cowley's Aramaic Papyri of the Fifth Century B.C. (Oxford, 1923; IA gtu_A32400007918240B).
+    The Persian and the Babylonian are each one chapter, a verse to each of the editors' sections (§), the Babylonian
+    numbered by its own sections as King and Thompson give them (the Akkadian version is cited so); the minor
+    inscriptions over the figures are left out. The Aramaic is one chapter, a verse to each line of the papyrus as
+    Cowley numbers them (1-63; TAD C2.1 numbers its lines its own way), hand-copied from the page images. The OCR's footnote marks are
+    taken out; the editors' square brackets (restorations) and round brackets (words supplied) are kept."""
+    lines = _ia("sculpturesinscri00brituoft").splitlines()
+    for i, x in enumerate(lines):                         # (section heads the OCR garbled: "§ LI I.", "|j XXXIII.", "§ LH.")
+        s = re.sub(r"\s+", " ", x).strip()
+        m = re.match(r"^[^\w\s]{0,3}j?[ .]?([IVXLH1][IVXLH1 ]*?)\.\d?\s+(?=\[?\(?Thus)", s)
+        if m:
+            lines[i] = "§ " + m.group(1).replace(" ", "").replace("H", "II").replace("1", "I") + ". " + s[m.end():]
+    def run(a: int, b: int) -> dict:
+        s = _english_blocks(lines[a:b])
+        s = re.sub(r"(?<=[a-z\]),;:)])[\dx]\b|(?<=[a-z])/'", "", s)
+        s = re.sub(r"\[I x am", "[I am", s)
+        s = re.sub(r"(?<=[\w\].,;:)]) ?(?<![\d,])[1-9](?![\d,])(?=[\s\[\]]|$)|(?<=\[)[1-9](?=[A-Z])|(?<=[,;\]]) l(?= [a-z])"
+                   r"| \|(?=\w)|\|(?= )", "", s)
+        s = s.replace("PhraortesJ Hed", "Phraortes] fled").replace(" J1 ", "] ").replace("dwelt |(", "dwelt (").replace(" The division-wedge is written at the end of line 74.", "").replace("Niclintu", "Nidintu") \
+             .replace("[••••]•", "[....]").replace("Auramazda.. [", "Auramazda [")
+        for a_, b_ in (("Smcrdis", "Smerdis"), ("Auramaxda", "Auramazda"), ("Auramazcla", "Auramazda"), (" rne ", " me "),
+                       ("[... Jmamita", "[...]mamita"), ("[... jmamita", "[...]mamita"), ("Maka j three", "Maka] three"),
+                       ("palace l [", "palace ["), ("[came l with", "[came with"), ("lyyar", "Iyyar"), ("forty-si of", "forty-six of"),
+                       ("hepler", "helper"), ("ParthiaJ.", "Parthia]."), ("clay of the month", "day of the month"),
+                       ("lled:i with", "fled with"), ("peojple", "people"), ("shall nol hold", "shalt not hold"),
+                       ("shall not hold", "shalt not hold"), ("thai il is", "that it is"), ("all lhal", "all that"),
+                       ("aljways", "always"), ("have I clone", "have I done"), ("have clone", "have done"), ("Gobryas. the", "Gobryas, the")):
+            s = s.replace(a_, b_)
+        s = re.sub(r"\s+([,.;:])", r"\1", re.sub(r"(\w)- (\w)", r"\1\2", s))
+        out, prev = {}, 0
+        for m in re.finditer(r"§ ([IVXLC]+)\. (.*?)(?=§ [IVXLC]+\. |$)", s):
+            n = roman(m.group(1))
+            n, prev = (prev + 1 if n == 64 and prev == 53 else n), n    # (corrigenda, p. 65: for "§ LXIV" read "§ LIV")
+            n = str(n)
+            out[n] = (out.get(n, "") + " " + m.group(2)).strip()
+        return out
+    p0 = next(i for i, x in enumerate(lines) if re.match(r"§\s+I\.\s+I\s+am\s+Darius,\s+the\s+great", x.strip()))
+    p1 = next(i for i, x in enumerate(lines) if i > p0 and "INSCRIPTION" in x and "OVER" in x)
+    b0 = next(i for i, x in enumerate(lines) if i > p1 + 3000 and re.match(r"§\s+I\.\s+\[I", x.strip()))
+    b1 = next(i for i, x in enumerate(lines) if i > b0 and re.match(r"B\.\S*\s+INSCRIPTION", x.strip()))
+    persian, babylonian = run(p0, p1), run(b0, b1)
+    for k, a_, b_ in (("22", "raised a rebellion", "dwelt"), ("30", "time", "time and advanced"),   # (the corrigenda)
+                      ("*", "Adukani ", "Adukanisha "), ("*", "and went", "and they went")):
+        for n in ([k] if k != "*" else list(persian)):
+            persian[n] = persian[n].replace(a_, b_, 1)
+    expect(len(persian) >= 70 and len(babylonian) >= 50, f"Behistun: {len(persian)} Persian, {len(babylonian)} Babylonian")
+    aramaic = {str(i + 1): s for i, s in enumerate(_COWLEY_BEHISTUN.strip().split("\n")) if s.strip() != "-"}
+    save("ancient_near_east/behistun.json", "trans. L. W. King and R. C. Thompson (1907); Aramaic, A. Cowley (1923)",
+         {"Behistun Inscription (Persian)": {"1": persian}, "Behistun Inscription (Babylonian)": {"1": babylonian},
+          "Behistun Inscription (Aramaic)": {"1": aramaic}})
+
+
+# Cowley, Aramaic Papyri (1923), no. 2 of the Behistun pieces, pp. 257-259: his translation, one papyrus line to a row
+# (his superscript line numbers; lines 1-15 col. i, 16-32 col. ii, 33-49 col. iii, 50-63 col. iv), hand-copied from
+# the page images (gtu_A32400007918240B, n292-n294), the OCR being unusable here. His italics (words restored from the
+# Babylonian) cannot be shown and are printed plain; "-" marks a line with nothing legible.
+_COWLEY_BEHISTUN = """
+They killed of them 827 and took alive ...06. A second time the rebels gathered together. They went
+to meet Dadarshish to join battle. Then they joined battle at the fortress called Tigra, in Armenia. Auramazda helped me; by the protection of
+Auramazda my army slew the rebels. On the 18th of Iyyar they joined battle. They slew of them 5046.
+Again the rebels gathered together. They went to meet Dadarshish to join battle. Then they joined battle at Huyav as it is called,
+the fortress in Armenia. Auramazda helped me; by the protection of Auramazda my army slew the rebels. On the 9th of Sivan
+they joined battle. They killed of them 472 and took alive ...02. Then Dadarshish did nothing (further), waiting for me in Armenia.
+Thus says Darius the king, One Vaumisa by name, my servant, a Persian, to Armenia I sent. I said, ‘Go, that army, the rebels who do not
+obey me, slay them.’ Then Vaumisa went to Armenia. On (his) arriving (there) the rebels gathered together. They went to meet Vaumisa to join
+battle. Then they joined battle. He killed of them 2034.
+A second time the rebels gathered together. They went to meet Vaumisa to join battle. They joined battle. On the 30th of Iyyar they joined battle.
+They killed of them 2045 and took alive 1578. Then Vaumisa did nothing, waiting for me in Armenia.
+Thus says Darius the king, Then I went out from Babylon and went to Media. On arriving in Media at a (city) named Kundur in Media that Phraortes with
+the army came to join battle. We joined battle. Auramazda helped me, by the protection of Auramazda I slew the army of Phraortes. On the 25th
+of Marheshwan (?) we joined battle. I killed of them ...5 and alive I took 108010. Then that Phraortes
+... Then I sent the army ...
+Thus says Darius the king, Then the country was mine. This is what I did in Parthia.
+Thus says Darius the king, The country called Margiana rebelled. As king over them they made
+one Frada by name. Then I sent (the man) named Dadarshish, governor of Bactria. I said, ‘Go, kill
+the army, the rebels.’ Then Dadarshish joined battle with the Margians. Auramazda helped me.
+By the protection of Auramazda they killed those rebels. On the 23rd of Chisleu they joined battle.
+They killed of them 55243, and took alive 6972.
+Thus says king Darius, A certain man, Vayazdata by name, a Persian, dwelt in Persia. He said,
+I am Smerdis, the son of Cyrus. Then the Persian army, as many as (?) were in the houses in the neighbourhood (?) of the fortress,
+rebelled. They went over to him. He became king in Persia. Then I sent the army, which was small, in Persia,
+which had not rebelled, and the army of Media which was with me. Artavarzi by name, a Persian,
+I sent at the head of them. Then the army of Persia and Media went with me. Then Artavarzi
+with the army went to the place called Rakha in Persia. Then that Vayazdata, who said, I am Smerdis, came (?) with
+the army to join battle. They joined battle. Auramazda helped me, by the protection of Auramazda
+my army killed the army of Vayazdata. On the 12th of Iyyar they joined battle. They killed of them 303...
+and took alive ... Then that Vayazdata went with a small force of cavalry before
+the fortress called Paishiyauvada. Then, with his army, he came to meet Artavarzi to join
+battle. They joined battle. My army killed the army of Vayazdata. In the month Tishri (?)
+they joined battle. They killed of them ... and took alive ...
+they took Vayazdata, and the nobles who were with him they (also) took. Thus says king Darius, Then
+I put 10... to death, and the nobles who were with him I crucified at a place called Uvadaicaya in Persia
+52 (of them). This is what I did in Persia.
+Thus says king Darius, That Vayazdata, who said, I am Smerdis, had sent an army to Arachosia
+and a certain man at the head of them to meet my servant named Vivana, a Persian, the governor
+of Arachosia, saying, Go to Vivana, and the army which obeys king Darius
+kill (them). The army of Vayazdata went to meet Vivana to join battle. They joined battle.
+Auramazda helped me. By the protection of Auramazda my army killed the rebels. They killed
+of them 4570... and took alive ... On the 13th of Tebeth
+they joined battle. Auramazda helped me. By the protection of Auramazda my army killed the army of
+the rebels. They killed of them 3... and took alive ... Then fled
+that man who was in command over them with a small force of cavalry and went
+towards (?) Arshada the fortress in the province of Arachosia. Then Vivana went with the army to meet him
+to join battle. He joined battle. He took him, and killed the nobles who were with him. The total of the killed
+and prisoners whom my army killed and took, was ... Thus says king Darius, Then the country was mine.
+This is what I did in Arachosia. Thus says king Darius ...
+Thus says king Darius, Thou, O king, who shalt be after me, any man who lies
+... against liars, who are many, I warn (thee): ... He who lies
+... make known how it was done. Do thou ... thy going (?).
+... he says, Hear what PRTR says.
+... see also before thee.
+-
+... lies ...
+... this ... if thou hide not ...
+... increase, and thy days be long; but if thou hide
+Thus says king Darius, These are the men who stood on my side till I had killed that Gaumata
+the Magian, who said, ‘I am Smerdis’. They were especially distinguished in my sight.
+Indaphernes, by name, son of Vayaspara a Persian: Gaubaruva son of Mardonius (?)
+a Persian ... a Persian ...
+-
+"""
+
+
 def res_gestae() -> None:
     """The Res Gestae Divi Augusti, trans. F. W. Shipley (Loeb, 1924), from LacusCurtius, where it stands beside the
     Latin and Greek in three columns: only the English column read. Chapters 1-35 as the Loeb numbers them, the
@@ -2292,7 +2842,7 @@ def history_of_the_virgin() -> None:
                                                  for p, vs in sorted(pages.items())}})
 
 
-STEPS = {"horapollo": horapollo, "propertius": propertius, "resgestae": res_gestae, "regimen": hippocrates_regimen, "socrates": god_of_socrates, "style": demetrius_style, "senses": theophrastus_senses, "silvae": statius_silvae, "justin": justin_epitome, "testament": testament_of_our_lord, "gelasian": gelasian_decree, "procopius": procopius, "apollonius": apollonius, "virgin": history_of_the_virgin, "longinus": longinus, "pionius": pionius, "patriarchs": patriarchs, "nicomachus": nicomachus, "censorinus": censorinus, "singer": singer, "stobaeus": stobaean_hermetica, "rp": records_of_the_past, "edessa": edessa, "cicero_finibus": cicero_finibus, "porphyry": porphyry, "barlaam": barlaam, "callimachus": callimachus, "egeria": egeria, "cory": cory, "praeparatio": praeparatio, "zachariah": zachariah, "onomasticon": onomasticon, "cicero": cicero, "theocritus": theocritus,
+STEPS = {"horapollo": horapollo, "propertius": propertius, "resgestae": res_gestae, "regimen": hippocrates_regimen, "kai60": kai_60, "salt124": papyrus_salt_124, "mal": middle_assyrian_laws, "notitia": notitia_dignitatum, "justinian": justinian, "behistun": behistun, "socrates": god_of_socrates, "style": demetrius_style, "senses": theophrastus_senses, "silvae": statius_silvae, "justin": justin_epitome, "testament": testament_of_our_lord, "gelasian": gelasian_decree, "procopius": procopius, "apollonius": apollonius, "virgin": history_of_the_virgin, "longinus": longinus, "pionius": pionius, "patriarchs": patriarchs, "nicomachus": nicomachus, "censorinus": censorinus, "singer": singer, "stobaeus": stobaean_hermetica, "rp": records_of_the_past, "edessa": edessa, "cicero_finibus": cicero_finibus, "porphyry": porphyry, "barlaam": barlaam, "callimachus": callimachus, "egeria": egeria, "cory": cory, "praeparatio": praeparatio, "zachariah": zachariah, "onomasticon": onomasticon, "cicero": cicero, "theocritus": theocritus,
          "aristophanes": aristophanes, "romances": romances, "ptahhotep": ptahhotep}
 
 if __name__ == "__main__":
