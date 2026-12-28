@@ -67,6 +67,7 @@ from sefaria_lookup import (
     parse_mishnah_ref,
     fetch_mishnah,
     fetch_mishnah_chapter,
+    sefaria_title,
     MISHNAH_TRACTATES,
     # Babylonian Talmud
     get_talmud,
@@ -4688,7 +4689,7 @@ class ScriptureLookup:
         if index is None:
             return None
         sefaria_name = "Tosefta_" + index.replace("Mishnah_", "")
-        ref = f"{sefaria_name}.{chapter}"
+        ref = f"{sefaria_title(sefaria_name)}.{chapter}"
         if verse_start:
             ref += f".{verse_start}"
         result = fetch_sefaria_generic(ref)
@@ -5200,6 +5201,11 @@ class ScriptureLookup:
     def _resolve_fuzzy(self, raw: str) -> tuple[Optional[str], Optional[str]]:
         """The book whose name is closest to `raw`, if any is close enough."""
         key = raw.lower().strip()
+        # a tractate or midrash by its own name goes to Sefaria, never to the nearest book ("Arachin" was
+        # read as the Trachiniae, "Meilah" as Micah, "Sifra" as Sirach)
+        bare = re.sub(r"^(?:mishnah|mishna|m\.|talmud|bavli|tosefta)\s+", "", key)
+        if any(bare in t for t in (MISHNAH_TRACTATES, TALMUD_TRACTATES, MIDRASH_NAMES, YERUSHALMI_TRACTATES)):
+            return None, None
         # 3. Fuzzy match on alias values + book index keys
         candidates = list(ALIASES.values()) + [v[1] for v in self._book_index.values()]
         number = re.match(r"^(\d)\s", key)

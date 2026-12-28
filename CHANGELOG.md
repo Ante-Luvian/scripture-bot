@@ -4,6 +4,10 @@ What's new, newest first. When the bot starts after an update, she posts any
 entries a server hasn't seen yet to that server's changelog channel
 (`!changelogsetup #channel`); anyone can read recent ones with `!changelog`.
 
+## 2026-12-28 · Mishnah tractates that wouldn't open
+- 🔧 **Fixed: three Mishnah tractates gave an error.** The Mishnah is the 2nd-century code of Jewish law, in 63 tractates. Three of them, *Arachin* (on vows of a person's worth to the Temple), *Bechorot* (on firstborn animals) and *Machshirin* (on liquids that make food susceptible to impurity), answered `!verse Mishnah Arachin 1:1` with "Sefaria API error: 404". The bot was asking Sefaria for them under a spelling Sefaria doesn't use. All three open now.
+- 🔧 **Fixed: some tractates mistaken for other books.** Typing a tractate without "Mishnah" in front sometimes got the nearest book title instead. `!verse Arachin 1:1` offered Sophocles' *Trachiniae*, `!verse Meilah 1:1` offered Micah, and `!verse Horayot 1:1` went to the Dead Sea Scrolls' *Hodayot* (Thanksgiving Hymns). A tractate's or midrash's own name now always goes to that work: `!verse Meilah 1:1` is Mishnah Meilah.
+
 ## 2026-12-28 · Aphrahat's Demonstrations put in order
 - 🔧 **Fixed: Aphrahat's *Demonstrations*.** Aphrahat, the "Persian Sage", was a 4th-century Syriac bishop; his 23 *Demonstrations* are short treatises on faith, prayer, monks and the Jews. The library has the eight that the *Nicene and Post-Nicene Fathers* translated, but they were misnumbered. `!verse Aphrahat 7:1` gave *Of Persecution*, which is his 21st. `!verse Aphrahat 8:1` gave *Of Death and the Latter Times*, his 22nd. And *Of the Resurrection of the Dead*, the real 8th, was missing.
 - All eight now go by Aphrahat's own numbers, 1, 5, 6, 8, 10, 17, 21 and 22, with the questioner's letter that prompted them as 0. Each verse is one of the translator's numbered sections: `!verse Aphrahat 22:1`.

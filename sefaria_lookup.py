@@ -167,6 +167,16 @@ ALL_MISHNAH_TITLES = sorted(set(MISHNAH_TRACTATES.values()))
 
 # ── Reference parsing ──────────────────────────────────────────────────────────
 
+# Sefaria's own spelling, where it differs from the name shown (Sefaria answers 404 to the other)
+_SEFARIA_SPELLING = {"Arachin": "Arakhin", "Bechorot": "Bekhorot", "Machshirin": "Makhshirin"}
+
+
+def sefaria_title(index: str) -> str:
+    """"Mishnah_Arachin" -> "Mishnah_Arakhin": the title Sefaria knows."""
+    head, _, name = index.rpartition("_")
+    return f"{head}_{_SEFARIA_SPELLING[name]}" if head and name in _SEFARIA_SPELLING else index
+
+
 def parse_mishnah_ref(reference: str):
     """
     Parse a user reference into (tractate_key, chapter, mishna) or None.
@@ -224,7 +234,7 @@ def fetch_mishnah(tractate_index: str, chapter: int, mishna: int) -> dict:
     Fetch a single Mishnah passage from the Sefaria API.
     Returns {"found": True/False, "reference": ..., "text": ..., "source": ...}
     """
-    tref = f"{tractate_index}.{chapter}.{mishna}"
+    tref = f"{sefaria_title(tractate_index)}.{chapter}.{mishna}"
     url  = SEFARIA_BASE + urllib.parse.quote(tref, safe="") + "?version=english"
 
     try:
@@ -274,7 +284,7 @@ def fetch_mishnah_chapter(tractate_index: str, chapter: int) -> dict:
     Fetch an entire Mishnah chapter from the Sefaria API.
     Returns {"found": True/False, "reference": ..., "text": ..., "source": ...}
     """
-    tref = f"{tractate_index}.{chapter}"
+    tref = f"{sefaria_title(tractate_index)}.{chapter}"
     url  = SEFARIA_BASE + urllib.parse.quote(tref, safe="") + "?version=english"
 
     try:
