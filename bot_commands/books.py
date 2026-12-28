@@ -786,6 +786,7 @@ BOOKS_TREE = [
             ("Ovid", ["Fasti"]),                              # (beside the rest of him, from Perseus)
             ("Statius", ["Thebaid", "Achilleid", "Silvae"]),
             ("Propertius", ["Elegies of Propertius"]),
+            ("Tibullus", ["Tibullus: Elegies"]),
             ("Valerius Flaccus", ["Argonautica"]),
         ]),
         ("Drama", [
@@ -797,6 +798,7 @@ BOOKS_TREE = [
         ("Historians", [                                       # (Caesar, Livy, Tacitus... join from Perseus)
             ("Augustus", ["Res Gestae Divi Augusti"]),
             ("Velleius Paterculus", ["Roman History"]),
+            ("Suetonius", ["Suetonius: Life of Vergil", "Suetonius: Life of Terence"]),
             ("Florus", ["Epitome of Roman History"]),
             ("Justin", ["Epitome of Pompeius Trogus"]),
             ("Historia Augusta", [f"Historia Augusta: {life}" for life in (

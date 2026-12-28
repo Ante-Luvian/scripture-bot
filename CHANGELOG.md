@@ -4,6 +4,11 @@ What's new, newest first. When the bot starts after an update, she posts any
 entries a server hasn't seen yet to that server's changelog channel
 (`!changelogsetup #channel`); anyone can read recent ones with `!changelog`.
 
+## 2026-12-27 · Tibullus and Suetonius' Life of Virgil
+- 🦅 **New: Tibullus' *Elegies*.** The Roman love poet of Delia and the simple country life, a friend of Horace and mourned by Ovid. Theodore C. Williams' verse translation (1905), by book and elegy, with Williams' title for each: `!verse Tibullus 1:4`. Book 3 holds the poems of Lygdamus and others handed down with Tibullus.
+- 🦅 **New: Suetonius' *Life of Virgil*.** The ancient biography of the poet (kept by the grammarian Donatus): his birth, his looks and habits, how he wrote the *Aeneid*, and his wish that it be burned. Rolfe's translation (1914), by section: `!verse Life of Virgil 23`. His short *Life of Terence*, the comic playwright, came with it: `!verse Life of Terence 1`.
+- 🔎 **Catullus and Lucan by name.** `!verse Catullus 64:68` now opens Catullus' poems (Burton's translation, by poem and line), and `!verse Lucan 7:1` or `!verse Pharsalia 7:1` his *Civil War*. Before, both said "Unknown book".
+
 ## 2026-12-27 · Proclus on Euclid and Thomas Taylor
 - 🏛️ **New: Proclus' *Commentary on the First Book of Euclid's Elements*.** The Neoplatonist philosopher on what mathematics is and why it leads the soul upward, then Euclid's book one line by line: each definition, postulate and proposition (Pythagoras' theorem is 47), with the history of geometry along the way. Thomas Taylor's translation (1788-89), as four books:
   - `!verse Proclus on Euclid 1.4`: the Prologue, book.chapter.

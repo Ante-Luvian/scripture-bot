@@ -19,6 +19,8 @@ public-domain or freely licensed English exists. One step a work:
   proclus      Proclus on Euclid I, with Taylor's Dissertation and History (Taylor, 1788-89; Gutenberg 74253, 79455)
                                                                   -> classical/proclus_euclid.json
   mysteries    Taylor, The Eleusinian and Bacchic Mysteries (1791; ed. Wilder 1891; Wikisource) -> classical/taylor_mysteries.json
+  poets        Suetonius, Lives of Vergil and Terence (Rolfe 1914; LacusCurtius) -> classical/suetonius_poets.json
+  tibullus     Tibullus, Elegies (Williams 1905; Gutenberg 9610) -> classical/tibullus.json
   horace       Horace, Epistles (Conington, 1870; Gutenberg 5419)              -> classical/horace_epistles.json
   lucian       Lucian, Hermotimus and Apology (Fowler, 1905; Gutenberg 6585); Plutarch, On the Pythian Oracles
                (Goodwin, 1870; Gutenberg 78851)                  -> classical/lucian_fowler.json, plutarch_morals_more.json
@@ -1279,8 +1281,68 @@ def taylor_mysteries() -> None:
          {"Taylor: The Eleusinian and Bacchic Mysteries": _verses(out)})
 
 
+# ── Suetonius, Lives of Vergil and Terence; Tibullus ─────────────────────────
+
+def suetonius_poets() -> None:
+    """Suetonius' Lives of Vergil (the Life Donatus kept) and of Terence, in Rolfe's Loeb (1914), from LacusCurtius:
+    chapter = the Loeb's section, one verse each ("Life of Vergil 23"). The other Lives of the Poets on the site
+    (Horace, Tibullus, Persius, Lucan) carry no section numbers, and nothing cites them: left out."""
+    from build_latin import lacus
+    books = {}
+    for name, page, n in (("Vergil", "Vergil", 46), ("Terence", "Terence", 5)):
+        secs = {}
+        for chapter in lacus([f"E/Roman/Texts/Suetonius/de_Poetis/{page}*.html"]).values():
+            for s, text in chapter.items():
+                secs[s] = (secs[s] + " " + text) if s in secs else text
+        if set(secs) == {"1"} and n > 1:                      # (Terence: the marks are chapters)
+            secs = {c: " ".join(v.values()) for c, v in lacus([f"E/Roman/Texts/Suetonius/de_Poetis/{page}*.html"]).items()}
+        expect(list(secs) == [str(i) for i in range(1, n + 1)], f"Life of {name}: {list(secs)}")
+        books[f"Suetonius: Life of {name}"] = {s: {"1": t} for s, t in secs.items()}
+    save("classical/suetonius_poets.json", "trans. J. C. Rolfe (1914)", books)
+
+
+def tibullus() -> None:
+    """Tibullus' Elegies in Theodore C. Williams' verse translation (1905; Gutenberg 9610): chapter = book, verse =
+    the elegy by its usual number, its title in italics first. Williams splits 1.5 in two (his V and VI: one
+    elegy) and so numbers the rest of Book I one higher; Book III is Lygdamus and the other poems, Book IV only
+    the thirteenth elegy. Left out: his preface and Ovid's lament for Tibullus at the end."""
+    from build_latin import gutenberg as gutenberg_html
+    t = gutenberg_html(9610)
+    t = t[:t.find("OVID'S LAMENT")]
+    parts = re.split(r"(?is)<h2[^>]*>(.*?)</h2>", t)
+    ordinal = {w: i for i, w in enumerate(("FIRST", "SECOND", "THIRD", "FOURTH", "FIFTH", "SIXTH", "SEVENTH", "EIGHTH",
+                                           "NINTH", "TENTH", "ELEVENTH", "TWELFTH", "THIRTEENTH"), 1)}
+    out, book = {}, None
+    for k in range(1, len(parts), 2):
+        head = re.sub(r"\s+|<[^>]+>", " ", parts[k]).strip()
+        m = re.match(r"BOOK ([IV]+)$", head)
+        if m:
+            book = str(roman(m.group(1)))
+            continue
+        m = re.match(r"ELEGY THE (\w+)$", head)
+        if not m or not book:
+            continue
+        n = ordinal[m.group(1)]
+        if book == "1" and n >= 6:
+            n -= 1
+        body = re.sub(r"(?is)<br\s*/?>|</p>|</div>|</h\d>", "\n", parts[k + 1])
+        body = html.unescape(re.sub(r"<[^>]+>", "", body)).replace("\xa0", " ")
+        lines = [re.sub(r"\s+", " ", l).strip() for l in body.split("\n")]
+        lines = [l for l in lines if l]
+        title, lines = lines[0], lines[1:]
+        verses = out.setdefault(book, {})
+        if str(n) in verses:                                 # (Williams' VI: the rest of 1.5)
+            verses[str(n)] += "\n\n" + "\n".join(lines)
+        else:
+            title = re.sub(r"(?<=.)\b(Of|The|And|To|A|In|On|At|With|For|From)\b", lambda w: w.group(1).lower(),
+                           re.sub(r"(^|[\s-])(\w)", lambda w: w.group(1) + w.group(2).upper(), title.lower()))
+            verses[str(n)] = f"*{title}*\n" + "\n".join(lines)
+    expect([len(out.get(b, {})) for b in "1234"] == [10, 6, 6, 1], f"Tibullus: {[(b, list(v)) for b, v in out.items()]}")
+    save("classical/tibullus.json", "trans. Theodore C. Williams (1905)", {"Tibullus: Elegies": out})
+
+
 STEPS = {"hippocrates": hippocrates_jones, "imagines": imagines, "summa": summa, "lucian": lucian_plutarch, "malmesbury": malmesbury, "cassiodorus": cassiodorus, "apostolic": apostolic_tradition, "rhetoric": cicero_rhetoric, "berkeley": berkeley,
-         "horace": horace_epistles, "beowulf": beowulf, "republic": cicero_republic, "cleanthes": cleanthes, "alexiad": alexiad, "rutilius": rutilius, "oppian": oppian, "dio": dio_chrysostom, "dionysius": dionysius_ra, "aelian": aelian, "laws": cicero_laws_fate, "paradoxes": cicero_paradoxes, "proclus": proclus_euclid, "mysteries": taylor_mysteries}
+         "horace": horace_epistles, "beowulf": beowulf, "republic": cicero_republic, "cleanthes": cleanthes, "alexiad": alexiad, "rutilius": rutilius, "oppian": oppian, "dio": dio_chrysostom, "dionysius": dionysius_ra, "aelian": aelian, "laws": cicero_laws_fate, "paradoxes": cicero_paradoxes, "proclus": proclus_euclid, "mysteries": taylor_mysteries, "poets": suetonius_poets, "tibullus": tibullus}
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or list(STEPS):
