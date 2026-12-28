@@ -1574,6 +1574,177 @@ def valerius() -> None:
          {"Valerius Maximus: Memorable Deeds and Sayings": _verses(_tcp_caps(out))})
 
 
+def simplicius_epictetus() -> None:
+    """Simplicius' Commentary on Epictetus' Enchiridion in George Stanhope's translation (1694; EEBO-TCP A38504):
+    chapter = the Enchiridion's chapter as Stanhope numbers it (Simplicius' division, I-LXXIX; Stanhope's
+    misnumbering kept: XVI and XVII are one chapter, 16; two chapters headed XXXIV are one here, there is no LXIII, and the unheaded one between
+    XLVII and XLIX is XLVIII), verse = a paragraph: Epictetus' words first, then "Comment." and Simplicius'
+    commentary. Left out: Stanhope's dedication, preface and index."""
+    t = _tcp("A38504")
+    out, last = {}, 0
+    for d in _tcp_divs(t, "chapter"):
+        m = re.search(r"CHAP\.?\s*([IVXLC]+)", _tcp_head(d))
+        n = roman(m.group(1)) if m else (last + 1 if _tcp_head(d).strip() == "" and last else 1)
+        last = n
+        verses = out.setdefault(str(n), [])
+        verses += _tcp_paras(d)
+        for c in _tcp_divs(d, "commentary"):
+            cp = _tcp_paras(c)
+            if cp:
+                verses += ["*Comment.*\n" + cp[0]] + cp[1:]
+    expect(len(out) == 77 and "48" in out and "63" not in out, f"Simplicius: {list(out)}")
+    save("classical/simplicius_epictetus.json", "trans. George Stanhope (1694)",
+         {"Simplicius on Epictetus": _verses(_tcp_caps(out))})
+
+
+def syrian_goddess() -> None:
+    """Lucian's On the Syrian Goddess (De Dea Syria) in Herbert A. Strong's translation (1913), from the archive.org
+    scan's OCR (syriangoddessbei00luciuoft) by its type sizes (_djvu_body): chapter 1, verse = Lucian's section
+    1-60. Left out: John Garstang's introduction, notes, figures and appendix. What the type sizes miss is taken
+    out by hand below: pieces of his notes carried over a page, the page numbers, and the OCR's misreadings."""
+    t = _djvu_body("syriangoddessbei00luciuoft", r"Syrian\s+Goddess|Translation\s+and\s+Notes")
+    a = t.index("There is in Syria")
+    t = re.sub(r"\s+", " ", _unbreak(t[a:t.index("APPENDIX", a)]))
+    for leak in ("the comprehensive review of the question by Farnell, Greece and Babylon, p. 269 ff, and the valuable resume ",
+                 "Attis, and Osiris, Ch. i. The legend of the wild boar does ",
+                 "short distance only northwards from Beyrout. All visitors are impressed by the grandeur and beauty of its valley, ",
+                 "^ C/. Maundrell, Journey from Aleppo to the Euphrates ",
+                 "2^ Cf. Diod.,iv. (i.). On the cult of Dionysus, cf. Farnell, Cults, v. His legends, rites and mysteries largely ",
+                 "8T Cf. § 15 and, especially, § 51 below. ",
+                 "remain : those described by our earliest travellers seem to be of Byzantine type. [See Appendix, pp. 91, 93, 96.] ",
+                 "Many cones of the goddess in Syria and Asia Minor, such as are found at Mallus, Perga, Byblus, etc., cf. Fig. 6, p. 45. ",
+                 "now at Vienna, reproduced in Fig. 7. On the identification ",
+                 "(See Introduction, p. 15 ; also Frontispiece and Figs. 5, 7.) ", "The Syrian Goddess ",
+                 "and p. 269) ; and {b) in the gigantic carving near Yamoola ",
+                 "Smith, 0^. c^7., p. 335.) In the last words of the paragraph ",
+                 "^^ Cf. § 15, above, n. 7. On the general aspect of this custom, see, especially, Frazer, op. cit., Appendix iv. p. 428. ",
+                 "Adonis as a swine-god by Farnell, Cults, p. 645. For the swine in connection with the Cult of Set in Egypt, cf. "
+                 "Newberry, in Klio, xii. (1912), p. 397 ff. ",
+                 "(L. H., p. 128), but not elsewhere on Hittite monuments, ",
+                 "as 50 ", "father 59 ", "of 60 ", "of 6i ", "with 62 ", "63 ", "even 64 ", "68 ", "deity.43 ", "robed.47 "):
+        expect(leak in t, f"Syrian Goddess: {leak!r} not found")
+        keep = re.match(r"(as|father|of|with|even|deity\.|robed\.)(?= |\d)", leak)
+        t = t.replace(leak, keep.group(1) + " " if keep else "", 1)
+    t = re.sub(r"(?<=[a-z.,;:!?])\d{1,2}\^", "", t)
+    t = re.sub(r"\s?['\"*\-]*\^[\^'\"*\-<\d]*", "", t)
+    t = re.sub(r"(?<=[a-z])(?:\.i|,28|\.''+|\.'(?= \w)|'''|\*')(?=\s)", lambda m: m.group(0)[0], t)
+    t = re.sub(r"(?<=[a-z]) [1i](?= [:;,.])|(?<=[a-z]) •(?= )|(?<=,) ■(?= )", "", t)
+    t = re.sub(r"(?<=[a-z])H(?=[a-z])|\bH(?=[kb][a-z])", "li", t)
+    t = re.sub(r"(?<=[a-z])U(?=[a-z])", "ll", t)
+    for a_, b_ in (("v/", "w"), ("Avithstand", "withstand"), ('co"ws', "cows"), ("The Gain,", "The Galli,"),
+                   ('born"*', "born"), ("fromhe", "from the"), ("which 1 have", "which I have"), ("rites ' of", "rites of"),
+                   ("the -legend", "the legend"), ("ahve", "alive"), ("Byblos,i", "Byblos,"), ("red : i and", "red : and"),
+                   ("assembhes", "assemblies"), ("barbarians* tales", "barbarians' tales"), ("tail.-*'", "tail."),
+                   ("PhcEnicians", "Phoenicians"), ("king,'", "king,"), ("of a man. 2 It", "of a man. It"),
+                   ("becam.e", "became"), ("itXk", "it"), ("efifigies", "effigies"), ("knovvn", "known"),
+                   ("liianner", "manner"), ("lake ''-' in", "lake in"), ("under f in", "under; in"), ('divine" and', "divine and"),
+                   ("lo. Of all", "10. Of all"), ("1 6. I approve", "16. I approve"), ("1 8. The doctor", "18. The doctor"),
+                   ("he, temple", "the temple")):
+        t = t.replace(a_, b_)
+    t = re.sub(r" ([;:?!])", r"\1", t)
+    t = re.sub(r"\s+", " ", t)
+    parts = re.split(r"(?:^|\s)(\d{1,2})\. (?=[A-Z])", "1. " + t)
+    out = {}
+    for k in range(1, len(parts), 2):
+        n = int(parts[k])
+        if n == len(out) + 1:
+            out[str(n)] = parts[k + 1].strip()
+        else:
+            out[str(len(out))] += f" {parts[k]}. {parts[k + 1].strip()}"
+    expect(list(out) == [str(i) for i in range(1, 61)], f"Syrian Goddess: {list(out)}")
+    save("classical/lucian_syrian_goddess.json", "trans. Herbert A. Strong (1913)", {"On the Syrian Goddess": {"1": out}})
+
+
+def _synesius_hymns(ident: str) -> dict:
+    """the ten hymns' lines in one scan of Stevenson's book: hymn I after the title, II-X at their numerals (IX,
+    whose numeral the OCR loses, after its running head); running heads, the Greek opening words, the place and
+    date he signs some with, and the drop capitals' debris left out"""
+    from build_cited import _ia
+    t = _ia(ident)
+    a = re.search(r"A\.D\.\s+410\.", t[15000:]).end() + 15000
+    b = re.search(r"(?i)\(Occasional|k\s*i\s*r\s*k\s*s\s*i\s*d\s*e,?\s+Oct\.\s+13|SUGGESTED\s+BY", t[a:]).start() + a
+    t = t[a:b]
+    t = re.sub(r"\n\s*\d{1,2}\s+Ninth\s+Hymn\s*\n", "\nIX.\n", t)
+    parts = re.split(r"(?m)^\s*([IVX]{1,4})\.\s*$", "I.\n" + t)
+    out = {}
+    for k in range(1, len(parts), 2):
+        lines = []
+        for ln in parts[k + 1].split("\n"):
+            ln = re.sub(r"[^\S\n]+", " ", ln).strip()
+            if not ln or re.fullmatch(r"(?:\d{1,3}\s+)?(?:First|Second|Third|Fourth|Fifth|Sixth|Seventh|Eighth|Ninth|Tenth)"
+                                      r"\s+\S+(?:\s+of\s+\S+)?\.?|of\s+Sy\S*\.?\s+\S+|\S{0,3}|[A-Z][a-z]{0,3}\.?\s*\d.*\d{4}\.?|"
+                                      r"(?i:k\s*i\s*r\s*k\s*s\s*i\s*d\s*e\b.*)", ln):
+                continue
+            letters = re.findall(r"[A-Za-z]", ln)
+            if len(lines) == 0 and (not re.search(r"\b(?:the|and|of|to|my|us|O|I|is)\b", ln) or
+                                    sum(c in "^/()[]\\{}|~" for c in ln) > 1):     # (the Greek opening words)
+                continue
+            if not letters:
+                continue
+            lines.append(ln)
+        out[str(roman(parts[k]))] = lines
+    return out
+
+
+def synesius_hymns() -> None:
+    """Synesius' ten Hymns in Alan Stevenson's English verse (The Ten Hymns of Synesius, 1865), from the archive.org
+    scans' OCR: chapter 1, verse = the hymn by its usual number. The Toronto scan (tenhymnsofsynesi00stevuoft) is
+    read, its misreadings voted on against the second scan of the same printing (tenhymnsofsynesi00stev), and what
+    neither reads (drop capitals, a few words) set right by hand below. Left out: his preface, the Greek opening
+    words, his "Occasional Pieces" and the appendix."""
+    from build_cited import _english_vocab, _ocr_vote
+    vocab = _english_vocab()
+    base, other = _synesius_hymns("tenhymnsofsynesi00stevuoft"), _synesius_hymns("tenhymnsofsynesi00stev")
+    out = {}
+    for n, lines in base.items():
+        words = " ".join(other.get(n, [])).split()
+        fixed = []
+        for ln in lines:
+            fixed.append(" ".join(_ocr_vote(ln.split(), [words], vocab)))
+        text = "\n".join(fixed)
+        text = re.sub(r"(\w)-\n(\w)", r"\1\2", text)
+        text = re.sub(r"(?m)\n(?=[a-z][^\n]{0,12}[!?.,;:]?$)", " ", text)          # (a line's last word set on the next)
+        out[n] = re.sub(r" ([;:!?])", r"\1", text)
+    for n, a_, b_ in _SYNESIUS_FIXES:
+        expect(a_ in out[n], f"Synesius {n}: {a_!r} not found")
+        out[n] = out[n].replace(a_, b_)
+    text = "\x00".join(out.values())
+    text = re.sub(r" ([;:!?])", r"\1", text)
+    text = re.sub(r"(\w) '?(s|ll|ve|It|lt|11)\b", lambda m: m.group(1) + "'" + {"It": "lt", "11": "ll"}.get(m.group(2), m.group(2)), text)
+    text = re.sub(r"\bI Ve\b", "I've", text)
+    out = dict(zip(out, text.split("\x00")))
+    expect(list(out) == [str(i) for i in range(1, 11)], f"Synesius: {list(out)}")
+    save("classical/synesius_hymns.json", "trans. Alan Stevenson (1865)", {"Hymns of Synesius": {"1": out}})
+
+
+_SYNESIUS_FIXES = [
+    ("1", ", sweet-voiced lyre", "Come, sweet-voiced lyre"), ("1", "honour 1 Is", "honour? Is"), ("1", "compare1?", "compare?"),
+    ("1", "P^nthroned", "Enthroned"),
+    ("1", "0! blest", "O! blest"), ("1", "1 )o thou", "Do thou"), ("1", "Tis hard", "'Tis hard"),
+    ("2", "A FTER", "After"), ("2", "ray soul", "my soul"), ("2", "ways- —", "ways —"),
+    ("3", "ME, my soul", "Come, my soul"), ("3", "()! may I go", "O! may I go"), ("3", "O heaven, () earth", "O heaven, O earth"),
+    ("3", "Tis there", "'Tis there"), ("3", "in Thee 1", "in Thee?"), ("3", "darken' d", "darken'd"),
+    ("3", "i o Third Hymn\n", ""), ("3", "of Synesius. 1 1\n", ""), ("3", "Third from First.1", "Third from First.'"),
+    ("3", "pour'd m)", "pour'd in)"), ("3", "unknown •", "unknown."), ("3", "1 2 Third Hymn\n", ""),
+    ("3", "dead,Thee", "dead, Thee"), ("3", "undented", "undefiled"), ("3", "of Synesius. 1 3\n", ""),
+    ("3", "1 4 Third Hymn\n", ""), ("3", "pious .souls Fie", "pious souls He"), ("3", "of Synesius. 1 5\n", ""),
+    ("3", "The- memory", "The memory"), ("3", "1 6 Third Hymn\n", ""), ("3", "C) Father!", "O Father!"),
+    ("3", "of Synesius. \\ 7\n", ""), ("3", "dwell '\n", "dwell\n"), ("3", "Spring^ upwards", "Spring upwards"),
+    ("3", 'Over "this', "Over this"), ("3", "share,-", "share,"), ("3", "1 8 TJiird Hymn\n", ""),
+    ("4", "T^HEE", "Thee"), ("4", "2O Fourth Hymn\n", ""), ("4", "of Synesius. 2 1\n", ""), ("4", "still' the", "still the"),
+    ("4", "whole.;", "whole;"), ("4", "of Synesius. 2 3\n", ""),
+    ("5", "T ET us", "Let us"), ("5", "im quenched", "unquenched"), ("5", "heat .", "heat"),
+    ("6", "OM out", "From out"), ("6", "engender' d", "engender'd"), ("6", "beauteous,. wondrous", "beauteous, wondrous"),
+    ("6", "Thy- praise .;", "Thy praise;"), ("6", "2 8 Seven tJi Hym n\n", ""),
+    ("7", "T ESUS of Solyma! God's Son!\nJ Son", "Jesus of Solyma! God's Son!\nSon"), ("7", "tooj", "too;"),
+    ("7", "Thou earnest", "Thou camest"), ("7", "born V", "born?"), ("7", "\n3o Eighth Hymn", ""),
+    ("8", "13 LEST", "Blest"), ("8", "of Syncsius. 3 1\n", ""),
+    ("9", "'\"FHEE", "Thee"), ("9", "earth- sprung", "earth-sprung"), ("9", "imprison'cl", "imprison'd"),
+    ("9", "chill' d", "chill'd"), ("9", "sine:-;", "sing;"), ("9", "mellow' d", "mellow'd"), ("9", "All-fill' d", "All-fill'd"),
+    ("9", "sv/eep", "sweep"),
+    ("10", "/CHRIST!", "Christ!"), ("10", "adore •", "adore;"),
+]
+
 # ── Gutenberg HTML books ─────────────────────────────────────────────────────────
 def _html_paras(block: str, lines=False) -> list:
     """a Gutenberg HTML block's paragraphs (verse kept line by line when lines=True), without page numbers,
@@ -1679,7 +1850,7 @@ def averroes() -> None:
 
 
 STEPS = {"hippocrates":hippocrates_jones, "imagines": imagines, "summa": summa, "lucian": lucian_plutarch, "malmesbury": malmesbury, "cassiodorus": cassiodorus, "apostolic": apostolic_tradition, "rhetoric": cicero_rhetoric, "berkeley": berkeley,
-         "horace": horace_epistles, "beowulf": beowulf, "republic": cicero_republic, "cleanthes": cleanthes, "alexiad": alexiad, "rutilius": rutilius, "oppian": oppian, "dio": dio_chrysostom, "dionysius": dionysius_ra, "aelian": aelian, "laws": cicero_laws_fate, "paradoxes": cicero_paradoxes, "proclus": proclus_euclid, "mysteries": taylor_mysteries, "poets": suetonius_poets, "tibullus": tibullus, "manilius": manilius, "nemesius": nemesius, "mela": mela, "herodian": herodian, "vegetius": vegetius, "quintus": quintus, "anacreontea": anacreontea, "averroes": averroes, "valerius": valerius}
+         "horace": horace_epistles, "beowulf": beowulf, "republic": cicero_republic, "cleanthes": cleanthes, "alexiad": alexiad, "rutilius": rutilius, "oppian": oppian, "dio": dio_chrysostom, "dionysius": dionysius_ra, "aelian": aelian, "laws": cicero_laws_fate, "paradoxes": cicero_paradoxes, "proclus": proclus_euclid, "mysteries": taylor_mysteries, "poets": suetonius_poets, "tibullus": tibullus, "manilius": manilius, "nemesius": nemesius, "mela": mela, "herodian": herodian, "vegetius": vegetius, "quintus": quintus, "anacreontea": anacreontea, "averroes": averroes, "valerius": valerius, "simplicius": simplicius_epictetus, "syrian": syrian_goddess, "synesius": synesius_hymns}
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or list(STEPS):

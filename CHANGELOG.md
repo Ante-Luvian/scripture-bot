@@ -4,6 +4,12 @@ What's new, newest first. When the bot starts after an update, she posts any
 entries a server hasn't seen yet to that server's changelog channel
 (`!changelogsetup #channel`); anyone can read recent ones with `!changelog`.
 
+## 2026-12-28 · Simplicius on Epictetus, Lucian's Syrian Goddess and the Hymns of Synesius
+- 🏛️ **New: Simplicius' *Commentary on Epictetus' Handbook*.** The 6th-century Neoplatonist goes through the Stoic *Enchiridion* chapter by chapter, explaining what lies in our power and what doesn't. Each chapter gives Epictetus' words first, then Simplicius' comment. George Stanhope's translation (1694) keeps its old spelling: `!verse Simplicius on Epictetus 1:2`.
+- 🏛️ **New: Lucian's *On the Syrian Goddess* in plain English.** Lucian's eyewitness account of the great temple of Atargatis at Hierapolis in Syria: its founding legends, its flood story, the eunuch priests and the festivals. It's in Herbert A. Strong's translation (1913), by Lucian's 60 sections: `!verse De Dea Syria 1`. The library already had Harmon's version, which he wrote in mock Middle English (`!verse The Goddesse of Surrye 1`).
+- ⛪ **New: the *Hymns* of Synesius of Cyrene.** Ten hymns by the Neoplatonist philosopher who became a bishop around 410, blending Plato with the Trinity. They're in Alan Stevenson's English verse (1865), by hymn: `!verse Synesius Hymn 3`.
+- 🏛️ **Changed: Quintus of Smyrna's epic is now called *Posthomerica*.** That's its usual name, and it keeps it apart from Dares' *Fall of Troy*. `!verse Posthomerica 1:2` and `!verse Quintus Smyrnaeus 4:28` work as before.
+
 ## 2026-12-28 · Quintus' Fall of Troy, the Anacreontea, Valerius Maximus and Averroes
 - 🏛️ **New: Quintus of Smyrna's *Fall of Troy*.** This 4th-century epic picks up where the *Iliad* ends: the Amazon queen Penthesileia, the death of Achilles, the Wooden Horse and the sack of the city. It's in A. S. Way's verse translation (1913), looked up by book and verse paragraph: `!verse Posthomerica 1:2`.
 - 🏛️ **New: the *Anacreontea*.** These are the drinking and love songs long credited to the Greek poet Anacreon, in Thomas Moore's famous translation (1800). All 78 odes are here, by Moore's numbering: `!verse Anacreontea 1:3`. Moore's notes are chapter 2, by ode: `!verse Anacreontea 2:1`.
