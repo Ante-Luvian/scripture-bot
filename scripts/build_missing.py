@@ -1611,7 +1611,7 @@ def quintus() -> None:
         paras = re.split(r"\n\n(?=[^\n])", "\n\n".join(paras).replace("…\n\n", "…\n"))
         out[b] = [f"*{paras[0]}*"] + paras[1:]
     expect(list(out) == [str(i) for i in range(1, 15)], f"Quintus: {list(out)}")
-    save("classical/quintus_smyrnaeus.json", "trans. A. S. Way (1913)", {"The Fall of Troy (Quintus)": _verses(out)})
+    save("classical/quintus_smyrnaeus.json", "trans. A. S. Way (1913)", {"Posthomerica": _verses(out)})
 
 
 def anacreontea() -> None:

@@ -636,7 +636,7 @@ BOOKS_TREE = [
             ("Orphic", ["Orphic Hymns", "Orphic Gold Tablets"]),
             ("Callimachus", ["Hymns (Callimachus)"]),
             ("Apollonius of Rhodes", ["Argonautica of Apollonius"]),
-            ("Quintus Smyrnaeus", ["The Fall of Troy (Quintus)"]),
+            ("Quintus Smyrnaeus", ["Posthomerica"]),
             ("Nonnus", ["Dionysiaca"]),
         ]),
         ("Epigram", [
