@@ -46,6 +46,7 @@ Afterwards: python scripts/clean_corpora.py.
     python scripts/build_missing.py [step ...]
 """
 import html
+import json
 import re
 import sys
 from pathlib import Path
@@ -2227,7 +2228,59 @@ def averroes() -> None:
         "Averroes: Exposition of the Methods of Proof": _verses(chapters)})
 
 
-STEPS = {"hippocrates":hippocrates_jones, "imagines": imagines, "summa": summa, "lucian": lucian_plutarch, "malmesbury": malmesbury, "cassiodorus": cassiodorus, "apostolic": apostolic_tradition, "rhetoric": cicero_rhetoric, "berkeley": berkeley,
+
+# ── Palladius, The Lausiac History (Lowther Clarke 1918), by chapter ──────────
+# The library held it as one undivided chapter of 162 paragraphs, its footnotes run into the text. Rebuilt from
+# Roger Pearse's transcription (tertullian.org): chapter = Butler's chapter (1-71), 0.1-0.3 = the Preface, the Letter
+# to Lausus and the Prologue; verse = Butler's section ([N] in Clarke), the footnote markers and page numbers
+# dropped.
+_LAUSIAC_URL = "https://www.tertullian.org/fathers/palladius_lausiac_02_text.htm"
+
+
+def _lausiac_text(page: str) -> str:
+    page = re.sub(r'<A HREF="#\d+"><SUP>\d+</SUP></A>', "", page)
+    page = re.sub(r'<A NAME="p\d+"><SPAN CLASS=pb>\|\d+</SPAN></A>(&nbsp;)?', " ", page)
+    page = re.sub(r"\s*\n\s*", " ", page)                               # (the source's own line breaks)
+    page = re.sub(r"(?i)<br\s*/?>|</P>", "\n", page)
+    text = html.unescape(re.sub(r"<[^>]+>", "", page)).replace("[Footnotes renumbered and moved to the end]", "")
+    return text.replace("\xa0", " ").replace("----", "—")
+
+
+def lausiac() -> None:
+    page = _get(_LAUSIAC_URL, "tertullian")
+    page = page[:page.index('<A NAME="#1">')]                         # (the footnotes)
+    starts = [(m.start(), int(m.group(1))) for m in re.finditer(r'<A NAME="C(\d+)"></A>', page)]
+    if [n for _, n in starts] != list(range(1, 72)):
+        raise SystemExit(f"Lausiac History: chapters {[n for _, n in starts]}")
+    front = [page.index(f'<a name="{a}">') for a in ("PREFACE", "LETTER", "PROLOGUE")] + [starts[0][0]]
+    parts = {f"0.{i}": page[a:b] for i, (a, b) in enumerate(zip(front, front[1:]), 1)}
+    for (a, n), (b, _) in zip(starts, starts[1:] + [(len(page), None)]):
+        parts[str(n)] = page[a:b]
+    small = {"of", "the", "who", "is", "with", "and", "a", "an", "to", "in", "by", "at", "on", "from"}
+    out = {}
+    for ch, frag in parts.items():
+        lines = [l.strip() for l in _lausiac_text(frag).split("\n") if l.strip()]
+        head = re.sub(r"^(?:CHAPTER\s+)?[IVXL]+\.\s*--\s*", "", lines.pop(0)).strip().rstrip(".")
+        title = " ".join(w.lower() if i and w.lower() in small else w.capitalize() for i, w in enumerate(head.split()))
+        verses, cur = {}, "1"
+        for piece in re.split(r"\[(\d+)\]\s*", "\n".join(lines)):
+            if piece.isdigit():
+                cur = piece
+            elif piece.strip():
+                verses[cur] = (verses.get(cur, "") + "\n" + piece.strip()).strip()
+        if title:
+            first = min(verses, key=int)
+            verses[first] = f"*{title}*\n" + verses[first]
+        out[ch] = {k: re.sub(r"[ \t]+", " ", v) for k, v in sorted(verses.items(), key=lambda kv: int(kv[0]))}
+    path = ROOT / "data" / "patristics" / "palladius.json"
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["books"]["The Lausiac History"] = out
+    payload.setdefault("book_sources", {})["The Lausiac History"] = "trans. W. K. Lowther Clarke (1918)"
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Lausiac History: {len(out)} chapters, {sum(len(v) for v in out.values())} sections")
+
+
+STEPS = {"lausiac": lausiac, "hippocrates":hippocrates_jones, "imagines": imagines, "summa": summa, "lucian": lucian_plutarch, "malmesbury": malmesbury, "cassiodorus": cassiodorus, "apostolic": apostolic_tradition, "rhetoric": cicero_rhetoric, "berkeley": berkeley,
          "horace": horace_epistles, "beowulf": beowulf, "republic": cicero_republic, "cleanthes": cleanthes, "alexiad": alexiad, "rutilius": rutilius, "oppian": oppian, "dio": dio_chrysostom, "dionysius": dionysius_ra, "aelian": aelian, "laws": cicero_laws_fate, "paradoxes": cicero_paradoxes, "proclus": proclus_euclid, "mysteries": taylor_mysteries, "poets": suetonius_poets, "tibullus": tibullus, "manilius": manilius, "nemesius": nemesius, "mela": mela, "herodian": herodian, "vegetius": vegetius, "quintus": quintus, "anacreontea": anacreontea, "averroes": averroes, "valerius": valerius, "simplicius": simplicius_epictetus, "syrian": syrian_goddess, "synesius": synesius_hymns, "curtius": curtius}
 
 if __name__ == "__main__":

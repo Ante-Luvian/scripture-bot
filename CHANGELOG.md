@@ -4,6 +4,9 @@ What's new, newest first. When the bot starts after an update, she posts any
 entries a server hasn't seen yet to that server's changelog channel
 (`!changelogsetup #channel`); anyone can read recent ones with `!changelog`.
 
+## 2026-12-28 · Palladius' Lausiac History, chapter by chapter
+- 🔧 **Fixed: the *Lausiac History* had no chapters.** Palladius' *Lausiac History* (about 420) is a set of short portraits of the monks and nuns of the Egyptian desert, written for Lausus, a court official in Constantinople. The library held it as one long block: `!verse Lausiac History 22:7` couldn't find anything, and the translator's footnotes ran on at the end as if they were text. It is now in its 71 chapters, numbered by section as scholars cite it: `!verse Lausiac History 22:7` is from the chapter on Paul the Simple. The preface, the letter to Lausus and the prologue are 0.1, 0.2 and 0.3, and the footnotes are gone.
+
 ## 2026-12-28 · Mishnah tractates that wouldn't open
 - 🔧 **Fixed: three Mishnah tractates gave an error.** The Mishnah is the 2nd-century code of Jewish law, in 63 tractates. Three of them, *Arachin* (on vows of a person's worth to the Temple), *Bechorot* (on firstborn animals) and *Machshirin* (on liquids that make food susceptible to impurity), answered `!verse Mishnah Arachin 1:1` with "Sefaria API error: 404". The bot was asking Sefaria for them under a spelling Sefaria doesn't use. All three open now.
 - 🔧 **Fixed: some tractates mistaken for other books.** Typing a tractate without "Mishnah" in front sometimes got the nearest book title instead. `!verse Arachin 1:1` offered Sophocles' *Trachiniae*, `!verse Meilah 1:1` offered Micah, and `!verse Horayot 1:1` went to the Dead Sea Scrolls' *Hodayot* (Thanksgiving Hymns). A tractate's or midrash's own name now always goes to that work: `!verse Meilah 1:1` is Mishnah Meilah.
