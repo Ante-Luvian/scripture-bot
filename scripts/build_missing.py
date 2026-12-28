@@ -21,6 +21,11 @@ public-domain or freely licensed English exists. One step a work:
   mysteries    Taylor, The Eleusinian and Bacchic Mysteries (1791; ed. Wilder 1891; Wikisource) -> classical/taylor_mysteries.json
   poets        Suetonius, Lives of Vergil and Terence (Rolfe 1914; LacusCurtius) -> classical/suetonius_poets.json
   tibullus     Tibullus, Elegies (Williams 1905; Gutenberg 9610) -> classical/tibullus.json
+  manilius     Manilius, Astronomica (Creech 1697; EEBO-TCP) -> classical/manilius.json
+  nemesius     Nemesius, On the Nature of Man (Wither 1636; EEBO-TCP) -> patristics/nemesius.json
+  mela         Pomponius Mela, Chorography (Golding 1585; EEBO-TCP) -> classical/pomponius_mela.json
+  herodian     Herodian, History (1698; EEBO-TCP) -> classical/herodian.json
+  vegetius     Vegetius, Epitome of Military Science (Sadler 1572; EEBO-TCP) -> classical/vegetius.json
   horace       Horace, Epistles (Conington, 1870; Gutenberg 5419)              -> classical/horace_epistles.json
   lucian       Lucian, Hermotimus and Apology (Fowler, 1905; Gutenberg 6585); Plutarch, On the Pythian Oracles
                (Goodwin, 1870; Gutenberg 78851)                  -> classical/lucian_fowler.json, plutarch_morals_more.json
@@ -1341,8 +1346,211 @@ def tibullus() -> None:
     save("classical/tibullus.json", "trans. Theodore C. Williams (1905)", {"Tibullus: Elegies": out})
 
 
+# ── EEBO-TCP: early English translations, typed (Text Creation Partnership) ──────
+# The Partnership's TEI files (github.com/textcreationpartnership, public domain since their release) are
+# transcriptions, not OCR: the old spelling is kept as printed, only the long s made round. Left out: page breaks,
+# note marks and notes (margin notes are read where a builder wants them), the transcribers' <desc>; an illegible
+# letter or word (<gap>) is "…".
+
+TEI = "{http://www.tei-c.org/ns/1.0}"
+
+
+def _tcp(tcp_id: str):
+    """The <text> element of a TCP file, its namespace taken off the tags."""
+    import urllib.request
+    import xml.etree.ElementTree as ET
+    path = ROOT / "scripts" / ".cache" / "tcp" / f"{tcp_id}.xml"
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(urllib.request.urlopen(urllib.request.Request(
+            f"https://raw.githubusercontent.com/textcreationpartnership/{tcp_id}/master/{tcp_id}.xml",
+            headers={"User-Agent": "ScriptureBotCorpusBuilder/1.0"}), timeout=120).read())
+    root = ET.parse(path).getroot()
+    for e in root.iter():
+        if isinstance(e.tag, str) and e.tag.startswith(TEI):
+            e.tag = e.tag[len(TEI):]
+    return root.find(".//text")
+
+
+def _tcp_text(e, margin: list = None) -> str:
+    """An element's text, as above; margin notes appended to `margin` if given."""
+    out = []
+
+    def walk(x, skip_tail=False):
+        tag = x.tag if isinstance(x.tag, str) else ""
+        if tag == "note":
+            if margin is not None and x.get("place") == "margin":
+                margin.append(re.sub(r"\s+", " ", _tcp_text(x)).strip())
+        elif tag == "g" and x.get("ref") == "char:EOLhyphen":
+            out.append("\x03")                                  # (a word broken at a line's end: joined below)
+        elif tag == "gap":
+            out.append("…")
+        elif tag == "hi" and x.get("rend") == "sup":
+            pass
+        elif tag in ("pb", "desc", "figure", "milestone", "head") and x is not e:
+            pass
+        else:
+            if x.text:
+                out.append(x.text)
+            for c in x:
+                walk(c)
+        if x.tail and x is not e:
+            out.append(x.tail)
+    walk(e)
+    s = "".join(out).replace("ſ", "s").replace("\u2223", "")
+    s = re.sub(r"\x03\s*", "", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    s = re.sub(r"(?:…\s*){2,}", "… ", s)
+    return re.sub(r" ([,.;:!?])", r"\1", s)
+
+
+def _tcp_caps(chapters: dict) -> dict:
+    """The printed books' capitals at a paragraph's start ("THE Emperor", "COmmodus") as plain capitals."""
+    fix = lambda s: re.sub(r"(^|\n)(\*?)([A-Z])([A-Z]+)(?=[a-z\s,])", lambda m: m.group(1) + m.group(2) + m.group(3) + m.group(4).lower(), s)
+    return {c: [fix(p) for p in v] for c, v in chapters.items()}
+
+
+def _tcp_divs(e, kind: str) -> list:
+    return [d for d in e.iter("div") if d.get("type") == kind]
+
+
+def _tcp_head(d) -> str:
+    h = d.find("head")
+    return _tcp_text(h) if h is not None else ""
+
+
+def _tcp_paras(d, skip=("div",)) -> list:
+    """The <p>s (and <lg>/<l> verse, a line a line) directly in d, in order, not those in a nested div."""
+    out = []
+    for c in d:
+        tag = c.tag if isinstance(c.tag, str) else ""
+        if tag in skip:
+            continue
+        if tag in ("p", "argument", "q", "floatingText"):
+            if tag in ("argument", "q", "floatingText") and c.find(".//p") is not None:
+                out += _tcp_paras(c if tag != "floatingText" else c.find(".//body") or c)
+            else:
+                t = _tcp_text(c)
+                if t:
+                    out.append(f"*{t}*" if tag == "argument" else t)
+        elif tag in ("lg", "l"):
+            lines = [_tcp_text(l) for l in (c.iter("l") if tag == "lg" else [c])]
+            if any(lines):
+                out.append("\n".join(l for l in lines if l))
+    return out
+
+
+def manilius() -> None:
+    """Manilius' Astronomica in Thomas Creech's verse (1697; EEBO-TCP A51767): chapter = book, verse = a passage
+    as Creech's margin notes divide it ("The Invocation"), the note set before it in italics; each book's
+    Argument is verse 1. Creech's notes after each book and his Account of Manilius left out."""
+    t = _tcp("A51767")
+    out = {}
+    for n, book in enumerate(_tcp_divs(t, "book"), 1):
+        verses, lines, head = [], [], None
+
+        def flush():
+            if lines:
+                verses.append((f"*{head}*\n" if head else "") + "\n".join(lines))
+        for c in book.iter():
+            tag = c.tag if isinstance(c.tag, str) else ""
+            if tag == "argument":
+                verses.append("*Argument* " + _tcp_text(c))
+            elif tag == "l":
+                margin = []
+                line = _tcp_text(c, margin)
+                if margin:
+                    flush()
+                    lines, head = [], margin[0].rstrip(".")
+                if line:
+                    lines.append(line)
+        flush()
+        out[str(n)] = verses
+    expect(len(out) == 5 and all(len(v) > 10 for v in out.values()), f"Manilius: {[(b, len(v)) for b, v in out.items()]}")
+    save("classical/manilius.json", "trans. Thomas Creech (1697)", {"Manilius: Astronomica": _verses(_tcp_caps(out))})
+
+
+def nemesius() -> None:
+    """Nemesius of Emesa, On the Nature of Man, in George Wither's translation (1636; EEBO-TCP A08062): chapter =
+    Nemesius' chapter (44, as the Greek numbers them), verse = a paragraph, Wither's sections run on; each
+    chapter's argument first in italics. Wither's dedication and preface left out."""
+    t = _tcp("A08062")
+    out = {}
+    for d in _tcp_divs(t, "chapter"):
+        m = re.search(r"CAP\.\s*(\d+)", _tcp_head(d))
+        expect(m is not None, f"Nemesius: {_tcp_head(d)!r}")
+        paras = _tcp_paras(d)
+        for s in _tcp_divs(d, "section"):
+            paras += _tcp_paras(s)
+        out[m.group(1)] = paras
+    expect(list(out) == [str(i) for i in range(1, 45)], f"Nemesius: {list(out)}")
+    save("patristics/nemesius.json", "trans. George Wither (1636)", {"Nemesius: On the Nature of Man": _verses(_tcp_caps(out))})
+
+
+def mela() -> None:
+    """Pomponius Mela's Chorography in Arthur Golding's translation (1585; EEBO-TCP A07401): book.chapter, as
+    Golding numbers them in each book, verse = a paragraph, the chapter's title first in italics."""
+    t = _tcp("A07401")
+    out = {}
+    for b, book in enumerate(_tcp_divs(t, "book"), 1):
+        for c, d in enumerate(_tcp_divs(book, "chapter"), 1):
+            heads = [re.sub(r"^❧\s*", "", _tcp_text(h)) for h in d.findall("head")]
+            title = next((h for h in heads if not re.search(r"(?i)chapter\.?$", h)), "")
+            paras = _tcp_paras(d)
+            out[f"{b}.{c}"] = ([f"*{title}*\n" + paras[0]] + paras[1:]) if title and paras else paras
+    expect(len(out) > 30, f"Mela: {list(out)}")
+    save("classical/pomponius_mela.json", "trans. Arthur Golding (1585)", {"Pomponius Mela: Chorography": _verses(_tcp_caps(out))})
+
+
+def herodian() -> None:
+    """Herodian's History of the Empire after Marcus, in the 1698 translation 'by a Gentleman at Oxford' (EEBO-TCP
+    A43430): chapter = book, verse = a paragraph, the speeches in their place; each book's epitome first, in
+    italics. The translator's preface left out."""
+    t = _tcp("A43430")
+    out = {}
+    for n, book in enumerate(_tcp_divs(t, "book"), 1):
+        paras = []
+        for d in book.iter("div"):
+            kind = d.get("type")
+            if kind == "epitome":
+                paras += [f"*{p.strip('*')}*" for p in _tcp_paras(d)]
+            elif kind == "body_of_book":
+                for c in d:
+                    if c.tag == "p":
+                        paras.append(_tcp_text(c))
+                    elif c.tag in ("q", "floatingText"):
+                        name = next((_tcp_text(h) for h in c.iter("head")), "")
+                        speech = [_tcp_text(p) for p in c.iter("p")]
+                        if speech:
+                            paras.append((f"*{name.title()}*\n" if name else "") + speech[0])
+                            paras += speech[1:]
+        out[str(n)] = [p for p in paras if p]
+    expect(len(out) == 8 and all(len(v) > 10 for v in out.values()), f"Herodian: {[(b, len(v)) for b, v in out.items()]}")
+    save("classical/herodian.json", "trans. 'a Gentleman at Oxford' (1698)", {"Herodian: History of the Empire": _verses(_tcp_caps(out))})
+
+
+def vegetius() -> None:
+    """Vegetius' Epitome of Military Science in John Sadler's translation (1572; EEBO-TCP A14315): book.chapter
+    (28, 25, 26, 46, as the Latin numbers them), verse = a paragraph, the chapter's title first in italics; each
+    book's prologue is chapter 0. The commendatory verses and Sadler's preface left out."""
+    t = _tcp("A14315")
+    out = {}
+    for b, book in enumerate(_tcp_divs(t, "book"), 1):
+        for d in _tcp_divs(book, "prologue"):
+            out[f"{b}.0"] = _tcp_paras(d)
+        for c, d in enumerate(_tcp_divs(book, "chapter"), 1):
+            title = re.sub(r"^¶\s*", "", _tcp_head(d))
+            title = re.sub(r"\s*\.?\s*(?:The\s+\w+\s*)?(?:Chap\w*\.?\s*[.\w]*\.?)?$", "", title, flags=re.I).strip()
+            title = title.rstrip(".") + "." if title else title
+            paras = _tcp_paras(d)
+            out[f"{b}.{c}"] = ([f"*{title}*\n" + paras[0]] + paras[1:]) if paras else [f"*{title}*"]
+    counts = [sum(1 for k in out if k.startswith(f"{b}.") and not k.endswith(".0")) for b in range(1, 5)]
+    expect(counts == [28, 25, 26, 46], f"Vegetius: {counts}")
+    save("classical/vegetius.json", "trans. John Sadler (1572)", {"Vegetius: Epitome of Military Science": _verses(_tcp_caps(out))})
+
+
 STEPS = {"hippocrates": hippocrates_jones, "imagines": imagines, "summa": summa, "lucian": lucian_plutarch, "malmesbury": malmesbury, "cassiodorus": cassiodorus, "apostolic": apostolic_tradition, "rhetoric": cicero_rhetoric, "berkeley": berkeley,
-         "horace": horace_epistles, "beowulf": beowulf, "republic": cicero_republic, "cleanthes": cleanthes, "alexiad": alexiad, "rutilius": rutilius, "oppian": oppian, "dio": dio_chrysostom, "dionysius": dionysius_ra, "aelian": aelian, "laws": cicero_laws_fate, "paradoxes": cicero_paradoxes, "proclus": proclus_euclid, "mysteries": taylor_mysteries, "poets": suetonius_poets, "tibullus": tibullus}
+         "horace": horace_epistles, "beowulf": beowulf, "republic": cicero_republic, "cleanthes": cleanthes, "alexiad": alexiad, "rutilius": rutilius, "oppian": oppian, "dio": dio_chrysostom, "dionysius": dionysius_ra, "aelian": aelian, "laws": cicero_laws_fate, "paradoxes": cicero_paradoxes, "proclus": proclus_euclid, "mysteries": taylor_mysteries, "poets": suetonius_poets, "tibullus": tibullus, "manilius": manilius, "nemesius": nemesius, "mela": mela, "herodian": herodian, "vegetius": vegetius}
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or list(STEPS):

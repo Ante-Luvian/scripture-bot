@@ -921,12 +921,29 @@ def additions() -> None:
         "Homily on Admonition and Repentance": whole("npnf213", "On Admonition and Repentance."),
     })
     update("cyprian_of_carthage.json", replace={
-        "Treatises Attributed to Cyprian": whole("anf05", "Treatises Attributed to Cyprian on Questionable Authority.")})
+        "Treatises Attributed to Cyprian": whole("anf05", "Treatises Attributed to Cyprian on Questionable Authority."),
+        "A Treatise on Re-Baptism": rebaptism()})
     by_file = {}
     for filename, book, vol, title, level in WHOLE:
         by_file.setdefault(filename, {})[book] = whole(vol, title, level=level)
     for filename, books in by_file.items():
         update(filename, replace=books)
+
+
+def rebaptism() -> dict:
+    """The anonymous Treatise on Re-Baptism (ANF 5, appendix), long printed with Cyprian: chapter = its numbered
+    section (1-19), chapter 0 the Argument."""
+    paras = list(whole("anf05", "A Treatise on Re-Baptism by an Anonymous Writer.", level=3)["1"].values())
+    out = {}
+    for p in paras:
+        m = re.match(r"(\d+)\.\s+", p)
+        if m:
+            out[m.group(1)] = {"1": p[m.end():]}
+        elif p.startswith("*Argument"):
+            out["0"] = {"1": p}
+    if list(out) != ["0"] + [str(i) for i in range(1, 20)]:
+        raise SystemExit(f"Re-Baptism: {list(out)}")
+    return out
 
 
 def write() -> None:

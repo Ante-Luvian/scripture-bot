@@ -4,6 +4,23 @@ What's new, newest first. When the bot starts after an update, she posts any
 entries a server hasn't seen yet to that server's changelog channel
 (`!changelogsetup #channel`); anyone can read recent ones with `!changelog`.
 
+## 2026-12-28 · Proclus on the Timaeus, Iamblichus' Exhortation, Manilius and more
+- 🏛️ **New: Proclus' *Commentary on the Timaeus*.** The great Neoplatonist's line-by-line reading of Plato's dialogue on the making of the world, in Thomas Taylor's translation (1820), by book: `!verse In Timaeum 1:1`. Taylor's own notes are a separate book: `!verse Proclus on the Timaeus: Taylor's Notes 2:20` (chapter 1 his Additional Notes, chapter 2 his numbered notes).
+- 🏛️ **More Proclus in Taylor's translations:**
+  - His comments on Plato's *First Alcibiades*: `!verse In Alcibiadem 1`.
+  - The *Apology for the Fables of Homer*, his defence of Homer's stories of the gods as hidden philosophy, by section: `!verse Apology for the Fables of Homer 4`.
+  - Fragments of his lost works, among them his arguments for the eternity of the world: `!verse Proclus Fragments 6`.
+- 🏛️ **New: Taylor's *Seventh Book of the Theology of Plato*** (1816), the book Taylor wrote himself to complete Proclus' unfinished work: `!verse Theology of Plato Seventh Book 1`.
+- 🏛️ **New: Iamblichus' *Exhortation to Philosophy*** (T. M. Johnson, 1907), ending with the Pythagorean symbols and their meanings: `!verse Exhortation to Philosophy 21:3`. Also the surviving pieces of his letters (`!verse Iamblichus Letters 1`) and Taylor's notes to *On the Mysteries*.
+- 🏛️ **New: the short lives of Plotinus** by Eunapius and from the Suda: `!verse Lives of Plotinus 1`.
+- 🦅 **New: Manilius' *Astronomica*,** the Roman poem on the stars and astrology, in Thomas Creech's verse (1697), by book and passage: `!verse Manilius 2:3`.
+- 🦅 **New: Vegetius' *Epitome of Military Science*,** the Roman handbook of war read all through the Middle Ages (Sadler, 1572), by book and chapter: `!verse Vegetius 2.25`.
+- 🦅 **New: Pomponius Mela's *Chorography*,** the oldest Latin description of the world (Golding, 1585): `!verse Mela 1.1`.
+- 🏛️ **New: Herodian's *History of the Empire*,** Rome from Commodus to Gordian III (1698 translation), by book: `!verse Herodian 1:1`.
+- ⛪ **New: Nemesius of Emesa, *On the Nature of Man*,** a 4th-century bishop's account of body and soul (Wither, 1636), by chapter: `!verse Nemesius 1:1`.
+- ⛪ **New: the anonymous *Treatise on Re-Baptism*,** long printed with Cyprian, on whether converts baptized by heretics must be baptized again: `!verse On Rebaptism 1`.
+- The four 16th- and 17th-century translations keep their old spelling as printed.
+
 ## 2026-12-27 · Tibullus and Suetonius' Life of Virgil
 - 🦅 **New: Tibullus' *Elegies*.** The Roman love poet of Delia and the simple country life, a friend of Horace and mourned by Ovid. Theodore C. Williams' verse translation (1905), by book and elegy, with Williams' title for each: `!verse Tibullus 1:4`. Book 3 holds the poems of Lygdamus and others handed down with Tibullus.
 - 🦅 **New: Suetonius' *Life of Virgil*.** The ancient biography of the poet (kept by the grammarian Donatus): his birth, his looks and habits, how he wrote the *Aeneid*, and his wish that it be burned. Rolfe's translation (1914), by section: `!verse Life of Virgil 23`. His short *Life of Terence*, the comic playwright, came with it: `!verse Life of Terence 1`.

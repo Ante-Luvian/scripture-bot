@@ -717,13 +717,14 @@ BOOKS_TREE = [
                 "The Doctrine of Plato (Alcinous)", "Dissertations of Maximus of Tyre",
                 "Taurus on the Eternity of the World", "Celsus Against the Christians",
             ]),
-            ("Plotinus", ["Enneads"]),
+            ("Plotinus", ["Enneads", "Lives of Plotinus"]),
             ("Porphyry", [
                 "Letter to Anebo", "On Images", "On the Faculties of the Soul", "Isagoge",
                 "Porphyry Against the Christians", "Life of Plotinus", "Life of Pythagoras", "On Abstinence",
                 "On the Cave of the Nymphs", "Auxiliaries to the Intelligibles", "Letter to Marcella",
             ]),
-            ("Iamblichus", ["On the Mysteries", "Life of Pythagoras"]),
+            ("Iamblichus", ["On the Mysteries", "Life of Pythagoras", "Iamblichus: Exhortation to Philosophy",
+                            "Iamblichus: Fragments of the Letters", "On the Mysteries: Taylor's Additional Notes"]),
             ("Julian", [
                 "Hymn to King Helios", "Hymn to the Mother of Gods", "Against the Galilaeans",
                 "Panegyric in Honour of Constantius", "Panegyric in Honour of Eusebia",
@@ -741,12 +742,15 @@ BOOKS_TREE = [
                 "Commentary on the Chaldaean Oracles", "Proclus on Motion", "Theorems on the Perpetuity of Time",
                 "Proclus on Euclid: Prologue", "Proclus on Euclid: Definitions",
                 "Proclus on Euclid: Postulates and Axioms", "Proclus on Euclid: Propositions",
+                "Proclus on the Timaeus", "Proclus on the Timaeus: Taylor's Notes", "Proclus on the First Alcibiades",
+                "Proclus: Apology for the Fables of Homer", "Proclus: Fragments",
             ]),
             ("Hierocles", ["Commentary on the Golden Verses"]),
             ("Marinus", ["Life of Proclus"]),
             ("Thomas Taylor", ["Taylor: Dissertation on the Platonic Doctrine of Ideas",
                                "Taylor: History of the Restoration of the Platonic Theology",
-                               "Taylor: The Eleusinian and Bacchic Mysteries"]),
+                               "Taylor: The Eleusinian and Bacchic Mysteries",
+                               "Taylor: Theology of Plato, Seventh Book"]),
             ("Dionysius the Areopagite", [
                 "Divine Names", "Mystical Theology", "On the Heavenly Hierarchy", "On the Ecclesiastical Hierarchy",
             ]),
@@ -767,6 +771,7 @@ BOOKS_TREE = [
             ("Hanno", ["The Periplus of Hanno"]),
             ("Horapollo", ["Hieroglyphics"]),
             ("Philostratus", ["Life of Apollonius of Tyana"]),
+            ("Herodian", ["Herodian: History of the Empire"]),
         ]),
         ("Science & Astrology", [
             ("Aratus", ["Phaenomena"]),
@@ -843,6 +848,7 @@ BOOKS_TREE = [
         ("Science", [
             ("Pliny the Elder", ["Natural History"]),
             ("Solinus", ["Polyhistor"]),
+            ("Pomponius Mela", ["Pomponius Mela: Chorography"]),
         ]),
         ("Myth & Legend", [
             ("Hyginus", ["Fabulae", "Astronomica"]),
@@ -855,12 +861,14 @@ BOOKS_TREE = [
             ("Cato the Elder", ["On Agriculture"]),
             ("Varro", ["On Farming"]),
             ("Frontinus", ["Stratagems", "The Aqueducts of Rome"]),
+            ("Vegetius", ["Vegetius: Epitome of Military Science"]),
         ]),
         ("Fables & Proverbs", [
             ("Phaedrus", ["Fables of Phaedrus"]),
             ("Dionysius Cato", ["Distichs of Cato"]),      # (the name the Middle Ages gave the schoolbook's author)
         ]),
         ("Astrology", [
+            ("Manilius", ["Manilius: Astronomica"]),
             ("Firmicus Maternus", ["The Geniture of the World"]),
         ]),
     ]),
@@ -1374,6 +1382,7 @@ BOOKS_TREE = [
                 "Against Nestorius","Commentary on John","Commentary on Luke",
                 "That Christ is One","Scholia on the Incarnation","Against Julian",
             ]),
+            ("Nemesius of Emesa", ["Nemesius: On the Nature of Man"]),
             ("Theodoret", ["Ecclesiastical History","Letters",'Dialogues ("Eranistes" or "Polymorphus")']),
             ("Dioscorus of Alexandria", ["Letter to Shenouda"]),
             ("Leontius of Byzantium", ["Against the Frauds of the Apollinarists"]),
