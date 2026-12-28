@@ -4,6 +4,13 @@ What's new, newest first. When the bot starts after an update, she posts any
 entries a server hasn't seen yet to that server's changelog channel
 (`!changelogsetup #channel`); anyone can read recent ones with `!changelog`.
 
+## 2026-12-28 · Quintus' Fall of Troy, the Anacreontea, Valerius Maximus and Averroes
+- 🏛️ **New: Quintus of Smyrna's *Fall of Troy*.** This 4th-century epic picks up where the *Iliad* ends: the Amazon queen Penthesileia, the death of Achilles, the Wooden Horse and the sack of the city. It's in A. S. Way's verse translation (1913), looked up by book and verse paragraph: `!verse Posthomerica 1:2`.
+- 🏛️ **New: the *Anacreontea*.** These are the drinking and love songs long credited to the Greek poet Anacreon, in Thomas Moore's famous translation (1800). All 78 odes are here, by Moore's numbering: `!verse Anacreontea 1:3`. Moore's notes are chapter 2, by ode: `!verse Anacreontea 2:1`.
+- 🦅 **New: Valerius Maximus' *Memorable Deeds and Sayings*.** A Roman collection of stories about virtue and vice, arranged by theme (religion, dreams, courage, gratitude...), for orators to draw on. It was one of the most-read Latin books of the Middle Ages. Samuel Speed's translation (1678) keeps its old spelling and is looked up by book and chapter: `!verse Val. Max. 1.1`.
+- ☪️ **New: Averroes' *Decisive Treatise*.** The great 12th-century philosopher of Córdoba (Ibn Rushd) argues that the Quran commands the study of philosophy. Mohammad Jamil ur Rehman's translation (1921), on a new Philosophy shelf under Islam: `!verse Decisive Treatise 1`. Its short appendix on God's eternal knowledge is there too: `!verse Damima 1`.
+- ☪️ **New: Averroes' *Exposition of the Methods of Proof*,** on how the Quran itself argues for God's existence, unity and attributes, by section: `!verse Exposition of the Methods of Proof 2`.
+
 ## 2026-12-28 · Proclus on the Timaeus, Iamblichus' Exhortation, Manilius and more
 - 🏛️ **New: Proclus' *Commentary on the Timaeus*.** The great Neoplatonist's line-by-line reading of Plato's dialogue on the making of the world, in Thomas Taylor's translation (1820), by book: `!verse In Timaeum 1:1`. Taylor's own notes are a separate book: `!verse Proclus on the Timaeus: Taylor's Notes 2:20` (chapter 1 his Additional Notes, chapter 2 his numbered notes).
 - 🏛️ **More Proclus in Taylor's translations:**

@@ -1406,7 +1406,7 @@ def _tcp_text(e, margin: list = None) -> str:
 
 def _tcp_caps(chapters: dict) -> dict:
     """The printed books' capitals at a paragraph's start ("THE Emperor", "COmmodus") as plain capitals."""
-    fix = lambda s: re.sub(r"(^|\n)(\*?)([A-Z])([A-Z]+)(?=[a-z\s,])", lambda m: m.group(1) + m.group(2) + m.group(3) + m.group(4).lower(), s)
+    fix = lambda s: re.sub(r"(^|\n)(\*?(?:\d+\.\s+)?)([A-Z])([A-Z]+)(?=[a-z\s,])", lambda m: m.group(1) + m.group(2) + m.group(3) + m.group(4).lower(), s)
     return {c: [fix(p) for p in v] for c, v in chapters.items()}
 
 
@@ -1549,8 +1549,137 @@ def vegetius() -> None:
     save("classical/vegetius.json", "trans. John Sadler (1572)", {"Vegetius: Epitome of Military Science": _verses(_tcp_caps(out))})
 
 
-STEPS = {"hippocrates": hippocrates_jones, "imagines": imagines, "summa": summa, "lucian": lucian_plutarch, "malmesbury": malmesbury, "cassiodorus": cassiodorus, "apostolic": apostolic_tradition, "rhetoric": cicero_rhetoric, "berkeley": berkeley,
-         "horace": horace_epistles, "beowulf": beowulf, "republic": cicero_republic, "cleanthes": cleanthes, "alexiad": alexiad, "rutilius": rutilius, "oppian": oppian, "dio": dio_chrysostom, "dionysius": dionysius_ra, "aelian": aelian, "laws": cicero_laws_fate, "paradoxes": cicero_paradoxes, "proclus": proclus_euclid, "mysteries": taylor_mysteries, "poets": suetonius_poets, "tibullus": tibullus, "manilius": manilius, "nemesius": nemesius, "mela": mela, "herodian": herodian, "vegetius": vegetius}
+def valerius() -> None:
+    """Valerius Maximus' Memorable Deeds and Sayings in Samuel Speed's translation (1678; EEBO-TCP A64912):
+    book.chapter as the Latin numbers them (8, 10, 8, 8, 10, 9, 8, 15, 15), verse = a paragraph (one story, about
+    the Latin's sections but not numbered by them), the chapter's title first in italics; the prologue to Tiberius
+    is 1.0. Left out: the dedication, the life of Valerius and the index."""
+    t = _tcp("A64912")
+    out = {}
+    for b, book in enumerate(_tcp_divs(t, "book"), 1):
+        for d in _tcp_divs(book, "prologue"):
+            out[f"{b}.0"] = _tcp_paras(d)
+        for c, d in enumerate(_tcp_divs(book, "chapter"), 1):
+            title = re.sub(r"^CHAP\.?\s*[\dIVXLC]+\.?\s*", "", _tcp_head(d)).strip()
+            title = title[:1].upper() + title[1:]
+            paras = _tcp_paras(d)
+            for s in _tcp_divs(d, "section"):                # (1.1 and 8.1 come in headed parts)
+                sp = _tcp_paras(s)
+                if sp:
+                    paras += [f"*{_tcp_head(s)}*\n" + sp[0] if _tcp_head(s) else sp[0]] + sp[1:]
+            out[f"{b}.{c}"] = ([f"*{title}*\n" + paras[0]] + paras[1:]) if paras else [f"*{title}*"]
+    counts = [sum(1 for k in out if k.startswith(f"{b}.") and not k.endswith(".0")) for b in range(1, 10)]
+    expect(counts == [8, 10, 8, 8, 10, 9, 8, 15, 15], f"Valerius: {counts}")
+    save("classical/valerius_maximus.json", "trans. Samuel Speed (1678)",
+         {"Valerius Maximus: Memorable Deeds and Sayings": _verses(_tcp_caps(out))})
+
+
+# ── Gutenberg HTML books ─────────────────────────────────────────────────────────
+def _html_paras(block: str, lines=False) -> list:
+    """a Gutenberg HTML block's paragraphs (verse kept line by line when lines=True), without page numbers,
+    note marks, pictures or footnote blocks; <i> as *italics*"""
+    block = re.sub(r'(?is)<span class="pagenum">.*?</span>|<a[^>]*class="fnanchor[^"]*"[^>]*>.*?</a>', "", block)
+    block = re.sub(r'(?is)<div class="(?:footnote|figcenter)[^"]*">.*?</div>|<img[^>]*>', "", block)
+    block = re.sub(r"(?is)</?(?:i|em)\b[^>]*>", "*", block)
+    out = []
+    for p in re.split(r"(?is)</p>|<p\b[^>]*>|<div\b[^>]*>|</div>|<h\d[^>]*>.*?</h\d>", block):
+        p = re.sub(r"(?is)<br\s*/?>", "\n", p) if lines else p
+        p = html.unescape(re.sub(r"<[^>]+>", "", p)).replace("\xa0", " ")
+        if lines:
+            p = "\n".join(l for l in (re.sub(r"[ \t]+", " ", l).strip() for l in p.split("\n")) if l)
+        else:
+            p = re.sub(r"\s+", " ", p).strip()
+        p = re.sub(r"\*\s*\*", "", p).strip()
+        if p and not re.fullmatch(r"[*\s.]+", p):
+            out.append(p)
+    return out
+
+
+def quintus() -> None:
+    """Quintus Smyrnaeus' Fall of Troy (Posthomerica) in A. S. Way's verse (Loeb 1913; Gutenberg 658): chapter =
+    book, verse = one of Way's verse paragraphs, the book's argument first in italics. Way prints no line numbers,
+    so a reference by the Greek lines can only be found by book. The gaps in the Greek (Way's "LACUNA") are "…".
+    Left out: his introduction, bibliography and table of contents."""
+    from build_latin import gutenberg as gutenberg_html
+    t = gutenberg_html(658)
+    t = re.sub(r"(?is)<h5[^>]*>\s*\(\(LACUNA\)\)\s*</h5>", "<p>…</p>", t)
+    parts = re.split(r"(?is)<h3[^>]*>\s*(BOOK [IVX]+)[.:]?\s*</h3>", t)
+    out = {}
+    for k in range(1, len(parts), 2):
+        b = str(roman(parts[k].split()[1]))
+        paras = _html_paras(parts[k + 1], lines=True)
+        paras = re.split(r"\n\n(?=[^\n])", "\n\n".join(paras).replace("…\n\n", "…\n"))
+        out[b] = [f"*{paras[0]}*"] + paras[1:]
+    expect(list(out) == [str(i) for i in range(1, 15)], f"Quintus: {list(out)}")
+    save("classical/quintus_smyrnaeus.json", "trans. A. S. Way (1913)", {"The Fall of Troy (Quintus)": _verses(out)})
+
+
+def anacreontea() -> None:
+    """The Anacreontea (the odes once thought Anacreon's) in Thomas Moore's verse (1800), from his Complete Poems
+    (Gutenberg 8187), all 78 odes: chapter 1, verse = the ode by Moore's number (he follows Barnes' order, not the
+    modern one); chapter 2, verse = Moore's notes to that ode, numbered as he numbers them. Left out: his
+    dedication and "Remarks on Anacreon". (Gutenberg 38230, the 1869 Hotten edition, prints only 45 of them.)"""
+    from build_latin import gutenberg as gutenberg_html
+    t = gutenberg_html(8187)
+    a = t.find(">ODE I.")
+    t = t[a - 200:t.find("SONGS FROM THE GREEK ANTHOLOGY")]
+    parts = re.split(r"(?is)<h1[^>]*>\s*ODE\.?\s*([LXVI]+)\.?\s*(?:\[\d+\])?\s*</h1>", t)
+    odes, notes = {}, {}
+    for k in range(1, len(parts), 2):
+        n = str(roman(parts[k]))
+        paras = _html_paras(parts[k + 1], lines=True)
+        verse = [p for p in paras if not re.match(r"\[\d+\]", p)]
+        note = [re.sub(r"\s+", " ", p) for p in paras if re.match(r"\[\d+\]", p)]
+        odes[n] = re.sub(r"\[\d+\]", "", "\n\n".join(verse)).replace(" ,", ",")
+        if note:
+            notes[n] = "\n\n".join(note)
+    expect(list(odes) == [str(i) for i in range(1, 79)], f"Anacreontea: {list(odes)}")
+    save("classical/anacreontea.json", "trans. Thomas Moore (1800)", {"Anacreontea (Moore)": {"1": odes, "2": notes}})
+
+def averroes() -> None:
+    """Averroes' Decisive Treatise, its appendix on God's eternal knowledge, and the Exposition of the Methods of
+    Proof, in Mohammad Jamil ur Rehman's translation (1921; Gutenberg 65708): verse = a paragraph. The Decisive
+    Treatise and the appendix are one chapter each; the Exposition's chapters are its sections (1 the
+    introduction and the existence of God, then Unity, Attributes, Perfection, Direction, the Actions of God).
+    His footnotes that only give a Quran reference stay as "(Quran vii, 184)"; the rest, his dedication and
+    preface are left out."""
+    from build_latin import gutenberg as gutenberg_html
+    t = gutenberg_html(65708)
+    notes = {m.group(1): re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", m.group(2)))).strip()
+             for m in re.finditer(r'(?is)id="Footnote_(\d+)"[^>]*>.*?</a>(.*?)</p>', t)}
+    def anchor(m):
+        n = notes.get(m.group(1), "")
+        return f" ({n.rstrip('.')})" if re.fullmatch(r"Quran [ivxlc]+, ?[\d-]+\.?", n) else ""
+    t = re.sub(r'(?is)<a[^>]*href="#Footnote_(\d+)"[^>]*>.*?</a>', anchor, t)
+    t = re.sub(r"(?is)<h3>\s*FOOTNOTES\s*</h3>", "", t)
+    h2 = [m.start() for m in re.finditer(r"(?is)<h2[^>]*>", t)]
+    def h2_block(label):
+        i = next(p for p in h2 if label in re.sub(r"\s+|<[^>]+>", " ", t[p:t.find("</h2>", p)]).upper())
+        j = next((p for p in h2 if p > i), len(t))
+        return re.sub(r"(?is)^.*?</h2>", "", t[i:j], count=1)
+    decisive = _html_paras(h2_block("A DECISIVE DISCOURSE"))
+    decisive = [p for p in decisive if not p.startswith("A DECISIVE DISCOURSE")]
+    knowledge = _html_paras(h2_block("APPENDIX"))
+    knowledge = [p for p in knowledge if not re.match(r"(APPENDIX|ON THE PROBLEM OF ETERNAL)", p)]
+    expo = h2_block("AN EXPOSITION")
+    expo = expo[:expo.find("<footer")] if "<footer" in expo else expo
+    expo = re.split(r"(?i)<[^>]*>\s*Transcriber", expo)[0]
+    secs = re.split(r"(?is)<h3[^>]*>(.*?)</h3>", expo)
+    chapters = {"1": [p for p in _html_paras(secs[0]) if not p.isupper()]}
+    for k in range(1, len(secs), 2):
+        head = re.sub(r"\s+|<[^>]+>", " ", secs[k]).strip()
+        paras = _html_paras(secs[k + 1])
+        chapters[str(len(chapters) + 1)] = [f"*{_titlecase(head)}*\n" + paras[0]] + paras[1:]
+    expect(len(chapters) == 6 and len(decisive) > 20 and len(knowledge) > 3,
+           f"Averroes: {len(decisive)}, {len(knowledge)}, {[(c, len(v)) for c, v in chapters.items()]}")
+    save("sufi/averroes.json", "trans. Mohammad Jamil ur Rehman (1921)", {
+        "Averroes: Decisive Treatise": _verses({"1": decisive}),
+        "Averroes: On Eternal Knowledge": _verses({"1": knowledge}),
+        "Averroes: Exposition of the Methods of Proof": _verses(chapters)})
+
+
+STEPS = {"hippocrates":hippocrates_jones, "imagines": imagines, "summa": summa, "lucian": lucian_plutarch, "malmesbury": malmesbury, "cassiodorus": cassiodorus, "apostolic": apostolic_tradition, "rhetoric": cicero_rhetoric, "berkeley": berkeley,
+         "horace": horace_epistles, "beowulf": beowulf, "republic": cicero_republic, "cleanthes": cleanthes, "alexiad": alexiad, "rutilius": rutilius, "oppian": oppian, "dio": dio_chrysostom, "dionysius": dionysius_ra, "aelian": aelian, "laws": cicero_laws_fate, "paradoxes": cicero_paradoxes, "proclus": proclus_euclid, "mysteries": taylor_mysteries, "poets": suetonius_poets, "tibullus": tibullus, "manilius": manilius, "nemesius": nemesius, "mela": mela, "herodian": herodian, "vegetius": vegetius, "quintus": quintus, "anacreontea": anacreontea, "averroes": averroes, "valerius": valerius}
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or list(STEPS):

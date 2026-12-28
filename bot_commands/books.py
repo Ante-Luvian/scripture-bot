@@ -617,6 +617,10 @@ BOOKS_TREE = [
                 "Salaman and Absal", "Secret Rose Garden", "Hadiqat al-Haqiqat", "Tarjuman al-Ashwaq",
             ]),
         ]),
+        ("Philosophy", [
+            ("Averroes", ["Averroes: Decisive Treatise", "Averroes: On Eternal Knowledge",
+                          "Averroes: Exposition of the Methods of Proof"]),
+        ]),
         ("Shi'ite", ["Nahj al-Balagha", "Sahifa Sajjadiyya", "Sahifa Alawiyya", "Adages of Imam Ali", "Dua Kumayl",
                      "Dua Abu Hamza", "The Battle of Karbala"]),
         ("Isma'ili", ["An Ismaili Treatise", "Risala of al-Jufi"]),
@@ -632,6 +636,7 @@ BOOKS_TREE = [
             ("Orphic", ["Orphic Hymns", "Orphic Gold Tablets"]),
             ("Callimachus", ["Hymns (Callimachus)"]),
             ("Apollonius of Rhodes", ["Argonautica of Apollonius"]),
+            ("Quintus Smyrnaeus", ["The Fall of Troy (Quintus)"]),
             ("Nonnus", ["Dionysiaca"]),
         ]),
         ("Epigram", [
@@ -639,6 +644,7 @@ BOOKS_TREE = [
         ]),
         ("Lyric Poetry", [
             ("Theocritus", ["Idylls (Theocritus)"]),
+            ("Anacreontea", ["Anacreontea (Moore)"]),
         ]),
         ("Drama", [                                    # (Clouds and Birds come from Perseus and join these)
             ("Aristophanes", ["Acharnians", "Knights", "Clouds", "Wasps", "Peace (Aristophanes)", "Birds", "Lysistrata",
@@ -803,6 +809,7 @@ BOOKS_TREE = [
         ("Historians", [                                       # (Caesar, Livy, Tacitus... join from Perseus)
             ("Augustus", ["Res Gestae Divi Augusti"]),
             ("Velleius Paterculus", ["Roman History"]),
+            ("Valerius Maximus", ["Valerius Maximus: Memorable Deeds and Sayings"]),
             ("Suetonius", ["Suetonius: Life of Vergil", "Suetonius: Life of Terence"]),
             ("Florus", ["Epitome of Roman History"]),
             ("Justin", ["Epitome of Pompeius Trogus"]),
