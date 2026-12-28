@@ -4,6 +4,9 @@ What's new, newest first. When the bot starts after an update, she posts any
 entries a server hasn't seen yet to that server's changelog channel
 (`!changelogsetup #channel`); anyone can read recent ones with `!changelog`.
 
+## 2026-12-28 · Quintus Curtius' History of Alexander
+- 🏛️ **New: Quintus Curtius Rufus, *History of Alexander*.** A Roman's full-length life of Alexander the Great, written in the 1st century AD. It covers the Gordian knot, the sieges of Tyre and Gaza, the battles of Issus and Gaugamela, the burning of Persepolis, the march into India and the quarrels over the empire after his death. Books 1 and 2 are lost, so the text starts at Book 3. This is J. C. Rolfe's translation (1946), numbered by book, chapter and section: `!verse Curtius 4.2.2` (the people of Tyre send Alexander a golden crown) or `!verse Quintus Curtius 3.1.18` (the Gordian knot).
+
 ## 2026-12-28 · Simplicius on Epictetus, Lucian's Syrian Goddess and the Hymns of Synesius
 - 🏛️ **New: Simplicius' *Commentary on Epictetus' Handbook*.** The 6th-century Neoplatonist goes through the Stoic *Enchiridion* chapter by chapter, explaining what lies in our power and what doesn't. Each chapter gives Epictetus' words first, then Simplicius' comment. George Stanhope's translation (1694) keeps its old spelling: `!verse Simplicius on Epictetus 1:2`.
 - 🏛️ **New: Lucian's *On the Syrian Goddess* in plain English.** Lucian's eyewitness account of the great temple of Atargatis at Hierapolis in Syria: its founding legends, its flood story, the eunuch priests and the festivals. It's in Herbert A. Strong's translation (1913), by Lucian's 60 sections: `!verse De Dea Syria 1`. The library already had Harmon's version, which he wrote in mock Middle English (`!verse The Goddesse of Surrye 1`).

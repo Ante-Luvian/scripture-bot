@@ -811,6 +811,7 @@ BOOKS_TREE = [
             ("Augustus", ["Res Gestae Divi Augusti"]),
             ("Velleius Paterculus", ["Roman History"]),
             ("Valerius Maximus", ["Valerius Maximus: Memorable Deeds and Sayings"]),
+            ("Quintus Curtius", ["Curtius: History of Alexander"]),
             ("Suetonius", ["Suetonius: Life of Vergil", "Suetonius: Life of Terence"]),
             ("Florus", ["Epitome of Roman History"]),
             ("Justin", ["Epitome of Pompeius Trogus"]),

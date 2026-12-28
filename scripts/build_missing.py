@@ -1745,6 +1745,384 @@ _SYNESIUS_FIXES = [
     ("10", "/CHRIST!", "Christ!"), ("10", "adore •", "adore;"),
 ]
 
+def _ia_file(ident: str, name: str) -> Path:
+    """an archive.org item's file by its own name (when it isn't {ident}_djvu.*), cached"""
+    import urllib.parse
+    import urllib.request
+    path = ROOT / "scripts" / ".cache" / "ia" / f"{ident}__{re.sub(r'[^A-Za-z0-9._-]', '_', name)}"
+    if not path.exists():
+        path.write_bytes(urllib.request.urlopen(urllib.request.Request(
+            f"https://archive.org/download/{ident}/{urllib.parse.quote(name)}",
+            headers={"User-Agent": "ScriptureBotCorpusBuilder/1.0"}), timeout=600).read())
+    return path
+
+
+def _loeb_marks(p: str) -> str:
+    """a Loeb English paragraph's note marks (superscript letters and figures the OCR reads as ^ * ? / ” 4 e...) out"""
+    p = re.sub(r"(?<=\w)[*^]+|(?<=[.,;:])[*^]+|(?<=\s)[*^/]+(?=\s)", "", p)
+    p = re.sub(r"(?<=[a-z,])\?(?= [a-z])", "", p)
+    p = re.sub(r"(?<=[a-z,;]) (?:[1-9]|[bcdefg]|[*^?/])(?= [a-z])", "", p)
+    p = re.sub(r"/(?=[;,.:])", "", p)
+    out, opened = [], 0
+    for ch in p:                                       # (a closing quote with no opening one: a note mark)
+        if ch in "“‘":
+            opened += 1
+        elif ch in "”’" and ch == "”":
+            if opened == 0:
+                continue
+            opened -= 1
+        out.append(ch)
+    p = re.sub(r"\s+", " ", "".join(out)).strip()
+    p = re.sub(r"([\u201c\u2018]) +", r"\1", re.sub(r" +([,;:.!?])", r"\1", p))
+    return re.sub(r"\u201c([^\u201c\u201d]*?)\u201c(?=\s|$)", "\u201c\\1\u201d", p)
+
+
+# Book III's first English page (3.1.1-5) is missing from the scan; it is read here from the other copy of the 1946
+# printing (in.ernet.dli.2015.532642), its misreadings (Oleander, alFairs, clear‘d, w'aters) put right.
+_CURTIUS_3_1 = {
+    1: ["Meanwhile Alexander, after sending Cleander with money to hire soldiers from the Peloponnesus and setting in "
+        "order the affairs of Lycia and Pamphylia, moved his army to the city of Celaenae."],
+    2: ["Through the middle of the city at that time flowed the Marsyas, a river famed in the storied songs of the Greeks."],
+    3: ["Its source, gushing forth from the summit of a mountain, falls with a great noise of its waters upon a rock "
+        "below; from there, divided into several branches, it irrigates the adjacent plains, clear and carrying only "
+        "its own waters."],
+    4: ["Therefore its colour, like that of a calm sea, has given opportunity for a fancy of the poets; for it is said "
+        "that nymphs, kept there by love of the river, dwell upon that rock."],
+}
+
+
+# Rolfe's notes where the type sizes don't tell them from the text (a note's lines set as large as the text, or run
+# over the page): each read against the other copy of the printing (in.ernet.dli.2015.532642) and taken out
+_CURTIUS_NOTES = [
+    " members of his court and others upon whom that distinction was conferred (for an example, see Amm. xviii. 5. 6). "
+    "In eneral, see B. Brisson, De Regio Persarum Principatu, ndex, 3. v.",
+    "in some other particulars. It is told also by Plut. De Fort.",
+    " for the opposite, propinqua cognatione, v. 3. 12; Nepos, Praef. 1.",
+    " weakened by Curtius\u2019 longer version, is given by Diod. xvii.",
+    " According to Arrian (ii. 19. 1-2), who gives a fuller",
+    " This is vague; Arr. iii. 9. 7 says: 5 came) from the cities, evidently scat by those whom they had verned.",
+    " \u00e8 This is a somewhat puzzling sentence. The older editions (Merula, Aldus, Modius) gave a different reading, "
+    "which is rejected by the modern editors, and is not even mentioned by Hedicke. This older reading gives an "
+    "intelligible text, but naturally a different interpretation. It",
+    " of heights and valleys, as the term \u00abAiga\u00a3 (scalae) (Diod.",
+    " which is one of the chief sources of later biographers. So also Diodorus (xvii. 80) and Plutarch (lez. "
+    "xlviii.-xlix.). But Justin (xii. 5) condemns the king. Curtius' opinion is left uncertain by the text here given "
+    "(et iam), but is definitely adverse to Philotas in that favoured by Vogel (tam neque),",
+    ". Arr. iii. 80. 3-5.",
+]
+
+
+_JOIN_WORDS = {"of", "the", "their", "that", "you", "your", "a", "no", "so", "as", "well", "to", "in", "his", "he",
+               "these", "this", "own", "were", "which", "with", "was", "and", "for", "at", "on", "by", "is", "it",
+               "not", "but", "had", "have", "go", "left", "out", "name", "places", "voice", "days", "later"}
+
+
+def _curtius_vote(res: dict) -> None:
+    """Rolfe's English read against the other scans of the 1946 printing (the Digital Library of India's copies of
+    both volumes): a word English doesn't know is replaced by the other scan's reading at that place where English
+    knows that; then a word broken over a page is joined, and two words the OCR ran together are parted."""
+    from build_cited import _english_vocab, _ocr_vote
+    vocab = _english_vocab()
+    norm = lambda w: re.sub(r"[^a-z]", "", w.lower())
+    other = []
+    for ident, name in (("in.ernet.dli.2015.532642", "2015.532642.quintus-curtius_djvu.txt"),
+                        ("in.ernet.dli.2015.57804", "2015.57804.Quintus-Curtius-History-Of-Alexender-Vol-2_djvu.txt")):
+        t = _ia_file(ident, name).read_text(encoding="utf-8", errors="replace")
+        other += re.sub(r"(\w)-\s*\n\s*(\w)", r"\1\2", t).split()
+    no = [norm(w) for w in other]
+    index = {}
+    for j in range(len(no) - 2):
+        index.setdefault((no[j], no[j + 1], no[j + 2]), []).append(j)
+    for key in res:
+        for n, s in res[key].items():
+            toks = s.split()
+            nt = [norm(w) for w in toks]
+            at = None
+            for i in range(min(12, len(nt) - 2)):
+                hits = index.get((nt[i], nt[i + 1], nt[i + 2]), [])
+                if len(hits) == 1 and all(nt[i:i + 3]):
+                    at = hits[0] - i
+                    break
+            if at is not None:
+                toks = _ocr_vote(toks, [other[max(0, at - 5):at + int(len(toks) * 1.4) + 40]], vocab)
+            res[key][n] = " ".join(toks)
+    keys = sorted(res, key=lambda k: tuple(map(int, k.split("."))))
+    flat = [(k, n) for k in keys for n in sorted(res[k], key=int)]
+    for (k, n), (k2, n2) in zip(flat, flat[1:]):           # (a word broken over a page, its halves in two sections)
+        m = re.search(r"(\w+)-$", res[k][n])
+        m2 = re.match(r"([a-z]+)(\S*)\s*", res[k2][n2])
+        if m and m2:
+            res[k][n] = res[k][n][:m.start()] + m.group(1) + m2.group(1) + m2.group(2)
+            res[k2][n2] = res[k2][n2][m2.end():]
+
+    def part(w):
+        core = re.match(r"([\u2018\u201c\"(]*)([A-Za-z]+)([^A-Za-z]*)$", w)
+        if not core or core.group(2).lower() in vocab or len(core.group(2)) < 5:
+            return w
+        c = core.group(2)
+        for i in range(len(c) - 2, 0, -1):
+            a_, b_ = c[:i].lower(), c[i:].lower()
+            if (a_ in _JOIN_WORDS and (b_ in vocab or part(c[i:]) != c[i:])) or (b_ in _JOIN_WORDS and a_ in vocab and len(a_) > 2):
+                rest = part(c[i:]) if b_ not in vocab else c[i:]
+                return core.group(1) + c[:i] + " " + rest + core.group(3)
+        return w
+    def hyph(m):
+        a_, b_ = m.group(1), m.group(2)
+        whole = (a_ + b_).lower()
+        return a_ + b_ if whole in vocab or not (a_.lower() in vocab and b_.lower() in vocab) else a_ + "-" + b_
+    for k in keys:
+        for n in res[k]:
+            s = re.sub(r"([A-Za-z]+)\u00ad([A-Za-z]+)", hyph, res[k][n]).replace("\u00ad", "")
+            res[k][n] = " ".join(part(w) for w in s.split())
+    for a_, b_ in _CURTIUS_FIXES:
+        hits = [(k, n) for k in keys for n, s in res[k].items() if a_ in s]
+        expect(len(hits) == 1, f"Curtius: fix {a_[:40]!r} found {len(hits)} times")
+        k, n = hits[0]
+        res[k][n] = res[k][n].replace(a_, b_)
+    for k in keys:
+        for n, s in res[k].items():
+            s = re.sub(r"and eo \u00aba - e- ?Onua (?:BRR )?252a\. w-?ordered", "and ordered", s)
+            s = re.sub(r"\bthc\b", "the", re.sub(r"\bmith\b", "with", re.sub(r"\btn\b", "in", s)))
+            s = re.sub(r"\s*[\^*/\u00a2\]]+(?=[;,.:\s]|$)|(?<=\s)[\^*;~&\u00a2\u201e]+(?=\s)|\u201e", "", s)   # (note marks)
+            s = re.sub(r"\s(?:LIB|LIS|GAN|MIC|CCN|AAP|AMC|DEE|BRR|VOL)\b", "", s)                    # (the stamp)
+            s = re.sub(r"(?<=\S)\u201c(?=[a-z])", " ", s)          # (a note mark read as an opening quote)
+            s = re.sub(r" \u201c(?=[a-z])(?![^\u201c\u201d\"]*[\u201d\"])", " ", s)   # (the same, with no quote closing it)
+            s = re.sub(r"\s*\u2019\u2019|\s*''(?=[\s,.;:!?]|$)", "\u201d", s).replace("*\u2014", "\u2014").replace(" =e ", " ").replace("by $8,000 infantry", "by 38,000 infantry")
+            res[k][n] = re.sub(r"\s+([,;:.!?])", r"\1", re.sub(r"\s=e$", "", s)).strip()
+    s = res["8.9"]["28"]
+    if s.endswith(" bur") and res["8.9"]["29"].startswith("dened "):   # (burdened, broken over the section number)
+        res["8.9"]["28"], res["8.9"]["29"] = s + "dened", res["8.9"]["29"][6:]
+
+
+# What the vote can't mend (the library's stamp and scraps of the notes run into the text, words the OCR broke or
+# lost), each read against the other copy of the printing
+_CURTIUS_FIXES = [
+    ("king'ssister", "king's sister"), ("of ighborn women", "of high-born women"),
+    ("bringing PE rm en. n m him the gift", "bringing him the gift"),
+    (" adherents of the Macedonian cause, or perhaps it is an Ty\" wv-vyv wished", " wished"),
+    ("fear of gc ro death", "fear of death"), ("thirty Cartha- M ginian envoys", "thirty Carthaginian envoys"),
+    ("The appearance of V9 959 fe the monster", "The appearance of the monster"),
+    ("thought that earnan ne Neptune", "thought that Neptune"), ("one. iY UE As it happened", "one. As it happened"),
+    ("had or dered", "had ordered"), ("like whole someness", "like wholesomeness"),
+    ("scattered uts?;", "scattered huts;"), ("Embracing \u00f4 oa ood hood S all the ground", "Embracing all the ground"),
+    ("had been ilty of", "had been guilty of"), ("Darius sent ten sie i the leading men", "Darius sent ten envoys, the leading men"),
+    ("terrify them by oe and", "terrify them by shouting and"),
+    ("over which he beest quattuor palis confizum propugnaculum, i lieved", "over which he believed"),
+    ("Lydians and sol is orientis; Paneg. Theodosii xxiii. 1 in ipsum sol is cubile festinans. brought", "Lydians and brought"),
+    ("Mace onians", "Macedonians"),
+    ("they saw the in the (business) day-time, see Class. Phil. viii. pp. 18 ff.; king", "they saw the king"),
+    ("the burning. building.", "the burning building."), ("evil desi of Bessus", "evil designs of Bessus"),
+    ("your E guarde We have abandoned Greece, no Bactra belongs to us",
+     "your body-guards. We have abandoned Greece, Bactra is nothing to us"),
+    ("having ordered the called dunn; Hesych. 1, p. 997; Pollux, Onomast. i. 10 describes them more fully, and says "
+     "that they were an invention of Alexander ('AAe\u00a3d\u00bb8pov r\u00f2 evpnya). phalanx", "having ordered the phalanx"),
+    ("They adjective is often omitted where it is evident from. the context which rie sates is meant. ran", "They ran"),
+    ("\u2018ihere were consumed", "There were consumed"), ("honev", "honey"), ("the knec.", "the knee."),
+    ("On learni.- of", "On learning of"), ("averting his from", "averting his face from"), ("swooned and ied.", "swooned and died."),
+    ("througb", "through"), ("himself A ee be put", "himself should be put"), ("doubt ful", "doubtful"),
+    ("distributiug", "distributing"), ("by the pe of friendship", "by the guise of friendship"), ("see ow much", "see how much"),
+    ("whose wives and Arg cns as a pledge of loyalty held as hostages wi king,. given him",
+     "whose wives and children were meanwhile as a pledge of loyalty held as hostages with the king, were given him"),
+    ("l'arther on", "Farther on"), ("taken prisener", "taken prisoner"), ("call the vig dni ru This", "call the Polytimetus. This"),
+    ("vou will owe", "you will owe"), ("from you tous.", "from you to us."), ("conten- \u2014 A ts tion.", "contention."),
+    ("known onl to", "known only to"), ("a life you al have", "a life you all have"), ("wedlock. Ur iilorliani", "wedlock."),
+    ("by expression \u017fviiCriia ni of their faces, a which", "by expression of their faces, which"),
+    ("worst of poems Edi iI Ur ivi next", "worst of poems next"),
+    ("as if UmiVrnoiii Ur ivdioriaAn LiDiVAMIEO he alone", "as if he alone"),
+    ("had UiivERO1iY Ur hun in LisnAnito been held", "had been held"),
+    ("Hermo- UrivEnoIi i Ur miuniuny la\u00fcs", "Hermola\u00fcs"), ("could Afi Ur miuniunn Loni not hope", "could not hope"),
+    ("conspirators, @eeawetes ft or because", "conspirators, or because"), ("the iiluInniY king", "the king"),
+    ("with per- 3537275181 iod miad A 3333 ers fumes", "with perfumes"), ("reckon their eo aw o \u00e8f 06 66 ane duration", "reckon their duration"),
+    ("saying! vdo w \u00e0 bh wee ee that", "saying that"), ("degener- 1] ated", "degenerated"), ("beso,", "be so,"),
+    ("to!ift", "to lift"), ("his der eent from", "his descent from"), ("Athentans, knoning", "Athenians, knowing"),
+    ("the forces and the which", "the forces and the money which"), ("deservedlv", "deservedly"), ("con tinued", "continued"),
+    ("That naticn", "That nation"), ("stil remained", "still remained"), ("said e,", "said he,"),
+    ("which ~our friends", "which your friends"), ("said: ''*O Gods", "said: \u201cO Gods"), ("the Dahae, a4 of", "the Dahae, of"),
+    ("lancers *\"\u2014they", "lancers\u2014they"), ("following terms &:", "following terms:"),
+    ("had made the \u2014. o o n o-, VII. vi. 12-15 humblest", "had made the humblest"),
+    ("your relatives 999999 v\u00bb*.,5-9 se You", "your relatives! You"),
+    ("the structure. F 29b Ws", "the structure."),
+    ("fire offered 8a convenient", "fire offered a convenient"),
+]
+
+
+def _roman_str(n: int) -> str:
+    out = ""
+    for v, s in ((40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")):
+        while n >= v:
+            out, n = out + s, n - v
+    return out
+
+
+def _dbg(s):
+    import os
+    if os.environ.get("CURDBG"):
+        print(s)
+
+
+def curtius() -> None:
+    """Quintus Curtius' History of Alexander in J. C. Rolfe's Loeb translation (1946; Rolfe died in 1943), from the
+    archive.org OCR of a two-in-one copy: chapter = book.chapter, verse = Rolfe's section, as the Latin numbers them
+    (books 3-10; 1 and 2 are lost). Read from the _djvu.xml: the English (right-hand) pages by their running head
+    ("HISTORY OF ALEXANDER, IV. iv. 7-11", which also gives the book and chapter each page opens in), the body
+    type only (the notes, set smaller, left out), the section numbers from the margin. Left out: the Latin, the
+    introduction, the notes and the index."""
+    import html as _html
+    import statistics
+    path = _ia_file("quintus-curtius-rufus-history-of-alexander-loeb-two-in-one-volume-rolfe",
+                    "Quintus Curtius Rufus, History of Alexander, Loeb TWO-IN-ONE VOLUME (Rolfe)_djvu.xml")
+    word = re.compile(r'coords="(\d+),(\d+),(\d+),(\d+)[^"]*"[^>]*>([^<]*)</WORD>')
+    fix_r = str.maketrans({"l": "i", "1": "i", "|": "i", "!": "i", "y": "v"})
+    out, book, chap, sec, synced, floor, prev = {}, None, None, None, None, None, None
+    for pg in re.split(r"<OBJECT ", path.read_text(encoding="utf-8", errors="replace"))[1:]:
+        lines = []
+        for line in re.findall(r"<LINE\b[^>]*>(.*?)</LINE>", pg, re.S):
+            ws = word.findall(line)
+            if ws:
+                hs = sorted(int(w[1]) - int(w[3]) for w in ws)
+                lines.append((int(ws[0][1]), hs[len(hs) // 2], int(ws[0][0]), [_html.unescape(w[4]) for w in ws]))
+        lines = [ln[1:] for ln in sorted(lines, key=lambda ln: ln[0])]   # (in the page's order: the OCR sets some
+        if not lines:                                                  #  lines, as "headers", after the rest)
+            continue
+        head = " ".join(lines[0][2])
+        m = re.match(r"HISTORY OF ALEXA ?NDER,?\s*([IVXL]+)[.,\-]?\s*([ivxl1|!yü]+)[.,]?\s*[—-]?\s*(\d+)", head.replace("ü", "ii"))
+        bk = re.fullmatch(r"BOOK ([IVXivx]+)", head.strip())
+        if bk and 3 <= roman(bk.group(1).upper()) <= 10 and len(lines) > 10:
+            book, chap, sec = roman(bk.group(1).upper()), 1, 1         # (a book's first page: chapter 1 opens it)
+            first = lines[1][2]
+            if re.fullmatch(r"[I1l]\.", first[0]):
+                lines[1] = (lines[1][0], lines[1][1] + 999, first[1:])
+            m = re.match(r"(.*)", "")
+        if book == 10 and re.search(r"INDEX|APPENDIX|NOTES?\b", head):
+            break
+        b_ = c_ = None
+        if m and not bk:
+            try:
+                b_, c_ = roman(m.group(1)), roman(m.group(2).lower().translate(fix_r).upper())
+            except (KeyError, ValueError):
+                m = None
+        if not m:                                   # (a head the OCR mangled: an English page of the text all the same?)
+            words = re.findall(r"[a-z]+", " ".join(w for _, _, ws in lines[1:] for w in ws).lower())
+            en = sum(w in ("the", "and", "of", "to", "was", "his", "he", "that", "had") for w in words)
+            la = sum(w in ("et", "est", "quod", "ad", "cum", "non", "quae", "erat", "sed", "ut") for w in words)
+            hs_ = [h for h, _, ws in lines[1:] if len(ws) > 4]
+            if (book is None or (book == 10 and chap == 10) or en < 3 * la + 10 or not hs_ or statistics.median(hs_) < 56
+                    or re.search(r"CONTENTS|QUINTUS|CURTIUS|INDEX|INTRODUCTION|BOOK|LIBER|HISTORY OF ALEXANDER,?\s*[IVX]+\s*$", head)):
+                continue
+            _dbg(f"UNHEADED page at {book}.{chap}.{sec}: {head!r}")
+            if not re.search(r"ALEXANDER|[IVX]+\.\s*[ivx]+", head):
+                lines.insert(0, (0, 0, ["(head)"]))           # (the first line is text, not a head)
+        elif bk:
+            pass
+        elif 3 <= b_ <= 10 and (book is None or b_ == book + 1):
+            book, chap, sec = b_, c_, int(m.group(3))          # (a new book: take its place from the head)
+        elif book is None:
+            continue
+        elif b_ == book and c_ == chap and sec < int(m.group(3)) <= sec + 12:
+            floor, sec = sec, int(m.group(3))                  # (section numbers the OCR missed; or a misread head)
+            synced = sec
+        elif b_ == book and chap < c_ <= chap + 2:
+            _dbg(f"HEAD {head!r} -> {book}.{c_}.{m.group(3)} from {chap}.{sec}")
+            chap, sec = c_, int(m.group(3))                    # (a chapter opening the OCR missed)
+        body = lines[1:]
+        buf, seen = [], False
+        hs = [h for h, _, ws in body if len(ws) > 4]
+        if not hs:
+            continue
+        med_h = statistics.median(hs)
+        xs = [x for _, x, ws in body if len(ws) > 4]
+        left = statistics.median(xs)
+        for i, (h, x, ws) in enumerate(body):
+            nxt = [hh for hh, _, w_ in body[i:] if not re.fullmatch(r"\W?\d{1,3}\W?|VOL\W.*", " ".join(w_))][:3]
+            if nxt and all(hh < med_h * 0.9 for hh in nxt) or (h < med_h * 0.9 and x > left + 30 and i >= len(body) - 4
+                    and len(ws) > 2) or (h < med_h * 0.93 and x > left + 30 and i > 2
+                    and re.fullmatch(r"\d|[^\w\s]{1,2}|[a-eo]|\W?[a-e]\W?", ws[0]) and len(ws) > 2):
+                break                                         # (the notes, set smaller, to the page's end)
+            if len(ws) == 1 and re.fullmatch(r"\d{1,3}", ws[0]):
+                continue                                      # (the page number)
+            mid = next((k for k in range(1, len(ws) - 1) if ws[k] == _roman_str(chap + 1) + "."
+                        and re.search(r"[.:;!?\"\u201d]$", ws[k - 1])), None)
+            if mid:                                           # (a chapter's numeral the OCR ran into the line before)
+                buf.append([f"{book}.{chap}", sec, " ".join(ws[:mid])])
+                chap, sec, ws = chap + 1, 1, ws[mid + 1:]
+            if len(ws) == 1 and not re.fullmatch(r"[IVXL]{1,5}\.?|[A-Za-z][a-z'\u2019-]+[.,;:!?\"\u201d\u2019)\u00b0]+", ws[0]):
+                continue                                      # (stray marks, library stamps, Latin show-through)
+            g = re.fullmatch(r"(\d{1,2})([a-z]{2,}\W*)", ws[0])
+            if g and x < left - 25:
+                ws = [g.group(1), g.group(2)] + ws[1:]                # (a margin number run into the word)
+            c = re.fullmatch(r"([IVXLlTt1|]{1,5})[.,]", ws[0])
+            if c and (len(ws) == 1 or re.match(r"[A-Z\u2018\u201c]", ws[1])):
+                r_ = c.group(1).translate(str.maketrans("lTt1|", "IIIII"))
+                n = roman(r_) if re.fullmatch(r"[IVXL]+", r_) else 0
+                if n and n != chap + 1 and x > left + 40 and _roman_str(chap + 1).endswith(r_):
+                    n = chap + 1                              # (VIII read as III: its first letters lost)
+                if chap < n <= chap + 2:
+                    _dbg(f"MARK {book}.{n} from {chap}.{sec} {head!r} {' '.join(ws[:6])}")
+                    chap, sec, ws = n, 1, ws[1:]             # (a chapter opening: its numeral, indented)
+            elif re.fullmatch(r"[\dlILt|Ss]{1,2}", ws[0]) and re.search(r"\d|^Is$", ws[0]) and x < left - 25 and len(ws) > 1:
+                n = int(ws[0].translate(str.maketrans("lILt|Ss", "1111155")))
+                ws = ws[1:]
+                if synced and not seen and floor < n < synced:      # (the head was misread: 48 for 43)
+                    for e in buf:
+                        if e[1] == synced:
+                            e[1] = max(floor, n - 1)
+                    sec = n - 1
+                seen = True
+                if n == sec and prev == sec - 2:              # (15 read as 16, and then 16 itself: the first is 15)
+                    key = f"{book}.{chap}"
+                    for e in buf:
+                        if e[0] == key and e[1] == sec:
+                            e[1] = sec - 1
+                    if sec in out.get(key, {}) and sec - 1 not in out[key]:
+                        out[key][sec - 1] = out[key].pop(sec)
+                    prev, n, sec = sec - 1, sec, sec - 1
+                if not sec < n <= sec + 3 and n != sec:
+                    n = sec + 1                               # (a margin number misread: 8 for 3)
+                if sec < n <= sec + 3:
+                    prev = sec
+                    line = " ".join(ws)                      # (the section opens at the line's first sentence
+                    cut = re.search(r"[.!?;:][\"\u2019\u201d]?\s+(?=[A-Z\u2018\u201c])", line)   # break, when
+                    if not re.match(r"[A-Z\u2018\u201c]", line) and cut:                     # the line runs on)
+                        buf.append([f"{book}.{chap}", sec, line[:cut.end()].strip()])
+                        ws = line[cut.end():].split()
+                    sec = n
+            buf.append([f"{book}.{chap}", sec, " ".join(ws)])
+        for k_, s_, l_ in buf:
+            out.setdefault(k_, {}).setdefault(s_, []).append(l_)
+        synced = None
+    out["3.1"] = {**_CURTIUS_3_1, **{k: v for k, v in out["3.1"].items() if k > 4}}
+    out["3.1"][5].insert(0, "Now, so long as it flows within the city the river retains its own name, but when it rolls forth")
+    res = {}
+    for key, secs in out.items():
+        verses = {}
+        for n in sorted(secs):
+            t = " ".join(secs[n])
+            t = re.sub(r"(\w)- (?=[a-z])", "\\1\u00ad", t)          # (a line-end hyphen: settled in _curtius_vote)
+            t = re.sub(r" [$§]\d{2,3}\b", "", t)
+            t = re.sub(r"(?:\s*\b(?:THE|JHE|IHE|SHE|AHE|OF|UNI\w*|[A-Z]{4,})\b){1,}", lambda m: m.group()
+                       if re.fullmatch(r"\s*[IVXL]+", m.group()) else "", t)          # (the library's stamp)
+            t = re.sub(r"(?<=\S)[\u00b0\u00ae\u00a2^\u201e]+|(?<=\s)[\u00b0\u00ae\u00a2^\u201e&>|@=~`\u20ac\u00a9#\u00ab]+(?=\s)", "", t)
+            verses[str(n)] = _loeb_marks(t)
+        res[key] = verses
+    # 10.4.3 runs into Freinsheim's supplement filling the lacuna that follows (set without section numbers):
+    # it is not Curtius, so it is left out, with the note that ran into it
+    s3 = res["10.4"]["3"]
+    res["10.4"] = {"1": res["10.4"]["1"], "2": res["10.4"]["2"],
+                   "3": s3[:s3.index("slaughter them.") + len("slaughter them.")].replace(
+                       " According to Arr. vii. 8, this took place at Opis on the Tigris.", "")}
+    for note in _CURTIUS_NOTES:
+        hits = [(k, n) for k, v in res.items() for n, s in v.items() if note in s]
+        expect(len(hits) == 1, f"Curtius: note {note[:40]!r} found {len(hits)} times")
+        k, n = hits[0]
+        res[k][n] = re.sub(r"\s+", " ", res[k][n].replace(note, "")).strip()
+    _curtius_vote(res)
+    keys = sorted(res, key=lambda k: tuple(map(int, k.split("."))))
+    books = sorted({int(k.split(".")[0]) for k in keys})
+    expect(books == list(range(3, 11)), f"Curtius: books {books}")
+    save("classical/curtius.json", "trans. J. C. Rolfe (1946)",
+         {"Curtius: History of Alexander": {k: res[k] for k in keys}})
+
+
 # ── Gutenberg HTML books ─────────────────────────────────────────────────────────
 def _html_paras(block: str, lines=False) -> list:
     """a Gutenberg HTML block's paragraphs (verse kept line by line when lines=True), without page numbers,
@@ -1850,7 +2228,7 @@ def averroes() -> None:
 
 
 STEPS = {"hippocrates":hippocrates_jones, "imagines": imagines, "summa": summa, "lucian": lucian_plutarch, "malmesbury": malmesbury, "cassiodorus": cassiodorus, "apostolic": apostolic_tradition, "rhetoric": cicero_rhetoric, "berkeley": berkeley,
-         "horace": horace_epistles, "beowulf": beowulf, "republic": cicero_republic, "cleanthes": cleanthes, "alexiad": alexiad, "rutilius": rutilius, "oppian": oppian, "dio": dio_chrysostom, "dionysius": dionysius_ra, "aelian": aelian, "laws": cicero_laws_fate, "paradoxes": cicero_paradoxes, "proclus": proclus_euclid, "mysteries": taylor_mysteries, "poets": suetonius_poets, "tibullus": tibullus, "manilius": manilius, "nemesius": nemesius, "mela": mela, "herodian": herodian, "vegetius": vegetius, "quintus": quintus, "anacreontea": anacreontea, "averroes": averroes, "valerius": valerius, "simplicius": simplicius_epictetus, "syrian": syrian_goddess, "synesius": synesius_hymns}
+         "horace": horace_epistles, "beowulf": beowulf, "republic": cicero_republic, "cleanthes": cleanthes, "alexiad": alexiad, "rutilius": rutilius, "oppian": oppian, "dio": dio_chrysostom, "dionysius": dionysius_ra, "aelian": aelian, "laws": cicero_laws_fate, "paradoxes": cicero_paradoxes, "proclus": proclus_euclid, "mysteries": taylor_mysteries, "poets": suetonius_poets, "tibullus": tibullus, "manilius": manilius, "nemesius": nemesius, "mela": mela, "herodian": herodian, "vegetius": vegetius, "quintus": quintus, "anacreontea": anacreontea, "averroes": averroes, "valerius": valerius, "simplicius": simplicius_epictetus, "syrian": syrian_goddess, "synesius": synesius_hymns, "curtius": curtius}
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or list(STEPS):
