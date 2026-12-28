@@ -4,6 +4,10 @@ What's new, newest first. When the bot starts after an update, she posts any
 entries a server hasn't seen yet to that server's changelog channel
 (`!changelogsetup #channel`); anyone can read recent ones with `!changelog`.
 
+## 2026-12-28 · Aphrahat's Demonstrations put in order
+- 🔧 **Fixed: Aphrahat's *Demonstrations*.** Aphrahat, the "Persian Sage", was a 4th-century Syriac bishop; his 23 *Demonstrations* are short treatises on faith, prayer, monks and the Jews. The library has the eight that the *Nicene and Post-Nicene Fathers* translated, but they were misnumbered. `!verse Aphrahat 7:1` gave *Of Persecution*, which is his 21st. `!verse Aphrahat 8:1` gave *Of Death and the Latter Times*, his 22nd. And *Of the Resurrection of the Dead*, the real 8th, was missing.
+- All eight now go by Aphrahat's own numbers, 1, 5, 6, 8, 10, 17, 21 and 22, with the questioner's letter that prompted them as 0. Each verse is one of the translator's numbered sections: `!verse Aphrahat 22:1`.
+
 ## 2026-12-28 · Cyprian's letters, and three of his treatises restored
 - ⛪ **New: the letters of Cyprian of Carthage.** Cyprian was bishop of Carthage in the 250s, during the Decian persecution, and was martyred in 258. His 82 letters, to and from Rome, his clergy and his people, cover the lapsed, rebaptism, the Novatian schism and life under persecution. They're in the *Ante-Nicene Fathers* translation (1886), numbered by letter and section: `!verse Cyprian Epistle 62:2` (on mixing water with the wine of the Eucharist).
 - 🔧 **Fixed: Cyprian's treatises 1-3 and 11.** `!verse Cyprian 1:4` should have opened *On the Unity of the Church*, but it showed a scrap of a different treatise instead; the same went for *On the Dress of Virgins* (2) and *On the Lapsed* (3), and the *Exhortation to Martyrdom* (11) had only its first page. All four are now whole. Every treatise is now numbered by Cyprian's sections, with the summary that opens it as section 0: `!verse Cyprian 1:4` is the famous passage on Peter and the unity of the Church.

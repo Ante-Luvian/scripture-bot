@@ -998,6 +998,32 @@ def cyprian() -> None:
                                                 "The Epistles of Cyprian": cyprian_epistles()})
 
 
+# Aphrahat's Demonstrations held seven of Gwynn's eight, with Of Persecution (XXI) filed as 7 and Of Death and
+# the Latter Times (XXII) missing. Rebuilt from NPNF2 13, numbered as Aphrahat numbers them.
+_APHRAHAT = {"Of Faith": 1, "Of Wars": 5, "Of Monks": 6, "Of the Resurrection of the Dead": 8, "Of Pastors": 10,
+             "Of Christ the Son of God": 17, "Of Persecution": 21, "Of Death and the Latter Times": 22}
+
+
+def aphrahat() -> None:
+    e = find("npnf213", "Aphrahat: Select Demonstrations.")
+    out = {}
+    for title, frag in thml_divs(e["frag"], e["level"] + 1):
+        t = tidy(title).strip("*").rstrip(".")
+        paras = [p for p in _flat(frag) if not re.fullmatch(r"(?:\*[^*\n]*\*\n)?(Aphrahat|The “Demonstrations” of Aphrahat|"
+                                                             r"Letter of an Inquirer|\*Demonstration [IVXL]+\.\*—.*)\.?", p.strip())]
+        if t == "Letter of an Inquirer":
+            out["0"] = {"1": clean(f"*{t}*\n" + re.sub(r"^1\.\s+", "", "\n".join(paras)))}
+        elif t in _APHRAHAT:
+            n = _APHRAHAT[t]
+            work = _cyprian_sections(["x"] + paras)                  # ("x" stands in for the title it takes off)
+            work["1"] = f"*Demonstration {n}: {t}*\n" + work["1"].removeprefix("*x*\n")
+            out[str(n)] = work
+    if len(out) != 9:
+        raise SystemExit(f"Aphrahat: {sorted(out, key=int)}")
+    update("aphrahat.json", replace={"Demonstrations": {k: out[k] for k in sorted(out, key=int)}},
+           sources={"Demonstrations": "trans. John Gwynn (1898)"})
+
+
 def rebaptism() -> dict:
     """The anonymous Treatise on Re-Baptism (ANF 5, appendix), long printed with Cyprian: chapter = its numbered
     section (1-19), chapter 0 the Argument."""
@@ -1025,4 +1051,4 @@ def write() -> None:
 
 
 if __name__ == "__main__":
-    {"download": download, "compare": compare, "write": write, "cyprian": cyprian}[sys.argv[1] if len(sys.argv) > 1 else "download"]()
+    {"download": download, "compare": compare, "write": write, "cyprian": cyprian, "aphrahat": aphrahat}[sys.argv[1] if len(sys.argv) > 1 else "download"]()
