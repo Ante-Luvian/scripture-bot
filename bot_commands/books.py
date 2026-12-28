@@ -1343,7 +1343,7 @@ BOOKS_TREE = [
                 "De Spectaculis (The Shows)","An Answer to the Jews",
                 "Against the Valentinians","On Exhortation to Chastity","On Monogamy",
             ]),
-            ("Cyprian of Carthage", ["The Treatises of Cyprian","The Life and Passion of Cyprian"]),
+            ("Cyprian of Carthage", ["The Treatises of Cyprian","The Epistles of Cyprian","The Life and Passion of Cyprian"]),
             ("Novatian", ["Treatise Concerning the Trinity","On the Jewish Meats"]),
             ("Arnobius", ["Against the Heathen"]),
             ("Lactantius", [

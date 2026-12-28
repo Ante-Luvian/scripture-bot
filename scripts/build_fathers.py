@@ -930,6 +930,74 @@ def additions() -> None:
         update(filename, replace=books)
 
 
+# Cyprian's treatises held only eight of the eleven: the slots of I-III (On the Unity of the Church, On the Dress
+# of Virgins, On the Lapsed) held scraps of the Exhortation to Martyrdom, and XI only its opening. His 82 letters
+# were missing altogether. Both are rebuilt from ANF 5.
+_CYP_HEAD = re.compile(r"^(?:\*[^*\n]+\*\n)?(?:The Treatises of Cyprian|The Epistles of Cyprian|Treatise [IVXL]+|"
+                       r"Epistle [IVXLC]+|Preface)\.?$")
+
+
+def _cyprian_sections(paras: list) -> dict:
+    """a treatise or letter: its title (the first heading) over the Argument as verse 0, then verse = the section
+    number ANF prints ("4. ..."); a paragraph without one runs on in the section before"""
+    paras = [p for p in paras if not _CYP_HEAD.match(p.strip())]
+    title = paras.pop(0).strip().rstrip(".") if paras and len(paras[0]) < 160 and not re.match(r"\d+\.", paras[0]) else None
+    out, cur = {}, "0"
+    for p in paras:
+        m = re.match(r"(\d+)\.\s+", p)
+        if m and int(m.group(1)) == int(cur) + 1:
+            cur = m.group(1)
+            out[cur] = p[m.end():]
+        else:
+            out[cur] = (out[cur] + "\n" + p) if cur in out else p
+    if title:
+        first = "0" if "0" in out else min(out, key=int)
+        out[first] = f"*{title}*\n" + out[first]
+    return {k: clean(out[k]) for k in sorted(out, key=int)}
+
+
+def cyprian_treatises() -> dict:
+    """Treatises I-XI (XII, the Testimonies, is a book of its own): chapter = treatise, verse = section. XI, the
+    Exhortation to Martyrdom, is in thirteen headed chapters: verse 0 is its preface and heads, verse N chapter N."""
+    out = {}
+    for i, r in enumerate(["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"], 1):
+        out[str(i)] = _cyprian_sections(_flat(find("anf05", f"Treatise {r}", under="The Treatises of Cyprian.")["frag"]))
+    e = find("anf05", "Treatise XI", under="The Treatises of Cyprian.")
+    xi, front = {}, []
+    for t, f in thml_divs(e["frag"], e["level"] + 1):
+        paras = [p for p in _flat(f) if not _CYP_HEAD.match(p.strip())]
+        m = re.match(r"Chapter ([IVX]+)", tidy(t).strip("*"))
+        if m:
+            paras = [p for p in paras if not p.startswith("On the Exhortation to Martyrdom")]
+            paras[0] = "*" + re.sub(r"^\d+\.\s+", "", paras[0]).rstrip(".") + "*"        # (the chapter's heading)
+            xi[str(roman(m.group(1)))] = clean("\n".join(paras))
+        else:
+            front += paras
+    xi["0"] = clean("*" + front[0].rstrip(".") + "*\n" + "\n".join(front[1:]))
+    out["11"] = {k: xi[k] for k in sorted(xi, key=int)}
+    if len(out["11"]) != 14 or any(len(out[k]) < 10 for k in out if k != "11"):
+        raise SystemExit(f"Cyprian's treatises: {[(k, len(v)) for k, v in out.items()]}")
+    return out
+
+
+def cyprian_epistles() -> dict:
+    """The 82 letters in ANF's (Oxford) numbering: chapter = letter, verse = section, 0 its Argument."""
+    e = find("anf05", "The Epistles of Cyprian.")
+    out = {}
+    for title, frag in thml_divs(e["frag"], e["level"] + 1):
+        m = re.match(r"Epistle ([IVXLC]+)", tidy(title).strip("*"))
+        if m:
+            out[str(roman(m.group(1)))] = _cyprian_sections(_flat(frag))
+    if sorted(out, key=int) != [str(i) for i in range(1, 83)]:
+        raise SystemExit(f"Cyprian's letters: {sorted(out, key=int)}")
+    return out
+
+
+def cyprian() -> None:
+    update("cyprian_of_carthage.json", replace={"The Treatises of Cyprian": cyprian_treatises(),
+                                                "The Epistles of Cyprian": cyprian_epistles()})
+
+
 def rebaptism() -> dict:
     """The anonymous Treatise on Re-Baptism (ANF 5, appendix), long printed with Cyprian: chapter = its numbered
     section (1-19), chapter 0 the Argument."""
@@ -957,4 +1025,4 @@ def write() -> None:
 
 
 if __name__ == "__main__":
-    {"download": download, "compare": compare, "write": write}[sys.argv[1] if len(sys.argv) > 1 else "download"]()
+    {"download": download, "compare": compare, "write": write, "cyprian": cyprian}[sys.argv[1] if len(sys.argv) > 1 else "download"]()

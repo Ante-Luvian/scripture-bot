@@ -4,6 +4,10 @@ What's new, newest first. When the bot starts after an update, she posts any
 entries a server hasn't seen yet to that server's changelog channel
 (`!changelogsetup #channel`); anyone can read recent ones with `!changelog`.
 
+## 2026-12-28 · Cyprian's letters, and three of his treatises restored
+- ⛪ **New: the letters of Cyprian of Carthage.** Cyprian was bishop of Carthage in the 250s, during the Decian persecution, and was martyred in 258. His 82 letters, to and from Rome, his clergy and his people, cover the lapsed, rebaptism, the Novatian schism and life under persecution. They're in the *Ante-Nicene Fathers* translation (1886), numbered by letter and section: `!verse Cyprian Epistle 62:2` (on mixing water with the wine of the Eucharist).
+- 🔧 **Fixed: Cyprian's treatises 1-3 and 11.** `!verse Cyprian 1:4` should have opened *On the Unity of the Church*, but it showed a scrap of a different treatise instead; the same went for *On the Dress of Virgins* (2) and *On the Lapsed* (3), and the *Exhortation to Martyrdom* (11) had only its first page. All four are now whole. Every treatise is now numbered by Cyprian's sections, with the summary that opens it as section 0: `!verse Cyprian 1:4` is the famous passage on Peter and the unity of the Church.
+
 ## 2026-12-28 · Quintus Curtius' History of Alexander
 - 🏛️ **New: Quintus Curtius Rufus, *History of Alexander*.** A Roman's full-length life of Alexander the Great, written in the 1st century AD. It covers the Gordian knot, the sieges of Tyre and Gaza, the battles of Issus and Gaugamela, the burning of Persepolis, the march into India and the quarrels over the empire after his death. Books 1 and 2 are lost, so the text starts at Book 3. This is J. C. Rolfe's translation (1946), numbered by book, chapter and section: `!verse Curtius 4.2.2` (the people of Tyre send Alexander a golden crown) or `!verse Quintus Curtius 3.1.18` (the Gordian knot).
 
